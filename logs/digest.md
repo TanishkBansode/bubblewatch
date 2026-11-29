@@ -1,9 +1,9 @@
-# BubbleWatch Daily Research Digest — 2026-11-29 05:46 UTC
+# BubbleWatch Daily Research Digest — 2026-11-29 08:25 UTC
 
 ## Verdict
 - **Structural Bubble Temperature (v4):** **27/100** (cool) | Tactical 250d v3: **6/100** — pillar coverage 100%
 - **Regime:** `distribution` — short-term momentum rolled over while above deep-bear zone (HMM stress 100%)
-- **Walk-Forward Model (Ensemble_Blend)** P(AI up 5d): **56%** | P(AI up 21d): **67%** | P(21d tail <= -5%): **20%** (5d OOS Brier 0.2438 vs clim 0.2431, DM p=0.6373, asof 2026-11-27)
+- **Walk-Forward Model (Ensemble_Blend)** P(AI up 5d): **56%** | P(AI up 21d): **67%** | P(21d tail <= -5%): **20%** (5d OOS Brier 0.2438 vs clim 0.2431, DM p=0.6372, asof 2026-11-27)
 
 ## Key indicators
 | Indicator | Value |
@@ -86,19 +86,19 @@
 ## Walk-Forward Out-of-Sample Model Tournament
 | target                | model                |   n_oos |   brier |   bss_vs_clim |   log_loss |   roc_auc |   accuracy |   dm_stat |     dm_p |   pt_stat |     pt_p |
 |:----------------------|:---------------------|--------:|--------:|--------------:|-----------:|----------:|-----------:|----------:|---------:|----------:|---------:|
-| AI_complex_dir_5d     | Logistic_L2          |    1420 |  0.2443 |       -0.0051 |     0.6818 |     0.503 |      0.576 |     0.585 |   0.5585 |    -0.348 |   0.6359 |
+| AI_complex_dir_5d     | Logistic_L2          |    1420 |  0.2443 |       -0.0051 |     0.6818 |     0.503 |      0.576 |     0.585 |   0.5584 |    -0.348 |   0.6359 |
 | AI_complex_dir_5d     | Logistic_L1_Sparse   |    1420 |  0.244  |       -0.0036 |     0.6811 |     0.489 |      0.585 |     0.427 |   0.6694 |     0.996 |   0.1597 |
 | AI_complex_dir_5d     | RandomForest_Shallow |    1420 |  0.244  |       -0.0038 |     0.6813 |     0.48  |      0.585 |     0.808 |   0.4189 |    -1.618 |   0.9472 |
-| AI_complex_dir_5d     | Ensemble_Blend       |    1420 |  0.2438 |       -0.0029 |     0.6808 |     0.488 |      0.591 |     0.471 |   0.6373 |     1.179 |   0.1191 |
+| AI_complex_dir_5d     | Ensemble_Blend       |    1420 |  0.2438 |       -0.0029 |     0.6808 |     0.488 |      0.591 |     0.472 |   0.6372 |     1.179 |   0.1191 |
 | AI_complex_dir_5d     | Causal_Climatology   |    1420 |  0.2431 |        0      |     0.6793 |     0.5   |      0.592 |   nan     | nan      |   nan     | nan      |
 | AI_complex_dir_5d     | Constant_0.50        |    1420 |  0.25   |       -0.0285 |     0.6931 |     0.5   |      0.592 |   nan     | nan      |   nan     | nan      |
-| AI_complex_dir_21d    | Logistic_L2          |    1404 |  0.2404 |       -0.0015 |     0.6845 |     0.474 |      0.648 |     0.056 |   0.955  |     2.297 |   0.0108 |
+| AI_complex_dir_21d    | Logistic_L2          |    1404 |  0.2404 |       -0.0015 |     0.6845 |     0.474 |      0.648 |     0.056 |   0.9551 |     2.297 |   0.0108 |
 | AI_complex_dir_21d    | Logistic_L1_Sparse   |    1404 |  0.2434 |       -0.0139 |     0.6882 |     0.467 |      0.63  |     0.396 |   0.6922 |     1.198 |   0.1155 |
 | AI_complex_dir_21d    | RandomForest_Shallow |    1404 |  0.2412 |       -0.0046 |     0.6847 |     0.436 |      0.65  |     0.234 |   0.8149 |    -0.06  |   0.5238 |
-| AI_complex_dir_21d    | Ensemble_Blend       |    1404 |  0.24   |        0.0004 |     0.6821 |     0.448 |      0.657 |    -0.018 |   0.9853 |     3.772 |   0.0001 |
+| AI_complex_dir_21d    | Ensemble_Blend       |    1404 |  0.24   |        0.0004 |     0.6821 |     0.448 |      0.657 |    -0.019 |   0.9852 |     3.772 |   0.0001 |
 | AI_complex_dir_21d    | Causal_Climatology   |    1404 |  0.2401 |        0      |     0.6809 |     0.5   |      0.65  |   nan     | nan      |   nan     | nan      |
 | AI_complex_dir_21d    | Constant_0.50        |    1404 |  0.25   |       -0.0414 |     0.6931 |     0.5   |      0.65  |   nan     | nan      |   nan     | nan      |
-| AI_complex_tail_21d   | Logistic_L2          |    1404 |  0.1405 |        0.058  |     0.4797 |     0.557 |      0.83  |    -1.291 |   0.1966 |     4.329 |   0      |
+| AI_complex_tail_21d   | Logistic_L2          |    1404 |  0.1405 |        0.0579 |     0.4797 |     0.556 |      0.83  |    -1.291 |   0.1966 |     4.329 |   0      |
 | AI_complex_tail_21d   | Logistic_L1_Sparse   |    1404 |  0.1418 |        0.0493 |     0.4728 |     0.552 |      0.823 |    -0.773 |   0.4396 |     2.88  |   0.002  |
 | AI_complex_tail_21d   | RandomForest_Shallow |    1404 |  0.1455 |        0.0245 |     0.4913 |     0.497 |      0.829 |    -0.801 |   0.4232 |     0     |   1      |
 | AI_complex_tail_21d   | Ensemble_Blend       |    1404 |  0.1423 |        0.0462 |     0.4824 |     0.529 |      0.829 |    -1.238 |   0.2156 |     0     |   1      |
@@ -106,8 +106,8 @@
 | AI_complex_tail_21d   | Constant_0.15        |    1404 |  0.1422 |        0.0471 |     0.459  |     0.5   |      0.829 |   nan     | nan      |   nan     | nan      |
 | AI_complex_excess_21d | Logistic_L2          |    1404 |  0.2476 |        0.0037 |     0.6967 |     0.466 |      0.624 |    -0.154 |   0.8776 |     2.595 |   0.0047 |
 | AI_complex_excess_21d | Logistic_L1_Sparse   |    1404 |  0.2492 |       -0.0025 |     0.6979 |     0.456 |      0.607 |     0.087 |   0.9311 |     0.449 |   0.3267 |
-| AI_complex_excess_21d | RandomForest_Shallow |    1404 |  0.2524 |       -0.0154 |     0.7056 |     0.417 |      0.614 |     0.874 |   0.3823 |     0.006 |   0.4976 |
-| AI_complex_excess_21d | Ensemble_Blend       |    1404 |  0.2492 |       -0.0028 |     0.699  |     0.442 |      0.613 |     0.144 |   0.8855 |     0.101 |   0.4599 |
+| AI_complex_excess_21d | RandomForest_Shallow |    1404 |  0.2524 |       -0.0154 |     0.7056 |     0.417 |      0.614 |     0.873 |   0.3829 |     0.006 |   0.4976 |
+| AI_complex_excess_21d | Ensemble_Blend       |    1404 |  0.2492 |       -0.0027 |     0.699  |     0.442 |      0.613 |     0.143 |   0.8859 |     0.101 |   0.4599 |
 | AI_complex_excess_21d | Causal_Climatology   |    1404 |  0.2485 |        0      |     0.697  |     0.5   |      0.625 |   nan     | nan      |   nan     | nan      |
 | AI_complex_excess_21d | Constant_0.50        |    1404 |  0.25   |       -0.0059 |     0.6931 |     0.5   |      0.625 |   nan     | nan      |   nan     | nan      |
 
@@ -125,7 +125,7 @@
 ## Source status (this run)
 | Source | Status | Rows | Detail |
 |---|---|---|---|
-| equities | ok | 384 | total=72132 start=2026-11-15 new_days=0 src=yfinance |
+| equities | ok | 385 | total=72133 start=2026-11-15 new_days=1 src=yfinance |
 | fred | ok | 1625 | total=10603 latest={'breakeven_10y': '2026-11-27', 'hy_oas': '2026-11-26', 'ig_oas': '2026 |
 | sec_edgar | ok | 27 | total=27 latest=2026Q3 errs=0 |
 | capex | ok | 27 | total=27 latest_period=2026Q3 src=sec_edgar+manual |
