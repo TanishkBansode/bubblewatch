@@ -329,6 +329,44 @@ class TestWebgenAndStorageIntegration(unittest.TestCase):
                 config.LAKE_DIR = orig_lake
                 webgen._WEB_DIR = orig_web
 
+    def test_visualizer_causal_snapping_and_registry_coverage(self):
+        labs = {m["lab"] for m in config.FRONTIER_MODEL_RELEASES}
+        self.assertEqual(
+            labs,
+            {"OpenAI", "Google", "Anthropic", "Meta", "DeepSeek", "xAI", "Alibaba", "Mistral"},
+        )
+        self.assertGreaterEqual(len(config.FRONTIER_MODEL_RELEASES), 60)
+        dates_cfg = [m["date"] for m in config.FRONTIER_MODEL_RELEASES]
+        self.assertEqual(dates_cfg, sorted(dates_cfg))
+
+        # Build synthetic trading calendar spanning Llama 4 weekend (2025-04-04 Fri -> 2025-04-07 Mon)
+        bdays = pd.bdate_range("2025-01-02", "2025-05-30")
+        rng = np.random.default_rng(7)
+        frame = pd.DataFrame(
+            {
+                "temperature": np.linspace(45.0, 62.0, len(bdays)),
+                "temperature_v3": np.linspace(40.0, 58.0, len(bdays)),
+                "bsadf_stat": rng.normal(0.5, 0.4, len(bdays)),
+            },
+            index=bdays,
+        )
+        rows = []
+        for sym, base in (("NVDA", 120.0), ("SPY", 550.0), ("GOOGL", 170.0), ("MSFT", 410.0)):
+            px = base * np.cumprod(1.0 + rng.normal(0.001, 0.015, len(bdays)))
+            for dt, p in zip(bdays, px):
+                rows.append({"date": dt.strftime("%Y-%m-%d"), "symbol": sym, "close": float(p), "adj_close": float(p)})
+        mkt = pd.DataFrame(rows)
+        charts = {"rebase": {"dates": bdays.strftime("%Y-%m-%d").tolist(), "ai": list(np.linspace(100.0, 125.0, len(bdays)))}}
+
+        vis = webgen._build_visualizer_payload(frame, charts, market=mkt)
+        by_name = {m["name"]: m for m in vis["models"]}
+        self.assertIn("Llama 4", by_name)
+        self.assertEqual(by_name["Llama 4"]["market_date"], "2025-04-07")
+        self.assertGreaterEqual(by_name["DeepSeek-R1"]["market_date"], "2025-01-20")
+        self.assertIsNotNone(by_name["Llama 4"]["ai_ar0"])
+        self.assertIsNotNone(vis["eventStudy"]["aiAr0"]["pVal"])
+
+
 
 if __name__ == "__main__":
     unittest.main()

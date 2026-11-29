@@ -60,6 +60,59 @@
   color: #ffffff;
   border-color: var(--primary-hover);
 }
+.lab-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.stat-box {
+  background: var(--card-inner);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 11px 13px;
+}
+.stat-box .stat-title {
+  font-size: 10.5px;
+  color: var(--dim);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.stat-box .stat-val {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 3px;
+  color: var(--fg);
+}
+.stat-box .stat-sub {
+  font-size: 11px;
+  color: var(--dim);
+  margin-top: 3px;
+  line-height: 1.35;
+}
+.verdict-note {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  font-size: 12px;
+  color: var(--dim);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 .chart-container {
   position: relative;
   width: 100%;
@@ -71,16 +124,18 @@
 .tooltip-card {
   position: absolute;
   pointer-events: none;
-  background: rgba(15, 19, 28, 0.96);
+  background: rgba(15, 19, 28, 0.97);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   padding: 12px 14px;
-  max-width: 290px;
+  width: 300px;
   z-index: 20;
   font-size: 12px;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.55);
 }
 .tooltip-card[hidden] { display: none; }
+.pos { color: var(--up); }
+.neg { color: var(--danger); }
 </style>
 </head>
 <body>
@@ -112,10 +167,50 @@
   <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
     <div>
       <h1>Vector Cycle &amp; Frontier Model Visualizer</h1>
-      <p class="dim" style="font-size:13px; margin-top:4px;">Live synced structural Bubble Temperature (2020–2026+) mapped against major frontier AI model releases.</p>
+      <p class="dim" style="font-size:13px; margin-top:4px;">Structural Bubble Temperature, AI Complex price trajectory, and PSY BSADF mapped against frontier AI launches across 8 labs (causally snapped forward).</p>
     </div>
     <span class="chip primary mono" id="visGenBadge">SYNCED LIVE</span>
   </div>
+
+  <!-- Empirical Event-Study Summary Strip -->
+  <section class="card" style="margin-top:0; margin-bottom:14px;" aria-labelledby="ev-study-heading">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <h2 id="ev-study-heading" style="margin:0;">Empirical Event-Study Audit (Do Model Releases Move Markets?)</h2>
+      <span id="evFilterTag" class="chip mono" style="font-size:11px;">All Frontier Launches</span>
+    </div>
+
+    <div class="stats-strip">
+      <div class="stat-box">
+        <div class="stat-title">AI Basket AR[0] vs SPY</div>
+        <div class="stat-val mono" id="stAiAr0">–</div>
+        <div class="stat-sub" id="stAiAr0Sub">–</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-title">AI Basket CAR[0,+5]</div>
+        <div class="stat-val mono" id="stAiCar5">–</div>
+        <div class="stat-sub" id="stAiCar5Sub">–</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-title">NVDA Post-Launch CAR[0,+5]</div>
+        <div class="stat-val mono" id="stNvdaCar5">–</div>
+        <div class="stat-sub" id="stNvdaCar5Sub">–</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-title">Bubble Temp Δ[0,+5]</div>
+        <div class="stat-val mono" id="stTempDelta">–</div>
+        <div class="stat-sub" id="stTempDeltaSub">–</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-title" id="stSpecificTitle">Google Launches → GOOGL AR[0]</div>
+        <div class="stat-val mono" id="stSpecificVal">–</div>
+        <div class="stat-sub" id="stSpecificSub">–</div>
+      </div>
+    </div>
+
+    <div class="verdict-note" id="evVerdictNote">
+      <span>Loading statistical baseline…</span>
+    </div>
+  </section>
 
   <!-- Controls Card -->
   <section class="card" style="margin-top:0;">
@@ -123,7 +218,7 @@
       <div class="field-group">
         <label for="searchInput" class="field-label">Jump to frontier model</label>
         <div style="display:flex; align-items:center; gap:8px;">
-          <input id="searchInput" type="search" class="text-input" placeholder="Argon, Opus 5.5, DeepSeek, GPT-4...">
+          <input id="searchInput" type="search" class="text-input" placeholder="Neon, Opus 5.5, Grok, Qwen, GPT-4...">
           <span id="searchCount" class="dim mono" style="font-size:11.5px;" aria-live="polite"></span>
         </div>
       </div>
@@ -154,11 +249,14 @@
       <div class="pill-group" role="group" aria-label="Filter by AI Lab" id="labFilters">
         <span class="dim" style="font-size:12px; font-weight:600;">Lab:</span>
         <button type="button" class="btn-ctl btn-lab" data-lab="all" aria-pressed="true">All</button>
-        <button type="button" class="btn-ctl btn-lab" data-lab="OpenAI" aria-pressed="false">OpenAI</button>
-        <button type="button" class="btn-ctl btn-lab" data-lab="Google" aria-pressed="false">Google</button>
-        <button type="button" class="btn-ctl btn-lab" data-lab="Anthropic" aria-pressed="false">Anthropic</button>
-        <button type="button" class="btn-ctl btn-lab" data-lab="Meta" aria-pressed="false">Meta</button>
-        <button type="button" class="btn-ctl btn-lab" data-lab="DeepSeek" aria-pressed="false">DeepSeek</button>
+        <button type="button" class="btn-ctl btn-lab" data-lab="OpenAI" aria-pressed="false"><span class="lab-dot" style="background:#10b981;"></span>OpenAI</button>
+        <button type="button" class="btn-ctl btn-lab" data-lab="Google" aria-pressed="false"><span class="lab-dot" style="background:#3b82f6;"></span>Google</button>
+        <button type="button" class="btn-ctl btn-lab" data-lab="Anthropic" aria-pressed="false"><span class="lab-dot" style="background:#f59e0b;"></span>Anthropic</button>
+        <button type="button" class="btn-ctl btn-lab" data-lab="Meta" aria-pressed="false"><span class="lab-dot" style="background:#818cf8;"></span>Meta</button>
+        <button type="button" class="btn-ctl btn-lab" data-lab="DeepSeek" aria-pressed="false"><span class="lab-dot" style="background:#06b6d4;"></span>DeepSeek</button>
+        <button type="button" class="btn-ctl btn-lab" data-lab="xAI" aria-pressed="false"><span class="lab-dot" style="background:#ec4899;"></span>xAI</button>
+        <button type="button" class="btn-ctl btn-lab" data-lab="Alibaba" aria-pressed="false"><span class="lab-dot" style="background:#f97316;"></span>Alibaba</button>
+        <button type="button" class="btn-ctl btn-lab" data-lab="Mistral" aria-pressed="false"><span class="lab-dot" style="background:#a855f7;"></span>Mistral</button>
       </div>
 
       <div class="pill-group" style="font-size:12px; color:var(--dim);">
@@ -169,7 +267,13 @@
           <input type="checkbox" id="toggleLabels" checked> Model labels
         </label>
         <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
-          <input type="checkbox" id="toggleV3"> Overlay v3 (250d)
+          <input type="checkbox" id="toggleAiIndex" checked> AI Complex Index
+        </label>
+        <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+          <input type="checkbox" id="toggleBsadf"> PSY BSADF
+        </label>
+        <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+          <input type="checkbox" id="toggleV3"> v3 (250d)
         </label>
         <span class="mono" id="zoomLevelIndicator" style="font-size:11px;">Zoom: 1.0x</span>
       </div>
@@ -179,10 +283,10 @@
   <!-- Vector SVG Chart -->
   <section class="card">
     <div id="chartContainer" class="chart-container">
-      <svg id="chartSvg" role="img" aria-label="Interactive Bubble Temperature time series with frontier AI model release markers" style="width:100%; height:100%; display:block;">
+      <svg id="chartSvg" role="img" aria-label="Interactive Bubble Temperature, AI Complex Index, and PSY BSADF time series with frontier AI model release markers" style="width:100%; height:100%; display:block;">
         <defs>
           <linearGradient id="curveGradient" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#ef4444" stop-opacity="0.32"/>
+            <stop offset="0%" stop-color="#ef4444" stop-opacity="0.30"/>
             <stop offset="65%" stop-color="#ef4444" stop-opacity="0.06"/>
             <stop offset="100%" stop-color="#ef4444" stop-opacity="0.0"/>
           </linearGradient>
@@ -190,6 +294,7 @@
         <g id="gridGroup"></g>
         <g id="bandsGroup"></g>
         <g id="areaGroup"></g>
+        <g id="overlayGroup"></g>
         <g id="curveGroup"></g>
         <g id="axesGroup"></g>
         <g id="modelsGroup"></g>
@@ -203,34 +308,49 @@
         </div>
         <div style="display:flex; flex-direction:column; gap:4px;">
           <div style="display:flex; justify-content:space-between;"><span class="dim">Release:</span><span id="ttReleaseDate" class="mono"></span></div>
-          <div style="display:flex; justify-content:space-between;"><span class="dim">Trading Day:</span><span id="ttMarketDate" class="mono"></span></div>
+          <div style="display:flex; justify-content:space-between;"><span class="dim">Trading Day (t=0):</span><span id="ttMarketDate" class="mono"></span></div>
           <div style="display:flex; justify-content:space-between;"><span class="dim">Temperature:</span><span id="ttTemp" class="mono" style="font-weight:700;"></span></div>
-          <div style="display:flex; justify-content:space-between;"><span class="dim">Band:</span><span id="ttBand" style="font-weight:600; text-transform:uppercase;"></span></div>
+          <div style="display:flex; justify-content:space-between;"><span class="dim">Band / ΔT +5d:</span><span id="ttBandDelta" class="mono"></span></div>
+          <div style="display:flex; justify-content:space-between;"><span class="dim">AI AR[0] vs SPY:</span><span id="ttAiAr0" class="mono"></span></div>
+          <div style="display:flex; justify-content:space-between;"><span class="dim">NVDA CAR[0,+5]:</span><span id="ttNvdaCar5" class="mono"></span></div>
+          <div style="display:flex; justify-content:space-between;"><span class="dim">GOOGL AR[0]:</span><span id="ttGooglAr0" class="mono"></span></div>
           <p id="ttNotes" class="dim" style="font-size:11px; border-top:1px solid var(--line); padding-top:6px; margin-top:4px;"></p>
         </div>
       </div>
     </div>
 
     <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:10px; font-size:12px;" class="mono dim">
-      <div id="hoverInfo">Hover or scroll/drag to inspect daily Bubble Temperature</div>
+      <div id="hoverInfo">Hover or scroll/drag to inspect daily series</div>
+      <div id="legendInfo" style="display:flex; gap:12px; flex-wrap:wrap;">
+        <span><span style="color:#ef4444;">━━</span> Temp (0–100)</span>
+        <span><span style="color:#38bdf8;">━━</span> AI Index (Right Axis)</span>
+        <span><span style="color:#f59e0b;">- -</span> PSY BSADF (Right/Norm)</span>
+        <span><span style="color:#818cf8;">┄</span> v3 (250d)</span>
+      </div>
       <div id="activeRangeInfo">–</div>
     </div>
   </section>
 
   <!-- Launch Registry Table -->
   <section class="card">
-    <h2 id="reg-cap">Frontier AI Model Release Registry</h2>
-    <div tabindex="0" role="region" aria-labelledby="reg-cap" class="table-wrapper" style="max-block-size:380px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+      <h2 id="reg-cap" style="margin:0;">Frontier AI Model Release Registry</h2>
+      <span id="registryCount" class="dim mono" style="font-size:11.5px;"></span>
+    </div>
+    <div tabindex="0" role="region" aria-labelledby="reg-cap" class="table-wrapper" style="max-block-size:420px;">
       <table>
-        <caption class="visually-hidden">Chronological table of frontier AI models and Bubble Temperature at release</caption>
+        <caption class="visually-hidden">Chronological table of frontier AI models, Bubble Temperature at release, and empirical market reactions</caption>
         <thead>
           <tr>
             <th scope="col">Model</th>
             <th scope="col">Lab</th>
-            <th scope="col">Public Launch</th>
-            <th scope="col">Market Date</th>
-            <th scope="col" class="num">Bubble Temp</th>
-            <th scope="col">Band</th>
+            <th scope="col">Launch</th>
+            <th scope="col">Trading Day</th>
+            <th scope="col" class="num">Temp</th>
+            <th scope="col" class="num">AI AR[0]</th>
+            <th scope="col" class="num">NVDA CAR[0,+5]</th>
+            <th scope="col" class="num">GOOGL AR[0]</th>
+            <th scope="col" class="num">ΔT +5d</th>
             <th scope="col">Significance</th>
           </tr>
         </thead>
@@ -273,18 +393,18 @@ const hoverInfo = document.getElementById("hoverInfo");
 const zoomIndicator = document.getElementById("zoomLevelIndicator");
 const searchInput = document.getElementById("searchInput");
 
-const timestamps = DATA.series.dates.map(d => new Date(d).getTime());
-const modelIndices = (DATA.models || []).map(m => {
-  const targetTime = new Date(m.market_date).getTime();
-  let bestIdx = 0, minDiff = Infinity;
-  timestamps.forEach((t, i) => {
-    const diff = Math.abs(t - targetTime);
-    if (diff < minDiff) { minDiff = diff; bestIdx = i; }
-  });
-  return { ...m, seriesIdx: bestIdx };
+const dateIndexMap = new Map(DATA.series.dates.map((d, i) => [d, i]));
+const modelIndices = (DATA.models || []).map((m, uid) => {
+  const exactIdx = dateIndexMap.get(m.market_date);
+  let bestIdx = exactIdx !== undefined ? exactIdx : 0;
+  if (exactIdx === undefined) {
+    const idxFound = DATA.series.dates.findIndex(d => d >= m.date);
+    bestIdx = idxFound >= 0 ? idxFound : Math.max(0, DATA.series.dates.length - 1);
+  }
+  return { ...m, uid, seriesIdx: bestIdx };
 });
 
-const PADDING = { top: 30, right: 48, bottom: 42, left: 48 };
+const PADDING = { top: 30, right: 64, bottom: 42, left: 48 };
 function getDims() {
   const rect = container.getBoundingClientRect();
   const width = rect.width || 1100;
@@ -305,19 +425,133 @@ function yFromTemp(temp, dims) {
   const norm = Math.max(0, Math.min(100, temp)) / 100;
   return PADDING.top + (1 - norm) * dims.plotHeight;
 }
+function yFromVal(val, lo, hi, dims) {
+  const norm = Math.max(0, Math.min(1, (val - lo) / Math.max(1e-6, hi - lo)));
+  return PADDING.top + (1 - norm) * dims.plotHeight;
+}
+function fmtPct(v, decimals = 2) {
+  if (v === null || v === undefined || Number.isNaN(v)) return "–";
+  const sign = v > 0 ? "+" : "";
+  return `${sign}${v.toFixed(decimals)}%`;
+}
+function fmtSigned(v, decimals = 1) {
+  if (v === null || v === undefined || Number.isNaN(v)) return "–";
+  const sign = v > 0 ? "+" : "";
+  return `${sign}${v.toFixed(decimals)}`;
+}
+function pctClass(v) {
+  if (v === null || v === undefined || Number.isNaN(v)) return "dim";
+  return v > 0 ? "pos" : (v < 0 ? "neg" : "dim");
+}
+
+function getFilteredModels(respectDomain = false) {
+  const q = searchInput.value.trim().toLowerCase();
+  return modelIndices
+    .filter(m => (state.activeLab === "all" || m.lab === state.activeLab))
+    .filter(m => !q || m.name.toLowerCase().includes(q) || m.lab.toLowerCase().includes(q))
+    .filter(m => !respectDomain || (m.seriesIdx >= state.domainMin - 2 && m.seriesIdx <= state.domainMax + 2))
+    .sort((a, b) => a.seriesIdx - b.seriesIdx);
+}
+
+function renderEventStudyStrip() {
+  const es = DATA.eventStudy || {};
+  const visible = getFilteredModels(true);
+  const subset = state.activeLab === "all" && !searchInput.value.trim() ? modelIndices : getFilteredModels(false);
+  const tagEl = document.getElementById("evFilterTag");
+  tagEl.textContent = state.activeLab === "all"
+    ? `${visible.length} visible / ${modelIndices.length} launches · ${es.nLabs || 8} labs`
+    : `${state.activeLab}: ${subset.length} launches`;
+
+  const meanOf = (arr, key) => {
+    const vals = arr.map(m => m[key]).filter(v => v !== null && v !== undefined && !Number.isNaN(v));
+    if (!vals.length) return { n: 0, mean: null, hit: null };
+    return {
+      n: vals.length,
+      mean: vals.reduce((a, b) => a + b, 0) / vals.length,
+      hit: (vals.filter(v => v > 0).length / vals.length) * 100
+    };
+  };
+
+  const isGlobal = state.activeLab === "all" && !searchInput.value.trim();
+  const sAi0 = isGlobal && es.aiAr0 ? { mean: es.aiAr0.evMean, hit: es.aiAr0.hitPct, p: es.aiAr0.pVal, base: es.aiAr0.baseMean } : meanOf(subset, "ai_ar0");
+  const sAi5 = isGlobal && es.aiCar5 ? { mean: es.aiCar5.evMean, hit: es.aiCar5.hitPct, p: es.aiCar5.pVal, base: es.aiCar5.baseMean } : meanOf(subset, "ai_car5");
+  const sNv5 = isGlobal && es.nvdaCar5 ? { mean: es.nvdaCar5.evMean, hit: es.nvdaCar5.hitPct, p: es.nvdaCar5.pVal, base: es.nvdaCar5.baseMean } : meanOf(subset, "nvda_car5");
+  const sDt5 = isGlobal && es.tempDelta5 ? { mean: es.tempDelta5.evMean, hit: es.tempDelta5.hitPct, p: es.tempDelta5.pVal, base: es.tempDelta5.baseMean } : meanOf(subset, "dtemp_5");
+
+  const setBox = (valId, subId, valText, valCls, subText) => {
+    const vEl = document.getElementById(valId);
+    vEl.textContent = valText;
+    vEl.className = `stat-val mono ${valCls}`;
+    document.getElementById(subId).textContent = subText;
+  };
+
+  setBox(
+    "stAiAr0", "stAiAr0Sub",
+    fmtPct(sAi0.mean), pctClass(sAi0.mean),
+    isGlobal && sAi0.p != null
+      ? `Hit ${sAi0.hit}% · vs ${fmtPct(sAi0.base)} non-event (p=${sAi0.p})`
+      : `n=${subset.length} launches · hit ${(sAi0.hit ?? 0).toFixed(1)}%`
+  );
+  setBox(
+    "stAiCar5", "stAiCar5Sub",
+    fmtPct(sAi5.mean), pctClass(sAi5.mean),
+    isGlobal && sAi5.p != null
+      ? `vs ${fmtPct(sAi5.base)} non-event baseline (p=${sAi5.p})`
+      : `5-day AI basket excess vs SPY`
+  );
+  setBox(
+    "stNvdaCar5", "stNvdaCar5Sub",
+    fmtPct(sNv5.mean), pctClass(sNv5.mean),
+    isGlobal && sNv5.p != null
+      ? `Hit ${sNv5.hit}% · vs ${fmtPct(sNv5.base)} baseline (p=${sNv5.p})`
+      : `NVDA 5-day post-release excess vs SPY`
+  );
+  setBox(
+    "stTempDelta", "stTempDeltaSub",
+    fmtSigned(sDt5.mean, 2), pctClass(sDt5.mean),
+    isGlobal && sDt5.p != null
+      ? `vs ${fmtSigned(sDt5.base, 2)} non-event baseline (p=${sDt5.p})`
+      : `Bubble Temperature 5d shift after launch`
+  );
+
+  if (isGlobal && es.googleAr0) {
+    document.getElementById("stSpecificTitle").textContent = `Google Launches → GOOGL AR[0]`;
+    setBox(
+      "stSpecificVal", "stSpecificSub",
+      fmtPct(es.googleAr0.mean), pctClass(es.googleAr0.mean),
+      `${es.googleAr0.hitPct}% win rate (n=${es.googleAr0.n}, p=${es.googleAr0.binomPval}) · NVDA ${fmtPct(es.googleAr0.nvdaMean)}`
+    );
+  } else {
+    const gOwn = meanOf(subset, "googl_ar0");
+    document.getElementById("stSpecificTitle").textContent = `${state.activeLab === "all" ? "Filtered" : state.activeLab} → GOOGL AR[0]`;
+    setBox(
+      "stSpecificVal", "stSpecificSub",
+      fmtPct(gOwn.mean), pctClass(gOwn.mean),
+      `GOOGL 1d excess vs SPY across active filter`
+    );
+  }
+
+  const verdict = document.getElementById("evVerdictNote");
+  if (es.aiAr0 && es.nvdaCar5) {
+    verdict.innerHTML = `<span><strong>Empirical verdict (${es.nEventDays} event days vs. ${es.nBaseDays} non-event days since ${es.eraStart}):</strong> Frontier launches have no aggregate launch-day effect on AI stocks (<code>p=${es.aiAr0.pVal}</code>) or Bubble Temperature (<code>p=${es.tempDelta5?.pVal ?? "–"}</code>).</span>` +
+      `<span>Notable patterns: <code>NVDA CAR[0,+5]</code> cools off (<code>${fmtPct(es.nvdaCar5.evMean)}</code>, <code>p=${es.nvdaCar5.pVal}</code>); Google releases pop <code>GOOGL</code> at t=0 (<code>${es.googleAr0?.hitPct ?? "–"}%</code> win rate).</span>`;
+  }
+}
 
 function drawChart() {
   const dims = getDims();
   const showBands = document.getElementById("toggleBands").checked;
   const showLabels = document.getElementById("toggleLabels").checked;
+  const showAiIndex = document.getElementById("toggleAiIndex").checked;
+  const showBsadf = document.getElementById("toggleBsadf").checked;
   const showV3 = document.getElementById("toggleV3").checked;
   const totalLen = Math.max(1, DATA.series.dates.length - 1);
   const curSpan = state.domainMax - state.domainMin;
 
   zoomIndicator.textContent = `Zoom: ${(totalLen / Math.max(1, curSpan)).toFixed(1)}x (${Math.round(curSpan)}d)`;
-  const startD = DATA.series.dates[Math.max(0, Math.floor(state.domainMin))] || "";
-  const endD = DATA.series.dates[Math.min(totalLen, Math.ceil(state.domainMax))] || "";
-  document.getElementById("activeRangeInfo").textContent = `${startD} to ${endD}`;
+  const startIdx = Math.max(0, Math.floor(state.domainMin));
+  const endIdx = Math.min(totalLen, Math.ceil(state.domainMax));
+  document.getElementById("activeRangeInfo").textContent = `${DATA.series.dates[startIdx] || ""} to ${DATA.series.dates[endIdx] || ""}`;
 
   const bandsG = document.getElementById("bandsGroup");
   bandsG.innerHTML = "";
@@ -331,7 +565,7 @@ function drawChart() {
     ].forEach(z => {
       const yTop = yFromTemp(z.max, dims);
       const h = yFromTemp(z.min, dims) - yTop;
-      bandsG.innerHTML += `<rect x="${PADDING.left}" y="${yTop}" width="${dims.plotWidth}" height="${h}" fill="${z.fill}" opacity="0.38" />
+      bandsG.innerHTML += `<rect x="${PADDING.left}" y="${yTop}" width="${dims.plotWidth}" height="${h}" fill="${z.fill}" opacity="0.34" />
         <text x="${PADDING.left + 8}" y="${yTop + 15}" fill="${z.color}" font-size="10" font-weight="700" opacity="0.7">${z.name}</text>`;
     });
   }
@@ -353,17 +587,43 @@ function drawChart() {
     }
   }
 
+  // Compute viewport ranges for AI Index & BSADF
+  let aiLo = Infinity, aiHi = -Infinity;
+  let bsLo = Infinity, bsHi = -Infinity;
+  for (let i = startIdx; i <= endIdx; i++) {
+    const av = DATA.series.ai_rebased?.[i];
+    if (av != null && Number.isFinite(av)) { if (av < aiLo) aiLo = av; if (av > aiHi) aiHi = av; }
+    const bv = DATA.series.bsadf?.[i];
+    if (bv != null && Number.isFinite(bv)) { if (bv < bsLo) bsLo = bv; if (bv > bsHi) bsHi = bv; }
+  }
+  if (!Number.isFinite(aiLo) || aiHi <= aiLo) { aiLo = 80; aiHi = 1000; }
+  else { const pad = (aiHi - aiLo) * 0.08; aiLo = Math.max(0, aiLo - pad); aiHi += pad; }
+  if (!Number.isFinite(bsLo) || bsHi <= bsLo) { bsLo = -2; bsHi = 4; }
+  else { bsLo = Math.min(-1.2, bsLo - 0.3); bsHi = Math.max(2.2, bsHi + 0.4); }
+
   const axesG = document.getElementById("axesGroup");
-  axesG.innerHTML = `<line x1="${PADDING.left}" y1="${PADDING.top}" x2="${PADDING.left}" y2="${PADDING.top + dims.plotHeight}" stroke="#303d56" />
+  let axesSvg = `<line x1="${PADDING.left}" y1="${PADDING.top}" x2="${PADDING.left}" y2="${PADDING.top + dims.plotHeight}" stroke="#303d56" />
     <line x1="${PADDING.left}" y1="${PADDING.top + dims.plotHeight}" x2="${PADDING.left + dims.plotWidth}" y2="${PADDING.top + dims.plotHeight}" stroke="#303d56" />`;
   [0, 25, 45, 60, 75, 100].forEach(val => {
     const y = yFromTemp(val, dims);
-    axesG.innerHTML += `<text x="${PADDING.left - 8}" y="${y + 4}" fill="#94a3b8" font-size="10" text-anchor="end" font-family="monospace">${val}</text>`;
+    axesSvg += `<text x="${PADDING.left - 8}" y="${y + 4}" fill="#94a3b8" font-size="10" text-anchor="end" font-family="monospace">${val}</text>`;
   });
+  if (showAiIndex || showBsadf) {
+    const rx = PADDING.left + dims.plotWidth;
+    axesSvg += `<line x1="${rx}" y1="${PADDING.top}" x2="${rx}" y2="${PADDING.top + dims.plotHeight}" stroke="#303d56" />`;
+    const rLo = showAiIndex ? aiLo : bsLo;
+    const rHi = showAiIndex ? aiHi : bsHi;
+    const rColor = showAiIndex ? "#38bdf8" : "#f59e0b";
+    [0, 0.25, 0.5, 0.75, 1].forEach(frac => {
+      const val = rLo + frac * (rHi - rLo);
+      const y = PADDING.top + (1 - frac) * dims.plotHeight;
+      const txt = showAiIndex ? Math.round(val).toString() : val.toFixed(1);
+      axesSvg += `<text x="${rx + 8}" y="${y + 4}" fill="${rColor}" font-size="10" text-anchor="start" font-family="monospace">${txt}</text>`;
+    });
+  }
+  axesG.innerHTML = axesSvg;
 
-  const startIdx = Math.max(0, Math.floor(state.domainMin));
-  const endIdx = Math.min(totalLen, Math.ceil(state.domainMax));
-  let pathD = "", areaD = "", v3D = "", firstX = null, lastX = null;
+  let pathD = "", areaD = "", v3D = "", aiD = "", bsD = "", firstX = null, lastX = null;
   for (let i = startIdx; i <= endIdx; i++) {
     const x = xFromIndex(i, dims);
     const y = yFromTemp(DATA.series.temps[i], dims);
@@ -379,40 +639,76 @@ function drawChart() {
       const y3 = yFromTemp(DATA.series.temps_v3[i], dims);
       v3D += (v3D === "" ? `M ${x.toFixed(1)} ${y3.toFixed(1)}` : ` L ${x.toFixed(1)} ${y3.toFixed(1)}`);
     }
+    if (showAiIndex && DATA.series.ai_rebased?.[i] != null) {
+      const ya = yFromVal(DATA.series.ai_rebased[i], aiLo, aiHi, dims);
+      aiD += (aiD === "" ? `M ${x.toFixed(1)} ${ya.toFixed(1)}` : ` L ${x.toFixed(1)} ${ya.toFixed(1)}`);
+    }
+    if (showBsadf && DATA.series.bsadf?.[i] != null) {
+      const yb = yFromVal(DATA.series.bsadf[i], bsLo, bsHi, dims);
+      bsD += (bsD === "" ? `M ${x.toFixed(1)} ${yb.toFixed(1)}` : ` L ${x.toFixed(1)} ${yb.toFixed(1)}`);
+    }
     lastX = x;
   }
   if (firstX !== null && lastX !== null) areaD += ` L ${lastX.toFixed(1)} ${yFromTemp(0, dims).toFixed(1)} Z`;
 
+  let overlaySvg = "";
+  if (showAiIndex && aiD) overlaySvg += `<path d="${aiD}" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.82" />`;
+  if (showBsadf && bsD) {
+    const yCrit = yFromVal(1.4, bsLo, bsHi, dims);
+    overlaySvg += `<line x1="${PADDING.left}" y1="${yCrit.toFixed(1)}" x2="${PADDING.left + dims.plotWidth}" y2="${yCrit.toFixed(1)}" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,4" opacity="0.45" />`;
+    overlaySvg += `<path d="${bsD}" fill="none" stroke="#f59e0b" stroke-width="1.35" stroke-dasharray="5,3" opacity="0.88" />`;
+  }
+  document.getElementById("overlayGroup").innerHTML = overlaySvg;
   document.getElementById("areaGroup").innerHTML = `<path d="${areaD}" fill="url(#curveGradient)" />`;
   document.getElementById("curveGroup").innerHTML =
-    `<path d="${pathD}" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linejoin="round" />` +
+    `<path d="${pathD}" fill="none" stroke="#ef4444" stroke-width="2.1" stroke-linejoin="round" />` +
     (showV3 && v3D ? `<path d="${v3D}" fill="none" stroke="#818cf8" stroke-width="1.3" stroke-dasharray="4,3" />` : "");
 
   const modelsG = document.getElementById("modelsGroup");
   modelsG.innerHTML = "";
-  const filtered = modelIndices
-    .filter(m => (state.activeLab === "all" || m.lab === state.activeLab) && m.seriesIdx >= state.domainMin - 2 && m.seriesIdx <= state.domainMax + 2)
-    .sort((a, b) => a.seriesIdx - b.seriesIdx);
+  const visible = getFilteredModels(true);
 
-  filtered.forEach((m, i) => {
+  // Lane-based horizontal collision avoidance across 8 alternating Y tiers
+  const laneLastX = Array(8).fill(-Infinity);
+  const minLabelGap = 112;
+  let labelsSvg = "", dotsSvg = "";
+  visible.forEach((m, i) => {
     const x = xFromIndex(m.seriesIdx, dims);
     const y = yFromTemp(m.temp, dims);
-    const hi = state.highlightIndex === m.seriesIdx;
-    const isUpper = m.temp > 50 ? i % 2 === 0 : i % 2 !== 0;
-    const labelY = isUpper ? Math.max(PADDING.top + 20, y - 42 - (i % 3) * 20) : Math.min(PADDING.top + dims.plotHeight - 20, y + 42 + (i % 3) * 20);
+    const hi = state.highlightIndex === m.uid;
+
     if (showLabels || hi) {
-      modelsG.innerHTML += `<line x1="${x}" y1="${y}" x2="${x}" y2="${labelY}" stroke="${m.color}" stroke-dasharray="2,2" opacity="0.7" />
-        <g transform="translate(${x},${labelY})" style="cursor:pointer;" data-idx="${m.seriesIdx}">
-          <rect x="-58" y="-12" width="116" height="24" rx="5" fill="#0f131c" stroke="${m.color}" stroke-width="${hi ? 2.2 : 1.1}" />
-          <text x="0" y="3" fill="#f1f5f9" font-size="10" font-weight="600" text-anchor="middle">${m.name}</text>
-        </g>`;
+      const preferUpper = m.temp > 52 ? (i % 2 === 0) : (i % 2 !== 0);
+      const order = preferUpper ? [0, 2, 4, 6, 1, 3, 5, 7] : [1, 3, 5, 7, 0, 2, 4, 6];
+      let chosenLane = -1;
+      for (const lane of order) {
+        if (x - laneLastX[lane] >= minLabelGap) { chosenLane = lane; break; }
+      }
+      if (hi && chosenLane === -1) chosenLane = order[0];
+
+      if (chosenLane !== -1) {
+        laneLastX[chosenLane] = x;
+        const tier = Math.floor(chosenLane / 2);
+        const upper = chosenLane % 2 === 0;
+        const labelY = upper
+          ? Math.max(PADDING.top + 18, y - 36 - tier * 24)
+          : Math.min(PADDING.top + dims.plotHeight - 18, y + 36 + tier * 24);
+        const w = Math.max(84, Math.min(148, m.name.length * 6.3 + 16));
+        labelsSvg += `<line x1="${x}" y1="${y}" x2="${x}" y2="${labelY}" stroke="${m.color}" stroke-dasharray="2,2" opacity="${hi ? 0.95 : 0.6}" />
+          <g transform="translate(${x},${labelY})" style="cursor:pointer;" data-uid="${m.uid}">
+            <rect x="${-w / 2}" y="-11" width="${w}" height="22" rx="5" fill="#0f131c" stroke="${m.color}" stroke-width="${hi ? 2.2 : 1.0}" />
+            <text x="0" y="3.5" fill="#f1f5f9" font-size="10" font-weight="600" text-anchor="middle">${m.name}</text>
+          </g>`;
+      }
     }
-    modelsG.innerHTML += `<circle cx="${x}" cy="${y}" r="${hi ? 7.5 : 5}" fill="${m.color}" stroke="#ffffff" stroke-width="1.5" style="cursor:pointer;" data-idx="${m.seriesIdx}" />`;
+    dotsSvg += `<circle cx="${x}" cy="${y}" r="${hi ? 7.5 : 4.5}" fill="${m.color}" stroke="#ffffff" stroke-width="${hi ? 2 : 1.3}" style="cursor:pointer;" data-uid="${m.uid}" />`;
   });
+  modelsG.innerHTML = labelsSvg + dotsSvg;
+  renderEventStudyStrip();
 }
 
-function showTooltipFor(idx) {
-  const m = modelIndices.find(item => item.seriesIdx === idx);
+function showTooltipFor(uid) {
+  const m = modelIndices.find(item => item.uid === uid);
   if (!m) return;
   document.getElementById("ttName").textContent = m.name;
   const labEl = document.getElementById("ttLab");
@@ -421,26 +717,37 @@ function showTooltipFor(idx) {
   labEl.style.color = m.color;
   document.getElementById("ttReleaseDate").textContent = m.date;
   document.getElementById("ttMarketDate").textContent = m.market_date;
-  document.getElementById("ttTemp").textContent = `${m.temp} / 100`;
-  document.getElementById("ttBand").textContent = m.band;
+  document.getElementById("ttTemp").textContent = `${m.temp.toFixed(1)} / 100`;
+  document.getElementById("ttBandDelta").textContent = `${m.band} (${fmtSigned(m.dtemp_5, 1)})`;
+
+  const setMetric = (id, val) => {
+    const el = document.getElementById(id);
+    el.textContent = fmtPct(val);
+    el.className = `mono ${pctClass(val)}`;
+  };
+  setMetric("ttAiAr0", m.ai_ar0);
+  setMetric("ttNvdaCar5", m.nvda_car5);
+  setMetric("ttGooglAr0", m.googl_ar0);
   document.getElementById("ttNotes").textContent = m.notes;
 
   const dims = getDims();
-  const x = xFromIndex(idx, dims);
+  const x = xFromIndex(m.seriesIdx, dims);
   const y = yFromTemp(m.temp, dims);
   tooltip.hidden = false;
   let left = x + 14;
-  if (left + 290 > dims.width) left = x - 304;
+  if (left + 305 > dims.width) left = x - 314;
   tooltip.style.left = `${Math.max(8, left)}px`;
-  tooltip.style.top = `${Math.max(8, y - 48)}px`;
+  tooltip.style.top = `${Math.max(8, Math.min(dims.height - 190, y - 56))}px`;
 }
 
-function focusModel(seriesIdx) {
-  state.highlightIndex = seriesIdx;
-  state.domainMin = Math.max(0, seriesIdx - 22);
-  state.domainMax = Math.min(state.baseMax, seriesIdx + 22);
+function focusModel(uid) {
+  const m = modelIndices.find(item => item.uid === uid);
+  if (!m) return;
+  state.highlightIndex = uid;
+  state.domainMin = Math.max(0, m.seriesIdx - 22);
+  state.domainMax = Math.min(state.baseMax, m.seriesIdx + 22);
   drawChart();
-  showTooltipFor(seriesIdx);
+  showTooltipFor(uid);
 }
 
 function zoomBy(factor, centerIdx = null) {
@@ -471,27 +778,62 @@ function setPreset(preset) {
   drawChart();
 }
 
+function renderTable() {
+  const tbody = document.getElementById("tableBody");
+  const rows = getFilteredModels(false);
+  document.getElementById("registryCount").textContent = `Showing ${rows.length} of ${modelIndices.length} frontier releases`;
+  tbody.innerHTML = "";
+  rows.forEach(m => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><button type="button" class="btn-ctl" style="padding:3px 8px; min-block-size:26px;" data-focus-uid="${m.uid}">${m.name}</button></td>
+      <td><span class="chip" style="border-color:${m.color}; color:${m.color};">${m.lab}</span></td>
+      <td class="mono">${m.date}</td>
+      <td class="mono dim">${m.market_date}</td>
+      <td class="num mono">${m.temp.toFixed(1)}</td>
+      <td class="num mono ${pctClass(m.ai_ar0)}">${fmtPct(m.ai_ar0)}</td>
+      <td class="num mono ${pctClass(m.nvda_car5)}">${fmtPct(m.nvda_car5)}</td>
+      <td class="num mono ${pctClass(m.googl_ar0)}">${fmtPct(m.googl_ar0)}</td>
+      <td class="num mono ${pctClass(m.dtemp_5)}">${fmtSigned(m.dtemp_5, 1)}</td>
+      <td class="dim">${m.notes}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
 document.querySelectorAll(".btn-preset").forEach(b => b.addEventListener("click", () => setPreset(b.dataset.preset)));
 document.querySelectorAll(".btn-lab").forEach(b => b.addEventListener("click", () => {
   state.activeLab = b.dataset.lab;
   document.querySelectorAll(".btn-lab").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  state.highlightIndex = -1;
+  tooltip.hidden = true;
+  renderTable();
   drawChart();
 }));
 document.getElementById("zoomInBtn").addEventListener("click", () => zoomBy(1.35));
 document.getElementById("zoomOutBtn").addEventListener("click", () => zoomBy(0.74));
-document.getElementById("resetZoomBtn").addEventListener("click", () => { state.highlightIndex = -1; tooltip.hidden = true; setPreset("all"); });
-["toggleBands", "toggleLabels", "toggleV3"].forEach(id => document.getElementById(id).addEventListener("change", drawChart));
+document.getElementById("resetZoomBtn").addEventListener("click", () => {
+  state.highlightIndex = -1;
+  tooltip.hidden = true;
+  searchInput.value = "";
+  document.getElementById("searchCount").textContent = "";
+  renderTable();
+  setPreset("all");
+});
+["toggleBands", "toggleLabels", "toggleAiIndex", "toggleBsadf", "toggleV3"].forEach(id => {
+  document.getElementById(id).addEventListener("change", drawChart);
+});
 
 document.getElementById("modelsGroup").addEventListener("click", e => {
-  const node = e.target.closest("[data-idx]");
-  if (node) focusModel(Number(node.dataset.idx));
+  const node = e.target.closest("[data-uid]");
+  if (node) focusModel(Number(node.dataset.uid));
 });
 document.getElementById("modelsGroup").addEventListener("mouseover", e => {
-  const node = e.target.closest("[data-idx]");
-  if (node) showTooltipFor(Number(node.dataset.idx));
+  const node = e.target.closest("[data-uid]");
+  if (node) showTooltipFor(Number(node.dataset.uid));
 });
 document.getElementById("modelsGroup").addEventListener("mouseout", e => {
-  if (e.target.closest("[data-idx]")) tooltip.hidden = true;
+  if (e.target.closest("[data-uid]")) tooltip.hidden = true;
 });
 
 container.addEventListener("wheel", e => {
@@ -502,7 +844,7 @@ container.addEventListener("wheel", e => {
 }, { passive: false });
 
 container.addEventListener("mousedown", e => {
-  if (e.target.closest("[data-idx]")) return;
+  if (e.target.closest("[data-uid]")) return;
   state.isDragging = true;
   state.dragStartX = e.clientX;
   state.dragDomainMin = state.domainMin;
@@ -529,10 +871,15 @@ window.addEventListener("mousemove", e => {
     const idx = Math.round(indexFromX(mx, dims));
     if (idx >= 0 && idx < DATA.series.dates.length) {
       const tempVal = DATA.series.temps[idx];
+      const aiVal = DATA.series.ai_rebased?.[idx];
+      const bsVal = DATA.series.bsadf?.[idx];
       document.getElementById("cursorGroup").innerHTML =
         `<line x1="${mx}" y1="${PADDING.top}" x2="${mx}" y2="${PADDING.top + dims.plotHeight}" stroke="#64748b" stroke-dasharray="3,3" />
          <circle cx="${mx}" cy="${yFromTemp(tempVal, dims)}" r="4.5" fill="#ef4444" stroke="#fff" stroke-width="1.5" />`;
-      hoverInfo.textContent = `${DATA.series.dates[idx]} · Structural Temperature: ${tempVal.toFixed(1)} / 100`;
+      const parts = [`${DATA.series.dates[idx]} · Temp: ${tempVal.toFixed(1)}`];
+      if (aiVal != null) parts.push(`AI Index: ${aiVal.toFixed(1)}`);
+      if (bsVal != null) parts.push(`BSADF: ${bsVal.toFixed(2)}`);
+      hoverInfo.textContent = parts.join(" · ");
     }
   } else {
     document.getElementById("cursorGroup").innerHTML = "";
@@ -542,32 +889,31 @@ window.addEventListener("mouseup", () => { state.isDragging = false; container.c
 
 searchInput.addEventListener("input", e => {
   const q = e.target.value.trim().toLowerCase();
-  if (!q) { document.getElementById("searchCount").textContent = ""; state.highlightIndex = -1; tooltip.hidden = true; drawChart(); return; }
-  const match = modelIndices.find(m => m.name.toLowerCase().includes(q) || m.lab.toLowerCase().includes(q));
-  if (match) { document.getElementById("searchCount").textContent = match.name; focusModel(match.seriesIdx); }
-  else { document.getElementById("searchCount").textContent = "0 matches"; }
+  renderTable();
+  if (!q) {
+    document.getElementById("searchCount").textContent = "";
+    state.highlightIndex = -1;
+    tooltip.hidden = true;
+    drawChart();
+    return;
+  }
+  const matches = getFilteredModels(false);
+  if (matches.length) {
+    document.getElementById("searchCount").textContent = `${matches.length} match${matches.length > 1 ? "es" : ""}`;
+    focusModel(matches[0].uid);
+  } else {
+    document.getElementById("searchCount").textContent = "0 matches";
+    drawChart();
+  }
 });
 
-const tbody = document.getElementById("tableBody");
-modelIndices.forEach(m => {
-  const tr = document.createElement("tr");
-  tr.innerHTML = `
-    <td><button type="button" class="btn-ctl" style="padding:3px 8px; min-block-size:26px;" data-focus-idx="${m.seriesIdx}">${m.name}</button></td>
-    <td><span class="chip" style="border-color:${m.color}; color:${m.color};">${m.lab}</span></td>
-    <td class="mono">${m.date}</td>
-    <td class="mono dim">${m.market_date}</td>
-    <td class="num">${m.temp.toFixed(1)}</td>
-    <td>${m.band}</td>
-    <td class="dim">${m.notes}</td>
-  `;
-  tbody.appendChild(tr);
-});
-tbody.addEventListener("click", e => {
-  const btn = e.target.closest("[data-focus-idx]");
-  if (btn) focusModel(Number(btn.dataset.focusIdx));
+document.getElementById("tableBody").addEventListener("click", e => {
+  const btn = e.target.closest("[data-focus-uid]");
+  if (btn) focusModel(Number(btn.dataset.focusUid));
 });
 
 window.addEventListener("resize", drawChart);
+renderTable();
 setPreset("all");
 </script>
 </body>

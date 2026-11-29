@@ -5,7 +5,9 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
+from scipy import stats as scipy_stats
 
 from . import backtest, config, features, lppls_model, models, regime as regime_module, storage
 from .features import basket_index, market_closes
@@ -266,7 +268,63 @@ def _ledger_rows(limit: int = 30) -> list[dict]:
     return rows[-limit:]
 
 
-def _build_visualizer_payload(frame: pd.DataFrame, charts: dict) -> dict[str, Any]:
+def _window_excess_pct(
+    asset_rets: pd.Series | None,
+    bench_rets: pd.Series | None,
+    pos: int,
+    a: int,
+    b: int,
+) -> float | None:
+    """Return compounded excess return (asset minus benchmark) in % over [pos+a, pos+b]."""
+    if asset_rets is None or bench_rets is None:
+        return None
+    if pos + a < 0 or pos + b >= len(asset_rets):
+        return None
+    s_a = asset_rets.iloc[pos + a : pos + b + 1]
+    s_b = bench_rets.iloc[pos + a : pos + b + 1]
+    if s_a.isna().any() or s_b.isna().any():
+        return None
+    r_a = float((1.0 + s_a).prod() - 1.0)
+    r_b = float((1.0 + s_b).prod() - 1.0)
+    return round((r_a - r_b) * 100.0, 2)
+
+
+def _welch_summary(ev_vals: list[float], base_vals: list[float]) -> dict[str, float | int | None]:
+    """Compare event-window distribution against non-event baseline via Welch t-test."""
+    ev = np.array([v for v in ev_vals if v is not None and not np.isnan(v)], dtype=float)
+    base = np.array([v for v in base_vals if v is not None and not np.isnan(v)], dtype=float)
+    if len(ev) < 2 or len(base) < 2:
+        return {"n": int(len(ev)), "evMean": None, "baseMean": None, "pVal": None, "hitPct": None}
+    _, p_val = scipy_stats.ttest_ind(ev, base, equal_var=False)
+    return {
+        "n": int(len(ev)),
+        "evMean": round(float(ev.mean()), 2),
+        "baseMean": round(float(base.mean()), 2),
+        "pVal": round(float(p_val), 3) if np.isfinite(p_val) else None,
+        "hitPct": round(float((ev > 0).mean() * 100.0), 1),
+    }
+
+
+def _visualizer_market_context(valid_index: pd.DatetimeIndex, market: pd.DataFrame | None) -> dict[str, pd.Series]:
+    """Extract aligned daily return series needed for causal model-release event metrics."""
+    if market is None or market.empty:
+        return {}
+    closes = market_closes(market)
+    rets = closes.pct_change(fill_method=None)
+    ai_ret = basket_index(rets, config.AI_COMPLEX).pct_change(fill_method=None)
+    ctx = {"ai": ai_ret.reindex(valid_index)}
+    for sym, key in (("SPY", "spy"), ("NVDA", "nvda"), ("GOOGL", "googl")):
+        if sym in rets.columns:
+            ctx[key] = rets[sym].reindex(valid_index)
+    return ctx
+
+
+def _build_visualizer_payload(
+    frame: pd.DataFrame,
+    charts: dict,
+    market: pd.DataFrame | None = None,
+) -> dict[str, Any]:
+    """Assemble synchronized Cycle Visualizer series, causally snapped launches, and event-study stats."""
     valid = frame.dropna(subset=["temperature"]).copy()
     dates = valid.index.strftime("%Y-%m-%d").tolist()
     temps = [round(float(v), 1) for v in valid["temperature"]]
@@ -279,16 +337,36 @@ def _build_visualizer_payload(frame: pd.DataFrame, charts: dict) -> dict[str, An
         r_map = dict(zip(rebase["dates"], rebase["ai"]))
         ai_series = [r_map.get(d) for d in dates]
 
+    ctx = _visualizer_market_context(valid.index, market)
+    ai_r = ctx.get("ai")
+    spy_r = ctx.get("spy")
+    nvda_r = ctx.get("nvda")
+    googl_r = ctx.get("googl")
+
     models_out = []
+    event_positions: list[int] = []
+    google_ar0_vals: list[float] = []
+    google_nvda_ar0_vals: list[float] = []
     if dates:
         idx_dt = pd.to_datetime(dates)
+        first_dt, last_dt = idx_dt.min(), idx_dt.max()
         for m in config.FRONTIER_MODEL_RELEASES:
             target_dt = pd.Timestamp(m["date"])
-            if target_dt < idx_dt.min() - pd.Timedelta(days=30):
+            if target_dt < first_dt - pd.Timedelta(days=30) or target_dt > last_dt:
                 continue
-            pos = int(abs(idx_dt - target_dt).argmin())
+            # Causal snapping: map non-trading-day releases strictly forward to next open session.
+            pos = int(idx_dt.searchsorted(target_dt, side="left"))
+            if pos >= len(dates):
+                continue
             temp_val = temps[pos]
             band = features.temperature_band(temp_val).capitalize()
+            dtemp_5 = round(temps[min(len(temps) - 1, pos + 5)] - temp_val, 1) if pos + 5 < len(temps) else None
+            ai_ar0 = _window_excess_pct(ai_r, spy_r, pos, 0, 0)
+            ai_car5 = _window_excess_pct(ai_r, spy_r, pos, 0, 5)
+            nvda_ar0 = _window_excess_pct(nvda_r, spy_r, pos, 0, 0)
+            nvda_car5 = _window_excess_pct(nvda_r, spy_r, pos, 0, 5)
+            googl_ar0 = _window_excess_pct(googl_r, spy_r, pos, 0, 0)
+
             models_out.append({
                 "name": m["name"],
                 "lab": m["lab"],
@@ -298,7 +376,60 @@ def _build_visualizer_payload(frame: pd.DataFrame, charts: dict) -> dict[str, An
                 "market_date": dates[pos],
                 "temp": temp_val,
                 "band": band,
+                "ai_ar0": ai_ar0,
+                "ai_car5": ai_car5,
+                "nvda_ar0": nvda_ar0,
+                "nvda_car5": nvda_car5,
+                "googl_ar0": googl_ar0,
+                "dtemp_5": dtemp_5,
             })
+            event_positions.append(pos)
+            if m["lab"] == "Google":
+                if googl_ar0 is not None:
+                    google_ar0_vals.append(googl_ar0)
+                if nvda_ar0 is not None:
+                    google_nvda_ar0_vals.append(nvda_ar0)
+
+    event_study: dict[str, Any] = {}
+    if dates and event_positions and ai_r is not None and spy_r is not None:
+        dedup_ev = list(dict.fromkeys(event_positions))
+        ev_set = set(dedup_ev)
+        era_start = max(dedup_ev[0], 0)
+        base_pos = [p for p in range(era_start, len(dates)) if p not in ev_set]
+
+        def _collect(asset_s: pd.Series | None, bench_s: pd.Series | None, pos_list: list[int], a: int, b: int) -> list[float]:
+            vals = [_window_excess_pct(asset_s, bench_s, p, a, b) for p in pos_list]
+            return [v for v in vals if v is not None]
+
+        ev_temp5 = [round(temps[p + 5] - temps[p], 2) for p in dedup_ev if p + 5 < len(temps)]
+        base_temp5 = [round(temps[p + 5] - temps[p], 2) for p in base_pos if p + 5 < len(temps)]
+
+        google_binom_p = None
+        if len(google_ar0_vals) >= 2 and googl_r is not None:
+            g_all = _collect(googl_r, spy_r, list(range(era_start, len(dates))), 0, 0)
+            g_base_rate = float(np.mean(np.array(g_all) > 0)) if g_all else 0.5
+            g_wins = sum(1 for v in google_ar0_vals if v > 0)
+            google_binom_p = round(float(scipy_stats.binomtest(g_wins, len(google_ar0_vals), g_base_rate).pvalue), 3)
+
+        event_study = {
+            "eraStart": dates[era_start],
+            "nModels": len(models_out),
+            "nEventDays": len(dedup_ev),
+            "nBaseDays": len(base_pos),
+            "nLabs": len({m["lab"] for m in models_out}),
+            "aiAr0": _welch_summary(_collect(ai_r, spy_r, dedup_ev, 0, 0), _collect(ai_r, spy_r, base_pos, 0, 0)),
+            "aiCar5": _welch_summary(_collect(ai_r, spy_r, dedup_ev, 0, 5), _collect(ai_r, spy_r, base_pos, 0, 5)),
+            "nvdaCar5": _welch_summary(_collect(nvda_r, spy_r, dedup_ev, 0, 5), _collect(nvda_r, spy_r, base_pos, 0, 5)),
+            "nvdaCar1to5": _welch_summary(_collect(nvda_r, spy_r, dedup_ev, 1, 5), _collect(nvda_r, spy_r, base_pos, 1, 5)),
+            "tempDelta5": _welch_summary(ev_temp5, base_temp5),
+            "googleAr0": {
+                "n": len(google_ar0_vals),
+                "mean": round(float(np.mean(google_ar0_vals)), 2) if google_ar0_vals else None,
+                "hitPct": round(float(np.mean(np.array(google_ar0_vals) > 0) * 100.0), 1) if google_ar0_vals else None,
+                "binomPval": google_binom_p,
+                "nvdaMean": round(float(np.mean(google_nvda_ar0_vals)), 2) if google_nvda_ar0_vals else None,
+            },
+        }
 
     return {
         "generated": pd.Timestamp.now("UTC").isoformat(timespec="seconds"),
@@ -311,6 +442,7 @@ def _build_visualizer_payload(frame: pd.DataFrame, charts: dict) -> dict[str, An
             "ai_rebased": ai_series,
         },
         "models": models_out,
+        "eventStudy": event_study,
     }
 
 
@@ -459,7 +591,7 @@ def build(state: dict | None = None) -> Path:
 
     # Render synced interactive visualizer
     if _VIS_TEMPLATE.exists() and frame is not None and not frame.empty:
-        vis_payload = _build_visualizer_payload(frame, charts)
+        vis_payload = _build_visualizer_payload(frame, charts, market=market)
         vis_html = _VIS_TEMPLATE.read_text(encoding="utf-8").replace(
             _VIS_PLACEHOLDER, json.dumps(vis_payload, default=str).replace("</", "<\\/")
         )
