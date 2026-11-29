@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T05:13:00Z",
+  "title": "Design System: BubbleWatch",
+  "extensions": {
+    "colorMeta": {
+      "canvas-obsidian": {
+        "role": "neutral",
+        "displayName": "Obsidian Canvas",
+        "canonical": "#090a0c",
+        "tonalRamp": ["#050607", "#090a0c", "#101216", "#16191f", "#1f2329", "#2f353f", "#9ca3af", "#f3f4f6"]
+      },
+      "surface-graphite": {
+        "role": "neutral",
+        "displayName": "Graphite Surface",
+        "canonical": "#101216",
+        "tonalRamp": ["#090a0c", "#0c0e11", "#101216", "#16191f", "#1f2329", "#2f353f", "#6b7280", "#e5e7eb"]
+      },
+      "chrome-action": {
+        "role": "primary",
+        "displayName": "Ivory Action",
+        "canonical": "#e5e7eb",
+        "tonalRamp": ["#1f2329", "#2f353f", "#4b5563", "#6b7280", "#9ca3af", "#d1d5db", "#e5e7eb", "#ffffff"]
+      },
+      "signal-cold": {
+        "role": "secondary",
+        "displayName": "Cold Signal",
+        "canonical": "#38bdf8",
+        "tonalRamp": ["#082f49", "#0c4a6e", "#0369a1", "#0284c7", "#0ea5e9", "#38bdf8", "#7dd3fc", "#e0f2fe"]
+      },
+      "signal-ok": {
+        "role": "secondary",
+        "displayName": "Healthy Signal",
+        "canonical": "#10b981",
+        "tonalRamp": ["#022c22", "#064e3b", "#047857", "#059669", "#10b981", "#34d399", "#6ee7b7", "#d1fae5"]
+      },
+      "signal-warn": {
+        "role": "secondary",
+        "displayName": "Elevated Warn Signal",
+        "canonical": "#f59e0b",
+        "tonalRamp": ["#451a03", "#78350f", "#b45309", "#d97706", "#f59e0b", "#fbbf24", "#fcd34d", "#fef3c7"]
+      },
+      "signal-danger": {
+        "role": "secondary",
+        "displayName": "Danger / Explosive Signal",
+        "canonical": "#ef4444",
+        "tonalRamp": ["#450a0a", "#7f1d1d", "#b91c1c", "#dc2626", "#ef4444", "#f87171", "#fca5a5", "#fee2e2"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page titles (h1) only." },
+      "headline": { "displayName": "Section Heading", "purpose": "Uppercase card headings (h2)." },
+      "title": { "displayName": "Subheading", "purpose": "Sub-panel and summary titles (h3)." },
+      "body": { "displayName": "Body Prose", "purpose": "Technical and legal prose, capped at 65–72ch." },
+      "mono-metric": { "displayName": "Tabular Metric", "purpose": "KPI values, dates, p-values, and numeric table cells." },
+      "label": { "displayName": "UI Label", "purpose": "Navigation links, tabs, buttons, and table column headers." }
+    },
+    "shadows": [
+      { "name": "none", "value": "none", "purpose": "Flat-by-default surface model; depth comes from tonal steps and 1px hairline borders." },
+      { "name": "popover-float", "value": "0 12px 32px rgba(0, 0, 0, 0.65)", "purpose": "Mobile navigation popover only where floating chrome overlaps page content." }
+    ],
+    "motion": [
+      { "name": "ease-snap", "value": "cubic-bezier(0.2, 0, 0, 1)", "purpose": "Fast 150ms color and border transitions on hover/tab switches; disabled under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "820px" },
+      { "name": "mobile", "value": "768px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast monochrome primary action button.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Open Guide</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 6px; min-block-size: 36px; padding: 7px 14px; border-radius: 4px; background: #e5e7eb; color: #090a0c; font-size: 12.5px; font-weight: 600; text-decoration: none; transition: background-color 0.15s cubic-bezier(0.2, 0, 0, 1); } .ds-btn-primary:hover { background: #ffffff; } .ds-btn-primary:focus-visible { outline: 2px solid #e5e7eb; outline-offset: 2px; }"
+    },
+    {
+      "name": "Toggle Control",
+      "kind": "button",
+      "refersTo": "button-control",
+      "description": "Filter or timeframe toggle button with monochrome pressed state.",
+      "html": "<button class=\"ds-btn-ctl\" type=\"button\" aria-pressed=\"true\">250D</button>",
+      "css": ".ds-btn-ctl { min-block-size: 34px; padding: 6px 11px; border-radius: 4px; background: #0c0e11; border: 1px solid #2f353f; color: #9ca3af; font-size: 12px; font-weight: 500; cursor: pointer; } .ds-btn-ctl:hover { color: #f3f4f6; border-color: #9ca3af; } .ds-btn-ctl[aria-pressed=\"true\"] { background: #e5e7eb; color: #090a0c; border-color: #e5e7eb; font-weight: 600; } .ds-btn-ctl:focus-visible { outline: 2px solid #e5e7eb; outline-offset: 2px; }"
+    },
+    {
+      "name": "Observatory Card",
+      "kind": "card",
+      "refersTo": "card-container",
+      "description": "Flat graphite research container with 1px hairline border.",
+      "html": "<section class=\"ds-card\"><h2 class=\"ds-h2\">HEADLINE THERMOMETER</h2><p class=\"ds-p\">58.4 / 100 · Elevated</p></section>",
+      "css": ".ds-card { background: #101216; border: 1px solid #1f2329; border-radius: 8px; padding: 20px; color: #f3f4f6; } .ds-h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #9ca3af; font-weight: 600; margin: 0 0 10px; } .ds-p { margin: 0; font-size: 13.5px; color: #f3f4f6; }"
+    },
+    {
+      "name": "Regime Chip",
+      "kind": "chip",
+      "refersTo": "card-inner",
+      "description": "Compact rectangular status indicator reserved for quantitative states.",
+      "html": "<span class=\"ds-chip ds-chip-warn\">ELEVATED · 64.2</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 4px; font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; border: 1px solid #2f353f; background: #16191f; color: #9ca3af; } .ds-chip-warn { color: #fcd34d; background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); }"
+    },
+    {
+      "name": "Filter Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Recessed monochrome text field for ticker or series filtering.",
+      "html": "<input class=\"ds-input\" type=\"search\" placeholder=\"Filter ticker or series...\" />",
+      "css": ".ds-input { min-block-size: 36px; min-width: 220px; padding: 7px 11px; border-radius: 4px; background: #0c0e11; border: 1px solid #2f353f; color: #f3f4f6; font-size: 13px; } .ds-input::placeholder { color: #6b7280; } .ds-input:focus-visible { outline: 2px solid #e5e7eb; outline-offset: 2px; border-color: #e5e7eb; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Monochrome Quant Observatory",
+    "overview": "BubbleWatch is an open-source quantitative research desk monitoring AI equity cycles, credit spreads, SEC EDGAR cash-flow strain, econometric bubble tests, and out-of-sample probabilistic risk. Its interface reads like a calm, flat monochrome empirical instrument rather than a SaaS template. Every edit follows Strict Subtraction: cut clutter and redundant copy rather than adding decorative elements.",
+    "keyCharacteristics": [
+      "Monochrome graphite and ivory-ink chrome (#090a0c to #f3f4f6)",
+      "Color reserved strictly for data series and regime states (cold, ok, warn, danger)",
+      "Flat-by-default 1px hairline surfaces with zero drop shadows or gradients",
+      "Self-hosted Geist and Geist Mono with tabular numerals",
+      "Terse factual copy and strict prohibition on unrequested features"
+    ],
+    "rules": [
+      {
+        "name": "The Earned Color Rule",
+        "body": "UI chrome never wears chromatic color; color appears solely on data series, regime states, and risk alerts.",
+        "section": "colors"
+      },
+      {
+        "name": "The Zero-Fluff Copy Rule",
+        "body": "Labels state what a metric or control is in plain terms with zero marketing filler or restated captions.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Surfaces remain flat with 1px hairline borders; drop shadows and backdrop blurs are banned outside floating mobile popovers.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do run a read-only critique/audit and agree on a surgical plan before editing on open-ended prompts.",
+      "Do subtract redundant copy and unused UI before styling.",
+      "Do keep all UI chrome monochrome and reserve semantic hues for data and regime states.",
+      "Do use Geist Mono with tabular-nums for all metrics, dates, and numeric columns.",
+      "Do verify desktop and mobile screenshots after UI edits."
+    ],
+    "donts": [
+      "Don't add unrequested features, widgets, extra KPI cards, or decorative pills.",
+      "Don't write AI text slop, promotional hype, or filler explanations.",
+      "Don't use #6366f1 indigo, purple gradients, aurora blurs, glowing halos, or box-shadows.",
+      "Don't generate centered marketing heroes, 3-column icon grids, or gradient headline text."
+    ]
+  }
+}

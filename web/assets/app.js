@@ -48,14 +48,19 @@
     measure();
   }
 
-  // 2. Accessible Tablist with Arrow Keys & Find-in-Page (`hidden="until-found"`)
+  // 2. Accessible Tablist with Arrow Keys, Scroll Cue, Hash Sync & Find-in-Page (`hidden="until-found"`)
   function initTabs() {
     document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
       const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
       const panels = tabs.map((t) => document.querySelector(`[role="tabpanel"][aria-labelledby="${t.id}"]`)).filter(Boolean);
       if (!tabs.length) return;
 
-      function activateTab(tab, shouldFocus = false) {
+      function syncOverflow() {
+        const hasRight = tablist.scrollLeft + tablist.clientWidth < tablist.scrollWidth - 4;
+        tablist.classList.toggle("has-overflow-right", hasRight);
+      }
+
+      function activateTab(tab, shouldFocus = false, syncHash = false) {
         tabs.forEach((t, idx) => {
           const selected = t === tab;
           t.setAttribute("aria-selected", selected ? "true" : "false");
@@ -73,13 +78,17 @@
         });
         if (shouldFocus) {
           tab.focus();
-          tab.scrollIntoView({ block: "nearest", inline: "nearest" });
         }
+        tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+        if (syncHash && tab.id) {
+          history.replaceState(null, "", `#${tab.id}`);
+        }
+        syncOverflow();
         window.dispatchEvent(new CustomEvent("bw:tabchange", { detail: { tabId: tab.id } }));
       }
 
       tabs.forEach((tab, idx) => {
-        tab.addEventListener("click", () => activateTab(tab, false));
+        tab.addEventListener("click", () => activateTab(tab, false, true));
         tab.addEventListener("keydown", (e) => {
           let nextIdx = -1;
           if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
@@ -88,19 +97,24 @@
           else if (e.key === "End") nextIdx = tabs.length - 1;
           if (nextIdx >= 0) {
             e.preventDefault();
-            activateTab(tabs[nextIdx], true);
+            activateTab(tabs[nextIdx], true, true);
           }
         });
       });
 
       panels.forEach((panel, idx) => {
         panel.addEventListener("beforematch", () => {
-          if (tabs[idx]) activateTab(tabs[idx], false);
+          if (tabs[idx]) activateTab(tabs[idx], false, true);
         });
       });
 
-      const initial = tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0];
-      activateTab(initial, false);
+      tablist.addEventListener("scroll", syncOverflow, { passive: true });
+      window.addEventListener("resize", syncOverflow);
+
+      const hashId = window.location.hash.slice(1);
+      const fromHash = hashId ? tabs.find((t) => t.id === hashId) : null;
+      const initial = fromHash || tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0];
+      activateTab(initial, false, false);
     });
   }
 

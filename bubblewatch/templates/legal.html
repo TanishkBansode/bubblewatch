@@ -12,9 +12,7 @@
   position: sticky;
   top: 10px;
   z-index: 100;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  background: rgba(16, 19, 26, 0.88);
+  background: var(--card);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   padding: 8px 12px;
@@ -25,19 +23,19 @@
   align-items: center;
 }
 .legal-nav-sticky a {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--dim);
   text-decoration: none;
-  padding: 4px 9px;
+  padding: 5px 10px;
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--card-inner);
   border: 1px solid var(--line);
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 .legal-nav-sticky a:hover {
   color: var(--fg);
-  background: rgba(94, 106, 210, 0.18);
-  border-color: rgba(94, 106, 210, 0.45);
+  background: var(--card-hover);
+  border-color: var(--chrome-action);
 }
 .legal-card {
   scroll-margin-top: 64px;
@@ -387,7 +385,7 @@
 <section class="card legal-card" id="license">
   <div class="legal-header">
     <h2>7 · Open-Source Licensing &amp; Copyright</h2>
-    <span class="chip primary">MIT License</span>
+    <span class="chip">MIT License</span>
   </div>
   <div class="prose">
     <p>
@@ -432,7 +430,7 @@ SOFTWARE.</pre>
     </p>
     <p>
       <a href="https://github.com/TanishkBansode/bubblewatch/issues" target="_blank" rel="noopener" class="btn-guide" style="display:inline-flex;">
-        Open GitHub Issue / Inquiry →
+        Open GitHub Issue / Inquiry
       </a>
     </p>
     <p class="dim" style="font-size:12px; margin-top:10px;">

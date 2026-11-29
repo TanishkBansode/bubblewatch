@@ -3,140 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BubbleWatch · Interactive Cycle &amp; Frontier Model Visualizer</title>
+<title>BubbleWatch · Cycle &amp; Frontier Model Visualizer</title>
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/app.js" defer></script>
-<style>
-.controls-grid {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-}
-.field-group {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.field-label {
-  font-size: 11px;
-  color: var(--dim);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-.text-input {
-  background: var(--card-inner);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  color: var(--fg);
-  padding: 7px 11px;
-  min-block-size: 36px;
-  font-size: 13px;
-  min-width: 240px;
-}
-.pill-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: center;
-}
-.btn-ctl {
-  background: var(--card-inner);
-  border: 1px solid var(--line-strong);
-  color: var(--dim);
-  border-radius: var(--radius-sm);
-  padding: 6px 11px;
-  min-block-size: 34px;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-}
-.btn-ctl:hover { color: var(--fg); border-color: var(--primary-hover); }
-.btn-ctl[aria-pressed="true"] {
-  background: var(--primary);
-  color: #ffffff;
-  border-color: var(--primary-hover);
-}
-.lab-dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  margin-right: 5px;
-  vertical-align: middle;
-}
-.stats-strip {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 10px;
-  margin-top: 14px;
-}
-.stat-box {
-  background: var(--card-inner);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 11px 13px;
-}
-.stat-box .stat-title {
-  font-size: 10.5px;
-  color: var(--dim);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-.stat-box .stat-val {
-  font-family: var(--font-mono);
-  font-size: 18px;
-  font-weight: 700;
-  margin-top: 3px;
-  color: var(--fg);
-}
-.stat-box .stat-sub {
-  font-size: 11px;
-  color: var(--dim);
-  margin-top: 3px;
-  line-height: 1.35;
-}
-.verdict-note {
-  margin-top: 10px;
-  padding: 9px 12px;
-  border-radius: var(--radius-sm);
-  background: rgba(99, 102, 241, 0.08);
-  border: 1px solid rgba(99, 102, 241, 0.25);
-  font-size: 12px;
-  color: var(--dim);
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.chart-container {
-  position: relative;
-  width: 100%;
-  height: 540px;
-  cursor: crosshair;
-  user-select: none;
-}
-.chart-container.dragging { cursor: grabbing; }
-.tooltip-card {
-  position: absolute;
-  pointer-events: none;
-  background: rgba(15, 19, 28, 0.97);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  padding: 12px 14px;
-  width: 300px;
-  z-index: 20;
-  font-size: 12px;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.55);
-}
-.tooltip-card[hidden] { display: none; }
-.pos { color: var(--up); }
-.neg { color: var(--danger); }
-</style>
 </head>
 <body>
 <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
@@ -164,44 +33,41 @@
 </header>
 
 <main id="main-content">
-  <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
-    <div>
-      <h1>Vector Cycle &amp; Frontier Model Visualizer</h1>
-      <p class="dim" style="font-size:13px; margin-top:4px;">Structural Bubble Temperature, AI Complex price trajectory, and PSY BSADF mapped against frontier AI launches across 8 labs (causally snapped forward).</p>
-    </div>
-    <span class="chip primary mono" id="visGenBadge">SYNCED LIVE</span>
+  <div class="hero-bar" style="margin-bottom:14px;">
+    <h1>Vector Cycle &amp; Frontier Model Visualizer</h1>
+    <span class="chip mono" id="visGenBadge">SYNCED LIVE</span>
   </div>
 
   <!-- Empirical Event-Study Summary Strip -->
   <section class="card" style="margin-top:0; margin-bottom:14px;" aria-labelledby="ev-study-heading">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-      <h2 id="ev-study-heading" style="margin:0;">Empirical Event-Study Audit (Do Model Releases Move Markets?)</h2>
-      <span id="evFilterTag" class="chip mono" style="font-size:11px;">All Frontier Launches</span>
+      <h2 id="ev-study-heading" style="margin:0;">Empirical Event-Study Audit</h2>
+      <span id="evFilterTag" class="chip mono">All Frontier Launches</span>
     </div>
 
-    <div class="stats-strip">
-      <div class="stat-box">
-        <div class="stat-title">AI Basket AR[0] vs SPY</div>
+    <div class="matrix-grid matrix-grid--stats">
+      <div class="matrix-cell">
+        <div class="stat-title"><abbr title="Abnormal Return on launch trading day t=0 vs SPY">AI Basket AR[0] vs SPY</abbr></div>
         <div class="stat-val mono" id="stAiAr0">–</div>
         <div class="stat-sub" id="stAiAr0Sub">–</div>
       </div>
-      <div class="stat-box">
-        <div class="stat-title">AI Basket CAR[0,+5]</div>
+      <div class="matrix-cell">
+        <div class="stat-title"><abbr title="Cumulative Abnormal Return from t=0 to t=+5 vs SPY">AI Basket CAR[0,+5]</abbr></div>
         <div class="stat-val mono" id="stAiCar5">–</div>
         <div class="stat-sub" id="stAiCar5Sub">–</div>
       </div>
-      <div class="stat-box">
+      <div class="matrix-cell">
         <div class="stat-title">NVDA Post-Launch CAR[0,+5]</div>
         <div class="stat-val mono" id="stNvdaCar5">–</div>
         <div class="stat-sub" id="stNvdaCar5Sub">–</div>
       </div>
-      <div class="stat-box">
+      <div class="matrix-cell">
         <div class="stat-title">Bubble Temp Δ[0,+5]</div>
         <div class="stat-val mono" id="stTempDelta">–</div>
         <div class="stat-sub" id="stTempDeltaSub">–</div>
       </div>
-      <div class="stat-box">
-        <div class="stat-title" id="stSpecificTitle">Google Launches → GOOGL AR[0]</div>
+      <div class="matrix-cell">
+        <div class="stat-title" id="stSpecificTitle">Google Launches: GOOGL AR[0]</div>
         <div class="stat-val mono" id="stSpecificVal">–</div>
         <div class="stat-sub" id="stSpecificSub">–</div>
       </div>
@@ -216,22 +82,36 @@
   <section class="card" style="margin-top:0;">
     <div class="controls-grid">
       <div class="field-group">
-        <label for="searchInput" class="field-label">Jump to frontier model</label>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <input id="searchInput" type="search" class="text-input" placeholder="Neon, Opus 5.5, Grok, Qwen, GPT-4...">
-          <span id="searchCount" class="dim mono" style="font-size:11.5px;" aria-live="polite"></span>
+        <label for="searchInput" class="field-label">Filter Model</label>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <input id="searchInput" type="search" class="text-input" placeholder="Search model (Enter to focus)…">
+          <span id="searchCount" class="dim mono" style="font-size:12px;" aria-live="polite"></span>
+          <button type="button" id="clearSearchBtn" class="btn-ctl" hidden>Clear</button>
         </div>
       </div>
 
       <div class="field-group">
-        <span class="field-label">Window Presets</span>
+        <label for="labFilter" class="field-label">AI Lab</label>
+        <select id="labFilter" class="text-input" style="min-width:160px;">
+          <option value="all">All Labs</option>
+          <option value="OpenAI">OpenAI</option>
+          <option value="Google">Google</option>
+          <option value="Anthropic">Anthropic</option>
+          <option value="Meta">Meta</option>
+          <option value="DeepSeek">DeepSeek</option>
+          <option value="xAI">xAI</option>
+          <option value="Alibaba">Alibaba</option>
+          <option value="Mistral">Mistral</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">Window</span>
         <div class="pill-group" role="group" aria-label="Time window presets">
           <button type="button" class="btn-ctl btn-preset" data-preset="all" aria-pressed="true">Full</button>
-          <button type="button" class="btn-ctl btn-preset" data-preset="2023">2023</button>
-          <button type="button" class="btn-ctl btn-preset" data-preset="2024">2024</button>
-          <button type="button" class="btn-ctl btn-preset" data-preset="2025">2025</button>
-          <button type="button" class="btn-ctl btn-preset" data-preset="2026">2026</button>
-          <button type="button" class="btn-ctl btn-preset" data-preset="recent">Fall '26</button>
+          <button type="button" class="btn-ctl btn-preset" data-preset="1y" aria-pressed="false">1Y</button>
+          <button type="button" class="btn-ctl btn-preset" data-preset="6m" aria-pressed="false">6M</button>
+          <button type="button" class="btn-ctl btn-preset" data-preset="ytd" aria-pressed="false">YTD</button>
         </div>
       </div>
 
@@ -245,38 +125,25 @@
       </div>
     </div>
 
-    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line);">
-      <div class="pill-group" role="group" aria-label="Filter by AI Lab" id="labFilters">
-        <span class="dim" style="font-size:12px; font-weight:600;">Lab:</span>
-        <button type="button" class="btn-ctl btn-lab" data-lab="all" aria-pressed="true">All</button>
-        <button type="button" class="btn-ctl btn-lab" data-lab="OpenAI" aria-pressed="false"><span class="lab-dot" style="background:#10b981;"></span>OpenAI</button>
-        <button type="button" class="btn-ctl btn-lab" data-lab="Google" aria-pressed="false"><span class="lab-dot" style="background:#3b82f6;"></span>Google</button>
-        <button type="button" class="btn-ctl btn-lab" data-lab="Anthropic" aria-pressed="false"><span class="lab-dot" style="background:#f59e0b;"></span>Anthropic</button>
-        <button type="button" class="btn-ctl btn-lab" data-lab="Meta" aria-pressed="false"><span class="lab-dot" style="background:#818cf8;"></span>Meta</button>
-        <button type="button" class="btn-ctl btn-lab" data-lab="DeepSeek" aria-pressed="false"><span class="lab-dot" style="background:#06b6d4;"></span>DeepSeek</button>
-        <button type="button" class="btn-ctl btn-lab" data-lab="xAI" aria-pressed="false"><span class="lab-dot" style="background:#ec4899;"></span>xAI</button>
-        <button type="button" class="btn-ctl btn-lab" data-lab="Alibaba" aria-pressed="false"><span class="lab-dot" style="background:#f97316;"></span>Alibaba</button>
-        <button type="button" class="btn-ctl btn-lab" data-lab="Mistral" aria-pressed="false"><span class="lab-dot" style="background:#a855f7;"></span>Mistral</button>
-      </div>
-
-      <div class="pill-group" style="font-size:12px; color:var(--dim);">
-        <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-top:12px; padding-top:12px; border-top:1px solid var(--line);">
+      <div class="pill-group" style="font-size:12px; color:var(--dim); gap:12px;">
+        <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; min-block-size:36px;">
           <input type="checkbox" id="toggleBands" checked> Zone bands
         </label>
-        <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
-          <input type="checkbox" id="toggleLabels" checked> Model labels
+        <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; min-block-size:36px;">
+          <input type="checkbox" id="toggleLabels"> Model labels
         </label>
-        <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+        <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; min-block-size:36px;">
           <input type="checkbox" id="toggleAiIndex" checked> AI Complex Index
         </label>
-        <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+        <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; min-block-size:36px;">
           <input type="checkbox" id="toggleBsadf"> PSY BSADF
         </label>
-        <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+        <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; min-block-size:36px;">
           <input type="checkbox" id="toggleV3"> v3 (250d)
         </label>
-        <span class="mono" id="zoomLevelIndicator" style="font-size:11px;">Zoom: 1.0x</span>
       </div>
+      <span class="mono dim" id="zoomLevelIndicator" style="font-size:12px;">Zoom: 1.0x</span>
     </div>
   </section>
 
@@ -286,8 +153,8 @@
       <svg id="chartSvg" role="img" aria-label="Interactive Bubble Temperature, AI Complex Index, and PSY BSADF time series with frontier AI model release markers" style="width:100%; height:100%; display:block;">
         <defs>
           <linearGradient id="curveGradient" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#ef4444" stop-opacity="0.30"/>
-            <stop offset="65%" stop-color="#ef4444" stop-opacity="0.06"/>
+            <stop offset="0%" stop-color="#ef4444" stop-opacity="0.22"/>
+            <stop offset="65%" stop-color="#ef4444" stop-opacity="0.04"/>
             <stop offset="100%" stop-color="#ef4444" stop-opacity="0.0"/>
           </linearGradient>
         </defs>
@@ -301,10 +168,13 @@
         <g id="cursorGroup"></g>
       </svg>
 
-      <div id="tooltip" class="tooltip-card" hidden>
+      <div id="tooltip" class="tooltip-card" role="dialog" aria-label="Model launch telemetry" hidden>
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; border-bottom:1px solid var(--line); padding-bottom:6px; margin-bottom:8px;">
           <strong id="ttName"></strong>
-          <span id="ttLab" class="chip"></span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span id="ttLab" class="chip"></span>
+            <button type="button" id="tooltipClose" class="tooltip-close" aria-label="Close model tooltip">&times;</button>
+          </div>
         </div>
         <div style="display:flex; flex-direction:column; gap:4px;">
           <div style="display:flex; justify-content:space-between;"><span class="dim">Release:</span><span id="ttReleaseDate" class="mono"></span></div>
@@ -314,18 +184,18 @@
           <div style="display:flex; justify-content:space-between;"><span class="dim">AI AR[0] vs SPY:</span><span id="ttAiAr0" class="mono"></span></div>
           <div style="display:flex; justify-content:space-between;"><span class="dim">NVDA CAR[0,+5]:</span><span id="ttNvdaCar5" class="mono"></span></div>
           <div style="display:flex; justify-content:space-between;"><span class="dim">GOOGL AR[0]:</span><span id="ttGooglAr0" class="mono"></span></div>
-          <p id="ttNotes" class="dim" style="font-size:11px; border-top:1px solid var(--line); padding-top:6px; margin-top:4px;"></p>
+          <p id="ttNotes" class="dim" style="font-size:12px; border-top:1px solid var(--line); padding-top:6px; margin-top:4px;"></p>
         </div>
       </div>
     </div>
 
     <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:10px; font-size:12px;" class="mono dim">
-      <div id="hoverInfo">Hover or scroll/drag to inspect daily series</div>
+      <div id="hoverInfo">Drag or wheel to pan/zoom · Keys: +/-/0/arrows</div>
       <div id="legendInfo" style="display:flex; gap:12px; flex-wrap:wrap;">
         <span><span style="color:#ef4444;">━━</span> Temp (0–100)</span>
-        <span><span style="color:#38bdf8;">━━</span> AI Index (Right Axis)</span>
-        <span><span style="color:#f59e0b;">- -</span> PSY BSADF (Right/Norm)</span>
-        <span><span style="color:#818cf8;">┄</span> v3 (250d)</span>
+        <span><span style="color:#38bdf8;">━━</span> AI Index (Right)</span>
+        <span><span style="color:#f59e0b;">- -</span> PSY BSADF</span>
+        <span><span style="color:#e5e7eb;">┄</span> v3 (250d)</span>
       </div>
       <div id="activeRangeInfo">–</div>
     </div>
@@ -335,22 +205,23 @@
   <section class="card">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
       <h2 id="reg-cap" style="margin:0;">Frontier AI Model Release Registry</h2>
-      <span id="registryCount" class="dim mono" style="font-size:11.5px;"></span>
+      <span id="registryCount" class="dim mono" style="font-size:12px;"></span>
     </div>
+    <div id="reg-status" class="visually-hidden" role="status"></div>
     <div tabindex="0" role="region" aria-labelledby="reg-cap" class="table-wrapper" style="max-block-size:420px;">
-      <table>
+      <table id="registry-table" class="table-wide" data-sortable data-status-id="reg-status">
         <caption class="visually-hidden">Chronological table of frontier AI models, Bubble Temperature at release, and empirical market reactions</caption>
         <thead>
           <tr>
-            <th scope="col">Model</th>
-            <th scope="col">Lab</th>
-            <th scope="col">Launch</th>
-            <th scope="col">Trading Day</th>
-            <th scope="col" class="num">Temp</th>
-            <th scope="col" class="num">AI AR[0]</th>
-            <th scope="col" class="num">NVDA CAR[0,+5]</th>
-            <th scope="col" class="num">GOOGL AR[0]</th>
-            <th scope="col" class="num">ΔT +5d</th>
+            <th scope="col" data-type="text"><button type="button" commandfor="registry-table" command="--sort">Model <span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th scope="col" data-type="text"><button type="button" commandfor="registry-table" command="--sort">Lab <span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th scope="col" data-type="text"><button type="button" commandfor="registry-table" command="--sort">Launch <span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th scope="col" data-type="text"><button type="button" commandfor="registry-table" command="--sort">Trading Day <span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th scope="col" class="num" data-type="number"><button type="button" commandfor="registry-table" command="--sort">Temp <span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th scope="col" class="num" data-type="number"><button type="button" commandfor="registry-table" command="--sort">AI AR[0] <span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th scope="col" class="num" data-type="number"><button type="button" commandfor="registry-table" command="--sort">NVDA CAR[0,+5] <span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th scope="col" class="num" data-type="number"><button type="button" commandfor="registry-table" command="--sort">GOOGL AR[0] <span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th scope="col" class="num" data-type="number"><button type="button" commandfor="registry-table" command="--sort">ΔT +5d <span class="sort-ind" aria-hidden="true"></span></button></th>
             <th scope="col">Significance</th>
           </tr>
         </thead>
@@ -371,6 +242,11 @@
 
 <script>
 const DATA = __BUBBLEWATCH_VISUALIZER_PAYLOAD__;
+
+function escapeHtml(str) {
+  return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
+}
+
 document.getElementById("visGenBadge").textContent =
   `SYNCED ${(DATA.modelVersion || "v4").toUpperCase()} · ${DATA.series.dates[DATA.series.dates.length - 1] || ""}`;
 
@@ -381,17 +257,22 @@ const state = {
   baseMax: Math.max(1, DATA.series.dates.length - 1),
   activeLab: "all",
   isDragging: false,
+  dragPointerId: null,
   dragStartX: 0,
   dragDomainMin: 0,
   dragDomainMax: 0,
-  highlightIndex: -1
+  highlightIndex: -1,
+  lastTriggerEl: null
 };
+const LAB_CHIP_COLOR = { Mistral: "#c084fc" };
+function labChipColor(m) { return LAB_CHIP_COLOR[m.lab] || m.color; }
 
 const container = document.getElementById("chartContainer");
 const tooltip = document.getElementById("tooltip");
 const hoverInfo = document.getElementById("hoverInfo");
 const zoomIndicator = document.getElementById("zoomLevelIndicator");
 const searchInput = document.getElementById("searchInput");
+const labFilter = document.getElementById("labFilter");
 
 const dateIndexMap = new Map(DATA.series.dates.map((d, i) => [d, i]));
 const modelIndices = (DATA.models || []).map((m, uid) => {
@@ -404,30 +285,35 @@ const modelIndices = (DATA.models || []).map((m, uid) => {
   return { ...m, uid, seriesIdx: bestIdx };
 });
 
-const PADDING = { top: 30, right: 64, bottom: 42, left: 48 };
+function getPadding(width) {
+  const narrow = width < 520;
+  return { top: 24, right: narrow ? 44 : 58, bottom: 36, left: narrow ? 34 : 44 };
+}
+
 function getDims() {
   const rect = container.getBoundingClientRect();
   const width = rect.width || 1100;
-  const height = rect.height || 540;
+  const height = rect.height || 460;
+  const pad = getPadding(width);
   return {
-    width, height,
-    plotWidth: Math.max(100, width - PADDING.left - PADDING.right),
-    plotHeight: Math.max(100, height - PADDING.top - PADDING.bottom)
+    width, height, pad,
+    plotWidth: Math.max(100, width - pad.left - pad.right),
+    plotHeight: Math.max(100, height - pad.top - pad.bottom)
   };
 }
 function xFromIndex(idx, dims) {
-  return PADDING.left + ((idx - state.domainMin) / Math.max(1e-6, state.domainMax - state.domainMin)) * dims.plotWidth;
+  return dims.pad.left + ((idx - state.domainMin) / Math.max(1e-6, state.domainMax - state.domainMin)) * dims.plotWidth;
 }
 function indexFromX(x, dims) {
-  return state.domainMin + ((x - PADDING.left) / dims.plotWidth) * (state.domainMax - state.domainMin);
+  return state.domainMin + ((x - dims.pad.left) / dims.plotWidth) * (state.domainMax - state.domainMin);
 }
 function yFromTemp(temp, dims) {
   const norm = Math.max(0, Math.min(100, temp)) / 100;
-  return PADDING.top + (1 - norm) * dims.plotHeight;
+  return dims.pad.top + (1 - norm) * dims.plotHeight;
 }
 function yFromVal(val, lo, hi, dims) {
   const norm = Math.max(0, Math.min(1, (val - lo) / Math.max(1e-6, hi - lo)));
-  return PADDING.top + (1 - norm) * dims.plotHeight;
+  return dims.pad.top + (1 - norm) * dims.plotHeight;
 }
 function fmtPct(v, decimals = 2) {
   if (v === null || v === undefined || Number.isNaN(v)) return "–";
@@ -515,7 +401,7 @@ function renderEventStudyStrip() {
   );
 
   if (isGlobal && es.googleAr0) {
-    document.getElementById("stSpecificTitle").textContent = `Google Launches → GOOGL AR[0]`;
+    document.getElementById("stSpecificTitle").textContent = `Google Launches: GOOGL AR[0]`;
     setBox(
       "stSpecificVal", "stSpecificSub",
       fmtPct(es.googleAr0.mean), pctClass(es.googleAr0.mean),
@@ -523,7 +409,7 @@ function renderEventStudyStrip() {
     );
   } else {
     const gOwn = meanOf(subset, "googl_ar0");
-    document.getElementById("stSpecificTitle").textContent = `${state.activeLab === "all" ? "Filtered" : state.activeLab} → GOOGL AR[0]`;
+    document.getElementById("stSpecificTitle").textContent = `${state.activeLab === "all" ? "Filtered" : state.activeLab}: GOOGL AR[0]`;
     setBox(
       "stSpecificVal", "stSpecificSub",
       fmtPct(gOwn.mean), pctClass(gOwn.mean),
@@ -533,13 +419,14 @@ function renderEventStudyStrip() {
 
   const verdict = document.getElementById("evVerdictNote");
   if (es.aiAr0 && es.nvdaCar5) {
-    verdict.innerHTML = `<span><strong>Empirical verdict (${es.nEventDays} event days vs. ${es.nBaseDays} non-event days since ${es.eraStart}):</strong> Frontier launches have no aggregate launch-day effect on AI stocks (<code>p=${es.aiAr0.pVal}</code>) or Bubble Temperature (<code>p=${es.tempDelta5?.pVal ?? "–"}</code>).</span>` +
-      `<span>Notable patterns: <code>NVDA CAR[0,+5]</code> cools off (<code>${fmtPct(es.nvdaCar5.evMean)}</code>, <code>p=${es.nvdaCar5.pVal}</code>); Google releases pop <code>GOOGL</code> at t=0 (<code>${es.googleAr0?.hitPct ?? "–"}%</code> win rate).</span>`;
+    verdict.innerHTML = `<span><strong>Empirical verdict (${es.nEventDays} event days vs. ${es.nBaseDays} non-event days since ${escapeHtml(es.eraStart)}):</strong> Frontier launches show no aggregate launch-day effect on AI stocks (<code>p=${es.aiAr0.pVal}</code>) or Bubble Temperature (<code>p=${es.tempDelta5?.pVal ?? "–"}</code>).</span>` +
+      `<span>Notable patterns: <code>NVDA CAR[0,+5]</code> mean <code>${fmtPct(es.nvdaCar5.evMean)}</code> (<code>p=${es.nvdaCar5.pVal}</code>); Google releases <code>GOOGL</code> t=0 hit rate <code>${es.googleAr0?.hitPct ?? "–"}%</code>.</span>`;
   }
 }
 
 function drawChart() {
   const dims = getDims();
+  const pad = dims.pad;
   const showBands = document.getElementById("toggleBands").checked;
   const showLabels = document.getElementById("toggleLabels").checked;
   const showAiIndex = document.getElementById("toggleAiIndex").checked;
@@ -559,14 +446,14 @@ function drawChart() {
     [
       { min: 75, max: 100, fill: "#3b1219", color: "#fca5a5", name: "EUPHORIC (>=75)" },
       { min: 60, max: 75, fill: "#2e1910", color: "#fdba74", name: "HOT (60-75)" },
-      { min: 45, max: 60, fill: "#242110", color: "#fde047", name: "WARM (45-60)" },
+      { min: 45, max: 60, fill: "#242110", color: "#f59e0b", name: "WARM (45-60)" },
       { min: 25, max: 45, fill: "#0e1f29", color: "#7dd3fc", name: "COOL (25-45)" },
-      { min: 0, max: 25, fill: "#131832", color: "#a5b4fc", name: "FROST (<25)" }
+      { min: 0, max: 25, fill: "#0c141c", color: "#e5e7eb", name: "FROST (<25)" }
     ].forEach(z => {
       const yTop = yFromTemp(z.max, dims);
       const h = yFromTemp(z.min, dims) - yTop;
-      bandsG.innerHTML += `<rect x="${PADDING.left}" y="${yTop}" width="${dims.plotWidth}" height="${h}" fill="${z.fill}" opacity="0.34" />
-        <text x="${PADDING.left + 8}" y="${yTop + 15}" fill="${z.color}" font-size="10" font-weight="700" opacity="0.7">${z.name}</text>`;
+      bandsG.innerHTML += `<rect x="${pad.left}" y="${yTop}" width="${dims.plotWidth}" height="${h}" fill="${z.fill}" opacity="0.20" />
+        <text x="${pad.left + 8}" y="${yTop + 14}" fill="${z.color}" font-size="10" font-weight="600" opacity="0.48" font-family="var(--font-mono)">${z.name}</text>`;
     });
   }
 
@@ -574,20 +461,27 @@ function drawChart() {
   gridG.innerHTML = "";
   [25, 45, 60, 75].forEach(t => {
     const y = yFromTemp(t, dims);
-    gridG.innerHTML += `<line x1="${PADDING.left}" y1="${y}" x2="${PADDING.left + dims.plotWidth}" y2="${y}" stroke="#1e2738" stroke-dasharray="4,4" />`;
+    gridG.innerHTML += `<line x1="${pad.left}" y1="${y}" x2="${pad.left + dims.plotWidth}" y2="${y}" stroke="#1f2329" stroke-dasharray="4,4" />`;
   });
-  const step = Math.max(1, Math.round(curSpan / 9));
-  for (let i = 0; i <= totalLen; i += step) {
-    if (i >= state.domainMin - step && i <= state.domainMax + step) {
-      const x = xFromIndex(i, dims);
-      if (x >= PADDING.left && x <= PADDING.left + dims.plotWidth) {
-        gridG.innerHTML += `<line x1="${x}" y1="${PADDING.top}" x2="${x}" y2="${PADDING.top + dims.plotHeight}" stroke="#141a28" />
-          <text x="${x}" y="${PADDING.top + dims.plotHeight + 18}" fill="#94a3b8" font-size="10" text-anchor="middle" font-family="monospace">${DATA.series.dates[i]}</text>`;
-      }
+
+  // Adaptive X-axis tick density so date labels never overlap on narrow viewports
+  const narrow = dims.width < 520;
+  const maxTicks = narrow ? 3 : Math.max(4, Math.floor(dims.plotWidth / 115));
+  const step = Math.max(1, Math.round(curSpan / maxTicks));
+  let lastTickX = -Infinity;
+  const minTickSpacing = narrow ? 64 : 96;
+  const edgePad = narrow ? 22 : 24;
+  for (let i = Math.max(0, startIdx); i <= endIdx; i += step) {
+    const x = xFromIndex(i, dims);
+    if (x >= pad.left + edgePad && x <= pad.left + dims.plotWidth - edgePad && x - lastTickX >= minTickSpacing) {
+      lastTickX = x;
+      const lbl = narrow ? (DATA.series.dates[i] || "").slice(0, 7) : DATA.series.dates[i];
+      gridG.innerHTML += `<line x1="${x}" y1="${pad.top}" x2="${x}" y2="${pad.top + dims.plotHeight}" stroke="#1f2329" opacity="0.55" />
+        <text x="${x}" y="${pad.top + dims.plotHeight + 18}" fill="#9ca3af" font-size="10.5" text-anchor="middle" font-family="var(--font-mono)">${lbl}</text>`;
     }
   }
 
-  // Compute viewport ranges for AI Index & BSADF
+  // Viewport ranges for AI Index & BSADF
   let aiLo = Infinity, aiHi = -Infinity;
   let bsLo = Infinity, bsHi = -Infinity;
   for (let i = startIdx; i <= endIdx; i++) {
@@ -597,28 +491,28 @@ function drawChart() {
     if (bv != null && Number.isFinite(bv)) { if (bv < bsLo) bsLo = bv; if (bv > bsHi) bsHi = bv; }
   }
   if (!Number.isFinite(aiLo) || aiHi <= aiLo) { aiLo = 80; aiHi = 1000; }
-  else { const pad = (aiHi - aiLo) * 0.08; aiLo = Math.max(0, aiLo - pad); aiHi += pad; }
+  else { const padA = (aiHi - aiLo) * 0.08; aiLo = Math.max(0, aiLo - padA); aiHi += padA; }
   if (!Number.isFinite(bsLo) || bsHi <= bsLo) { bsLo = -2; bsHi = 4; }
   else { bsLo = Math.min(-1.2, bsLo - 0.3); bsHi = Math.max(2.2, bsHi + 0.4); }
 
   const axesG = document.getElementById("axesGroup");
-  let axesSvg = `<line x1="${PADDING.left}" y1="${PADDING.top}" x2="${PADDING.left}" y2="${PADDING.top + dims.plotHeight}" stroke="#303d56" />
-    <line x1="${PADDING.left}" y1="${PADDING.top + dims.plotHeight}" x2="${PADDING.left + dims.plotWidth}" y2="${PADDING.top + dims.plotHeight}" stroke="#303d56" />`;
+  let axesSvg = `<line x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${pad.top + dims.plotHeight}" stroke="#2f353f" />
+    <line x1="${pad.left}" y1="${pad.top + dims.plotHeight}" x2="${pad.left + dims.plotWidth}" y2="${pad.top + dims.plotHeight}" stroke="#2f353f" />`;
   [0, 25, 45, 60, 75, 100].forEach(val => {
     const y = yFromTemp(val, dims);
-    axesSvg += `<text x="${PADDING.left - 8}" y="${y + 4}" fill="#94a3b8" font-size="10" text-anchor="end" font-family="monospace">${val}</text>`;
+    axesSvg += `<text x="${pad.left - 8}" y="${y + 4}" fill="#9ca3af" font-size="10.5" text-anchor="end" font-family="var(--font-mono)">${val}</text>`;
   });
   if (showAiIndex || showBsadf) {
-    const rx = PADDING.left + dims.plotWidth;
-    axesSvg += `<line x1="${rx}" y1="${PADDING.top}" x2="${rx}" y2="${PADDING.top + dims.plotHeight}" stroke="#303d56" />`;
+    const rx = pad.left + dims.plotWidth;
+    axesSvg += `<line x1="${rx}" y1="${pad.top}" x2="${rx}" y2="${pad.top + dims.plotHeight}" stroke="#2f353f" />`;
     const rLo = showAiIndex ? aiLo : bsLo;
     const rHi = showAiIndex ? aiHi : bsHi;
     const rColor = showAiIndex ? "#38bdf8" : "#f59e0b";
     [0, 0.25, 0.5, 0.75, 1].forEach(frac => {
       const val = rLo + frac * (rHi - rLo);
-      const y = PADDING.top + (1 - frac) * dims.plotHeight;
+      const y = pad.top + (1 - frac) * dims.plotHeight;
       const txt = showAiIndex ? Math.round(val).toString() : val.toFixed(1);
-      axesSvg += `<text x="${rx + 8}" y="${y + 4}" fill="${rColor}" font-size="10" text-anchor="start" font-family="monospace">${txt}</text>`;
+      axesSvg += `<text x="${rx + 8}" y="${y + 4}" fill="${rColor}" font-size="10.5" text-anchor="start" font-family="var(--font-mono)">${txt}</text>`;
     });
   }
   axesG.innerHTML = axesSvg;
@@ -655,53 +549,61 @@ function drawChart() {
   if (showAiIndex && aiD) overlaySvg += `<path d="${aiD}" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.82" />`;
   if (showBsadf && bsD) {
     const yCrit = yFromVal(1.4, bsLo, bsHi, dims);
-    overlaySvg += `<line x1="${PADDING.left}" y1="${yCrit.toFixed(1)}" x2="${PADDING.left + dims.plotWidth}" y2="${yCrit.toFixed(1)}" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,4" opacity="0.45" />`;
+    overlaySvg += `<line x1="${pad.left}" y1="${yCrit.toFixed(1)}" x2="${pad.left + dims.plotWidth}" y2="${yCrit.toFixed(1)}" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,4" opacity="0.45" />`;
     overlaySvg += `<path d="${bsD}" fill="none" stroke="#f59e0b" stroke-width="1.35" stroke-dasharray="5,3" opacity="0.88" />`;
   }
   document.getElementById("overlayGroup").innerHTML = overlaySvg;
   document.getElementById("areaGroup").innerHTML = `<path d="${areaD}" fill="url(#curveGradient)" />`;
   document.getElementById("curveGroup").innerHTML =
     `<path d="${pathD}" fill="none" stroke="#ef4444" stroke-width="2.1" stroke-linejoin="round" />` +
-    (showV3 && v3D ? `<path d="${v3D}" fill="none" stroke="#818cf8" stroke-width="1.3" stroke-dasharray="4,3" />` : "");
+    (showV3 && v3D ? `<path d="${v3D}" fill="none" stroke="#e5e7eb" stroke-width="1.3" stroke-dasharray="4,3" />` : "");
 
   const modelsG = document.getElementById("modelsGroup");
   modelsG.innerHTML = "";
   const visible = getFilteredModels(true);
 
-  // Lane-based horizontal collision avoidance across 8 alternating Y tiers
-  const laneLastX = Array(8).fill(-Infinity);
-  const minLabelGap = 112;
+  // 2D bounding-box collision culling so labels never overlap each other or cross axes
+  const placedBoxes = [];
+  const overlapsBox = (x1, y1, x2, y2) => placedBoxes.some(b => !(x2 + 6 < b.x1 || x1 - 6 > b.x2 || y2 + 4 < b.y1 || y1 - 4 > b.y2));
   let labelsSvg = "", dotsSvg = "";
   visible.forEach((m, i) => {
     const x = xFromIndex(m.seriesIdx, dims);
     const y = yFromTemp(m.temp, dims);
+    if (x < pad.left - 2 || x > pad.left + dims.plotWidth + 2) return;
     const hi = state.highlightIndex === m.uid;
+    const safeName = escapeHtml(m.name);
+    const aria = escapeHtml(`${m.name} (${m.lab}, ${m.date}, Temp ${m.temp.toFixed(1)})`);
 
     if (showLabels || hi) {
-      const preferUpper = m.temp > 52 ? (i % 2 === 0) : (i % 2 !== 0);
-      const order = preferUpper ? [0, 2, 4, 6, 1, 3, 5, 7] : [1, 3, 5, 7, 0, 2, 4, 6];
-      let chosenLane = -1;
-      for (const lane of order) {
-        if (x - laneLastX[lane] >= minLabelGap) { chosenLane = lane; break; }
+      const w = Math.max(84, Math.min(148, m.name.length * 6.4 + 16));
+      const h = 22;
+      const cx = Math.max(pad.left + w / 2 + 2, Math.min(pad.left + dims.plotWidth - w / 2 - 2, x));
+      const offsets = m.temp > 52
+        ? [-36, 36, -64, 64, -92, 92, -120, 120]
+        : [36, -36, 64, -64, 92, -92, 120, -120];
+      let chosenY = null;
+      for (const dy of offsets) {
+        const candY = y + dy;
+        if (candY - h / 2 < pad.top + 4 || candY + h / 2 > pad.top + dims.plotHeight - 4) continue;
+        if (!overlapsBox(cx - w / 2, candY - h / 2, cx + w / 2, candY + h / 2)) {
+          chosenY = candY;
+          break;
+        }
       }
-      if (hi && chosenLane === -1) chosenLane = order[0];
-
-      if (chosenLane !== -1) {
-        laneLastX[chosenLane] = x;
-        const tier = Math.floor(chosenLane / 2);
-        const upper = chosenLane % 2 === 0;
-        const labelY = upper
-          ? Math.max(PADDING.top + 18, y - 36 - tier * 24)
-          : Math.min(PADDING.top + dims.plotHeight - 18, y + 36 + tier * 24);
-        const w = Math.max(84, Math.min(148, m.name.length * 6.3 + 16));
-        labelsSvg += `<line x1="${x}" y1="${y}" x2="${x}" y2="${labelY}" stroke="${m.color}" stroke-dasharray="2,2" opacity="${hi ? 0.95 : 0.6}" />
-          <g transform="translate(${x},${labelY})" style="cursor:pointer;" data-uid="${m.uid}">
-            <rect x="${-w / 2}" y="-11" width="${w}" height="22" rx="5" fill="#0f131c" stroke="${m.color}" stroke-width="${hi ? 2.2 : 1.0}" />
-            <text x="0" y="3.5" fill="#f1f5f9" font-size="10" font-weight="600" text-anchor="middle">${m.name}</text>
+      if (hi && chosenY === null) chosenY = Math.max(pad.top + 16, Math.min(pad.top + dims.plotHeight - 16, y - 36));
+      if (chosenY !== null) {
+        placedBoxes.push({ x1: cx - w / 2, y1: chosenY - h / 2, x2: cx + w / 2, y2: chosenY + h / 2 });
+        labelsSvg += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${chosenY.toFixed(1)}" stroke="${m.color}" stroke-dasharray="2,2" opacity="${hi ? 0.95 : 0.6}" />
+          <g transform="translate(${cx.toFixed(1)},${chosenY.toFixed(1)})" style="cursor:pointer;" data-uid="${m.uid}">
+            <rect x="${-w / 2}" y="-11" width="${w}" height="${h}" rx="4" fill="#101216" stroke="${m.color}" stroke-width="${hi ? 2 : 1}" />
+            <text x="0" y="3.5" fill="#f3f4f6" font-size="10.5" font-weight="600" text-anchor="middle">${safeName}</text>
           </g>`;
       }
     }
-    dotsSvg += `<circle cx="${x}" cy="${y}" r="${hi ? 7.5 : 4.5}" fill="${m.color}" stroke="#ffffff" stroke-width="${hi ? 2 : 1.3}" style="cursor:pointer;" data-uid="${m.uid}" />`;
+    dotsSvg += `<g data-uid="${m.uid}" tabindex="0" role="button" aria-label="${aria}" style="cursor:pointer;">
+      <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="transparent" />
+      <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${hi ? 7.5 : 4.5}" fill="${m.color}" stroke="#f3f4f6" stroke-width="${hi ? 2 : 1.2}" />
+    </g>`;
   });
   modelsG.innerHTML = labelsSvg + dotsSvg;
   renderEventStudyStrip();
@@ -713,8 +615,9 @@ function showTooltipFor(uid) {
   document.getElementById("ttName").textContent = m.name;
   const labEl = document.getElementById("ttLab");
   labEl.textContent = m.lab;
-  labEl.style.borderColor = m.color;
-  labEl.style.color = m.color;
+  const chipC = labChipColor(m);
+  labEl.style.borderColor = chipC;
+  labEl.style.color = chipC;
   document.getElementById("ttReleaseDate").textContent = m.date;
   document.getElementById("ttMarketDate").textContent = m.market_date;
   document.getElementById("ttTemp").textContent = `${m.temp.toFixed(1)} / 100`;
@@ -734,13 +637,14 @@ function showTooltipFor(uid) {
   const x = xFromIndex(m.seriesIdx, dims);
   const y = yFromTemp(m.temp, dims);
   tooltip.hidden = false;
+  const ttWidth = Math.min(300, dims.width - 16);
   let left = x + 14;
-  if (left + 305 > dims.width) left = x - 314;
-  tooltip.style.left = `${Math.max(8, left)}px`;
-  tooltip.style.top = `${Math.max(8, Math.min(dims.height - 190, y - 56))}px`;
+  if (left + ttWidth > dims.width - 8) left = x - ttWidth - 14;
+  tooltip.style.left = `${Math.max(8, Math.min(dims.width - ttWidth - 8, left))}px`;
+  tooltip.style.top = `${Math.max(8, Math.min(dims.height - 200, y - 56))}px`;
 }
 
-function focusModel(uid) {
+function focusModel(uid, scrollIntoView = false) {
   const m = modelIndices.find(item => item.uid === uid);
   if (!m) return;
   state.highlightIndex = uid;
@@ -748,6 +652,9 @@ function focusModel(uid) {
   state.domainMax = Math.min(state.baseMax, m.seriesIdx + 22);
   drawChart();
   showTooltipFor(uid);
+  if (scrollIntoView) {
+    container.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
 }
 
 function zoomBy(factor, centerIdx = null) {
@@ -761,21 +668,50 @@ function zoomBy(factor, centerIdx = null) {
   drawChart();
 }
 
+function panByFraction(frac) {
+  const curSpan = state.domainMax - state.domainMin;
+  const delta = curSpan * frac;
+  let nMin = state.domainMin + delta;
+  let nMax = state.domainMax + delta;
+  if (nMin < 0) { nMax -= nMin; nMin = 0; }
+  if (nMax > state.baseMax) { nMin -= (nMax - state.baseMax); nMax = state.baseMax; }
+  state.domainMin = Math.max(0, nMin);
+  state.domainMax = Math.min(state.baseMax, nMax);
+  drawChart();
+}
+
 function setPreset(preset) {
   document.querySelectorAll(".btn-preset").forEach(b => b.setAttribute("aria-pressed", b.dataset.preset === preset ? "true" : "false"));
   const totalLen = Math.max(1, DATA.series.dates.length - 1);
-  if (preset === "all") { state.domainMin = 0; state.domainMax = totalLen; }
-  else if (preset === "recent") {
-    const i1 = DATA.series.dates.findIndex(d => d >= "2026-08-15");
-    state.domainMin = i1 >= 0 ? i1 : Math.max(0, totalLen - 75);
+  const lastDate = DATA.series.dates[totalLen] || "";
+  if (preset === "all") {
+    state.domainMin = 0;
     state.domainMax = totalLen;
-  } else {
-    const i1 = DATA.series.dates.findIndex(d => d.startsWith(preset));
-    const i2 = DATA.series.dates.findLastIndex(d => d.startsWith(preset));
+  } else if (preset === "1y") {
+    state.domainMin = Math.max(0, totalLen - 252);
+    state.domainMax = totalLen;
+  } else if (preset === "6m") {
+    state.domainMin = Math.max(0, totalLen - 126);
+    state.domainMax = totalLen;
+  } else if (preset === "ytd" && lastDate.length >= 4) {
+    const yr = lastDate.slice(0, 4);
+    const i1 = DATA.series.dates.findIndex(d => d.startsWith(yr));
     state.domainMin = i1 >= 0 ? i1 : 0;
-    state.domainMax = i2 >= 0 ? i2 : totalLen;
+    state.domainMax = totalLen;
   }
   drawChart();
+}
+
+function resetAllFilters() {
+  state.activeLab = "all";
+  labFilter.value = "all";
+  state.highlightIndex = -1;
+  tooltip.hidden = true;
+  searchInput.value = "";
+  document.getElementById("searchCount").textContent = "";
+  document.getElementById("clearSearchBtn").hidden = true;
+  renderTable();
+  setPreset("all");
 }
 
 function renderTable() {
@@ -783,57 +719,89 @@ function renderTable() {
   const rows = getFilteredModels(false);
   document.getElementById("registryCount").textContent = `Showing ${rows.length} of ${modelIndices.length} frontier releases`;
   tbody.innerHTML = "";
+  if (!rows.length) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td colspan="10" style="text-align:center; padding:18px;" class="dim">No matching frontier releases. <button type="button" class="btn-ctl" id="clearFiltersBtn" style="margin-left:8px;">Clear filters</button></td>`;
+    tbody.appendChild(tr);
+    document.getElementById("clearFiltersBtn").addEventListener("click", resetAllFilters);
+    return;
+  }
   rows.forEach(m => {
     const tr = document.createElement("tr");
+    const chipC = labChipColor(m);
     tr.innerHTML = `
-      <td><button type="button" class="btn-ctl" style="padding:3px 8px; min-block-size:26px;" data-focus-uid="${m.uid}">${m.name}</button></td>
-      <td><span class="chip" style="border-color:${m.color}; color:${m.color};">${m.lab}</span></td>
-      <td class="mono">${m.date}</td>
-      <td class="mono dim">${m.market_date}</td>
-      <td class="num mono">${m.temp.toFixed(1)}</td>
-      <td class="num mono ${pctClass(m.ai_ar0)}">${fmtPct(m.ai_ar0)}</td>
-      <td class="num mono ${pctClass(m.nvda_car5)}">${fmtPct(m.nvda_car5)}</td>
-      <td class="num mono ${pctClass(m.googl_ar0)}">${fmtPct(m.googl_ar0)}</td>
-      <td class="num mono ${pctClass(m.dtemp_5)}">${fmtSigned(m.dtemp_5, 1)}</td>
-      <td class="dim">${m.notes}</td>
+      <td><button type="button" class="btn-table-link" data-focus-uid="${m.uid}">${escapeHtml(m.name)}</button></td>
+      <td><span class="chip" style="border-color:${chipC}; color:${chipC};">${escapeHtml(m.lab)}</span></td>
+      <td class="mono date-nowrap" data-value="${escapeHtml(m.date)}">${escapeHtml(m.date)}</td>
+      <td class="mono dim date-nowrap" data-value="${escapeHtml(m.market_date)}">${escapeHtml(m.market_date)}</td>
+      <td class="num mono" data-value="${m.temp}">${m.temp.toFixed(1)}</td>
+      <td class="num mono ${pctClass(m.ai_ar0)}" data-value="${m.ai_ar0 ?? ""}">${fmtPct(m.ai_ar0)}</td>
+      <td class="num mono ${pctClass(m.nvda_car5)}" data-value="${m.nvda_car5 ?? ""}">${fmtPct(m.nvda_car5)}</td>
+      <td class="num mono ${pctClass(m.googl_ar0)}" data-value="${m.googl_ar0 ?? ""}">${fmtPct(m.googl_ar0)}</td>
+      <td class="num mono ${pctClass(m.dtemp_5)}" data-value="${m.dtemp_5 ?? ""}">${fmtSigned(m.dtemp_5, 1)}</td>
+      <td class="dim">${escapeHtml(m.notes)}</td>
     `;
     tbody.appendChild(tr);
   });
 }
 
 document.querySelectorAll(".btn-preset").forEach(b => b.addEventListener("click", () => setPreset(b.dataset.preset)));
-document.querySelectorAll(".btn-lab").forEach(b => b.addEventListener("click", () => {
-  state.activeLab = b.dataset.lab;
-  document.querySelectorAll(".btn-lab").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+labFilter.addEventListener("change", () => {
+  state.activeLab = labFilter.value;
   state.highlightIndex = -1;
   tooltip.hidden = true;
   renderTable();
   drawChart();
-}));
+});
+function closeTooltip(restoreFocus = false) {
+  tooltip.hidden = true;
+  state.highlightIndex = -1;
+  drawChart();
+  if (restoreFocus && state.lastTriggerEl && state.lastTriggerEl.isConnected) {
+    state.lastTriggerEl.focus();
+  }
+  state.lastTriggerEl = null;
+}
+
 document.getElementById("zoomInBtn").addEventListener("click", () => zoomBy(1.35));
 document.getElementById("zoomOutBtn").addEventListener("click", () => zoomBy(0.74));
-document.getElementById("resetZoomBtn").addEventListener("click", () => {
-  state.highlightIndex = -1;
-  tooltip.hidden = true;
-  searchInput.value = "";
-  document.getElementById("searchCount").textContent = "";
-  renderTable();
-  setPreset("all");
-});
+document.getElementById("resetZoomBtn").addEventListener("click", resetAllFilters);
+document.getElementById("clearSearchBtn").addEventListener("click", resetAllFilters);
+document.getElementById("tooltipClose").addEventListener("click", () => closeTooltip(true));
+
 ["toggleBands", "toggleLabels", "toggleAiIndex", "toggleBsadf", "toggleV3"].forEach(id => {
   document.getElementById(id).addEventListener("change", drawChart);
 });
 
-document.getElementById("modelsGroup").addEventListener("click", e => {
+const modelsGroup = document.getElementById("modelsGroup");
+modelsGroup.addEventListener("click", e => {
   const node = e.target.closest("[data-uid]");
-  if (node) focusModel(Number(node.dataset.uid));
+  if (node) {
+    state.lastTriggerEl = node;
+    focusModel(Number(node.dataset.uid));
+  }
 });
-document.getElementById("modelsGroup").addEventListener("mouseover", e => {
+modelsGroup.addEventListener("mouseover", e => {
   const node = e.target.closest("[data-uid]");
   if (node) showTooltipFor(Number(node.dataset.uid));
 });
-document.getElementById("modelsGroup").addEventListener("mouseout", e => {
-  if (e.target.closest("[data-uid]")) tooltip.hidden = true;
+modelsGroup.addEventListener("focusin", e => {
+  const node = e.target.closest("[data-uid]");
+  if (node) {
+    state.lastTriggerEl = node;
+    showTooltipFor(Number(node.dataset.uid));
+  }
+});
+modelsGroup.addEventListener("keydown", e => {
+  const node = e.target.closest("[data-uid]");
+  if (!node) return;
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    state.lastTriggerEl = node;
+    focusModel(Number(node.dataset.uid));
+  } else if (e.key === "Escape") {
+    closeTooltip(true);
+  }
 });
 
 container.addEventListener("wheel", e => {
@@ -843,16 +811,25 @@ container.addEventListener("wheel", e => {
   zoomBy(e.deltaY < 0 ? 1.25 : 0.8, indexFromX(e.clientX - rect.left, dims));
 }, { passive: false });
 
-container.addEventListener("mousedown", e => {
-  if (e.target.closest("[data-uid]")) return;
+function endDrag() {
+  state.isDragging = false;
+  state.dragPointerId = null;
+  container.classList.remove("dragging");
+}
+
+container.addEventListener("pointerdown", e => {
+  if (e.target.closest("[data-uid]") || e.target.closest("#tooltip") || e.button !== 0) return;
   state.isDragging = true;
+  state.dragPointerId = e.pointerId;
   state.dragStartX = e.clientX;
   state.dragDomainMin = state.domainMin;
   state.dragDomainMax = state.domainMax;
   container.classList.add("dragging");
+  try { container.setPointerCapture(e.pointerId); } catch (_) {}
 });
-window.addEventListener("mousemove", e => {
-  if (state.isDragging) {
+
+container.addEventListener("pointermove", e => {
+  if (state.isDragging && e.pointerId === state.dragPointerId) {
     const dims = getDims();
     const curSpan = state.dragDomainMax - state.dragDomainMin;
     const shift = ((e.clientX - state.dragStartX) / dims.plotWidth) * curSpan;
@@ -867,15 +844,16 @@ window.addEventListener("mousemove", e => {
   const rect = container.getBoundingClientRect();
   const mx = e.clientX - rect.left, my = e.clientY - rect.top;
   const dims = getDims();
-  if (mx >= PADDING.left && mx <= PADDING.left + dims.plotWidth && my >= PADDING.top && my <= PADDING.top + dims.plotHeight) {
+  const pad = dims.pad;
+  if (mx >= pad.left && mx <= pad.left + dims.plotWidth && my >= pad.top && my <= pad.top + dims.plotHeight) {
     const idx = Math.round(indexFromX(mx, dims));
     if (idx >= 0 && idx < DATA.series.dates.length) {
       const tempVal = DATA.series.temps[idx];
       const aiVal = DATA.series.ai_rebased?.[idx];
       const bsVal = DATA.series.bsadf?.[idx];
       document.getElementById("cursorGroup").innerHTML =
-        `<line x1="${mx}" y1="${PADDING.top}" x2="${mx}" y2="${PADDING.top + dims.plotHeight}" stroke="#64748b" stroke-dasharray="3,3" />
-         <circle cx="${mx}" cy="${yFromTemp(tempVal, dims)}" r="4.5" fill="#ef4444" stroke="#fff" stroke-width="1.5" />`;
+        `<line x1="${mx}" y1="${pad.top}" x2="${mx}" y2="${pad.top + dims.plotHeight}" stroke="#9ca3af" stroke-dasharray="3,3" />
+         <circle cx="${mx}" cy="${yFromTemp(tempVal, dims)}" r="4" fill="#ef4444" stroke="#f3f4f6" stroke-width="1.5" />`;
       const parts = [`${DATA.series.dates[idx]} · Temp: ${tempVal.toFixed(1)}`];
       if (aiVal != null) parts.push(`AI Index: ${aiVal.toFixed(1)}`);
       if (bsVal != null) parts.push(`BSADF: ${bsVal.toFixed(2)}`);
@@ -885,31 +863,58 @@ window.addEventListener("mousemove", e => {
     document.getElementById("cursorGroup").innerHTML = "";
   }
 });
-window.addEventListener("mouseup", () => { state.isDragging = false; container.classList.remove("dragging"); });
+
+container.addEventListener("pointerup", endDrag);
+container.addEventListener("pointercancel", endDrag);
+container.addEventListener("lostpointercapture", endDrag);
+window.addEventListener("blur", endDrag);
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !tooltip.hidden) {
+    closeTooltip(true);
+    return;
+  }
+  const tag = (document.activeElement?.tagName || "").toLowerCase();
+  if (tag === "input" || tag === "select" || tag === "textarea") return;
+  if (e.key === "+" || e.key === "=") { zoomBy(1.35); }
+  else if (e.key === "-") { zoomBy(0.74); }
+  else if (e.key === "0") { setPreset("all"); }
+  else if (e.key === "ArrowLeft") { panByFraction(-0.15); }
+  else if (e.key === "ArrowRight") { panByFraction(0.15); }
+});
 
 searchInput.addEventListener("input", e => {
   const q = e.target.value.trim().toLowerCase();
+  const clearBtn = document.getElementById("clearSearchBtn");
   renderTable();
   if (!q) {
     document.getElementById("searchCount").textContent = "";
+    clearBtn.hidden = true;
     state.highlightIndex = -1;
     tooltip.hidden = true;
     drawChart();
     return;
   }
+  clearBtn.hidden = false;
+  const matches = getFilteredModels(false);
+  document.getElementById("searchCount").textContent = matches.length
+    ? `${matches.length} match${matches.length > 1 ? "es" : ""} (Enter to focus)`
+    : "0 matches";
+  drawChart();
+});
+
+searchInput.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
   const matches = getFilteredModels(false);
   if (matches.length) {
-    document.getElementById("searchCount").textContent = `${matches.length} match${matches.length > 1 ? "es" : ""}`;
+    e.preventDefault();
     focusModel(matches[0].uid);
-  } else {
-    document.getElementById("searchCount").textContent = "0 matches";
-    drawChart();
   }
 });
 
 document.getElementById("tableBody").addEventListener("click", e => {
   const btn = e.target.closest("[data-focus-uid]");
-  if (btn) focusModel(Number(btn.dataset.focusUid));
+  if (btn) focusModel(Number(btn.dataset.focusUid), true);
 });
 
 window.addEventListener("resize", drawChart);

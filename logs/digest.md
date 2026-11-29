@@ -1,4 +1,4 @@
-# BubbleWatch Daily Research Digest — 2026-11-29 04:30 UTC
+# BubbleWatch Daily Research Digest — 2026-11-29 05:46 UTC
 
 ## Verdict
 - **Structural Bubble Temperature (v4):** **27/100** (cool) | Tactical 250d v3: **6/100** — pillar coverage 100%
@@ -86,16 +86,16 @@
 ## Walk-Forward Out-of-Sample Model Tournament
 | target                | model                |   n_oos |   brier |   bss_vs_clim |   log_loss |   roc_auc |   accuracy |   dm_stat |     dm_p |   pt_stat |     pt_p |
 |:----------------------|:---------------------|--------:|--------:|--------------:|-----------:|----------:|-----------:|----------:|---------:|----------:|---------:|
-| AI_complex_dir_5d     | Logistic_L2          |    1420 |  0.2443 |       -0.0051 |     0.6818 |     0.503 |      0.576 |     0.585 |   0.5584 |    -0.348 |   0.6359 |
+| AI_complex_dir_5d     | Logistic_L2          |    1420 |  0.2443 |       -0.0051 |     0.6818 |     0.503 |      0.576 |     0.585 |   0.5585 |    -0.348 |   0.6359 |
 | AI_complex_dir_5d     | Logistic_L1_Sparse   |    1420 |  0.244  |       -0.0036 |     0.6811 |     0.489 |      0.585 |     0.427 |   0.6694 |     0.996 |   0.1597 |
 | AI_complex_dir_5d     | RandomForest_Shallow |    1420 |  0.244  |       -0.0038 |     0.6813 |     0.48  |      0.585 |     0.808 |   0.4189 |    -1.618 |   0.9472 |
-| AI_complex_dir_5d     | Ensemble_Blend       |    1420 |  0.2438 |       -0.0029 |     0.6808 |     0.488 |      0.591 |     0.472 |   0.6373 |     1.179 |   0.1191 |
+| AI_complex_dir_5d     | Ensemble_Blend       |    1420 |  0.2438 |       -0.0029 |     0.6808 |     0.488 |      0.591 |     0.471 |   0.6373 |     1.179 |   0.1191 |
 | AI_complex_dir_5d     | Causal_Climatology   |    1420 |  0.2431 |        0      |     0.6793 |     0.5   |      0.592 |   nan     | nan      |   nan     | nan      |
 | AI_complex_dir_5d     | Constant_0.50        |    1420 |  0.25   |       -0.0285 |     0.6931 |     0.5   |      0.592 |   nan     | nan      |   nan     | nan      |
-| AI_complex_dir_21d    | Logistic_L2          |    1404 |  0.2404 |       -0.0015 |     0.6845 |     0.474 |      0.648 |     0.056 |   0.9551 |     2.297 |   0.0108 |
+| AI_complex_dir_21d    | Logistic_L2          |    1404 |  0.2404 |       -0.0015 |     0.6845 |     0.474 |      0.648 |     0.056 |   0.955  |     2.297 |   0.0108 |
 | AI_complex_dir_21d    | Logistic_L1_Sparse   |    1404 |  0.2434 |       -0.0139 |     0.6882 |     0.467 |      0.63  |     0.396 |   0.6922 |     1.198 |   0.1155 |
 | AI_complex_dir_21d    | RandomForest_Shallow |    1404 |  0.2412 |       -0.0046 |     0.6847 |     0.436 |      0.65  |     0.234 |   0.8149 |    -0.06  |   0.5238 |
-| AI_complex_dir_21d    | Ensemble_Blend       |    1404 |  0.24   |        0.0004 |     0.6821 |     0.448 |      0.657 |    -0.019 |   0.9852 |     3.772 |   0.0001 |
+| AI_complex_dir_21d    | Ensemble_Blend       |    1404 |  0.24   |        0.0004 |     0.6821 |     0.448 |      0.657 |    -0.018 |   0.9853 |     3.772 |   0.0001 |
 | AI_complex_dir_21d    | Causal_Climatology   |    1404 |  0.2401 |        0      |     0.6809 |     0.5   |      0.65  |   nan     | nan      |   nan     | nan      |
 | AI_complex_dir_21d    | Constant_0.50        |    1404 |  0.25   |       -0.0414 |     0.6931 |     0.5   |      0.65  |   nan     | nan      |   nan     | nan      |
 | AI_complex_tail_21d   | Logistic_L2          |    1404 |  0.1405 |        0.058  |     0.4797 |     0.557 |      0.83  |    -1.291 |   0.1966 |     4.329 |   0      |
