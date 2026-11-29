@@ -33,7 +33,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Build web dashboard and static pages
+      - name: Run verification tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build web dashboard and synced visualizer
         run: python -c "from bubblewatch import webgen; webgen.build()"
 
       - name: Configure GitHub Pages

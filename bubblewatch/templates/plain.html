@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BubbleWatch · The Plain-English Visual Guide</title>
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
 <style>
 /* Guide-specific styles */
 .hero {
@@ -257,16 +258,27 @@
 </style>
 </head>
 <body>
+<a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
 <div class="wrap">
 
-<nav class="nav">
-  <a href="index.html">← Dashboard</a>
-  <a class="here" href="plain.html">Plain-English Visual Guide <span class="pill-new">Start Here</span></a>
-  <a href="about.html">What is this?</a>
-  <a href="guide.html">Formula &amp; Technical Guide</a>
-  <a href="method.html">Under the Hood</a>
-  <a href="legal.html">Legal &amp; Disclaimers</a>
-</nav>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="index.html"><span class="site-logo-mark" aria-hidden="true"></span><span>BUBBLEWATCH</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">Menu</button>
+      <ul id="site-menu" class="site-menu" popover="auto">
+        <li><a href="index.html">Observatory</a></li>
+        <li><a href="visualizer.html">Cycle Visualizer</a></li>
+        <li><a href="plain.html" aria-current="page">Plain-English Guide</a></li>
+        <li><a href="guide.html">Formulas &amp; Econometrics</a></li>
+        <li><a href="method.html">Pipeline &amp; Validation</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="legal.html">Legal</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
 
 <header class="hero">
   <div class="badge-friendly">✨ Beginner-Friendly Guide</div>
@@ -616,6 +628,7 @@
   </div>
 </section>
 
+</main>
 <footer>
   <div class="footer-grid">
     <div class="footer-col">

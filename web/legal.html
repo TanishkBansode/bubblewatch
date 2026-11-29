@@ -6,6 +6,7 @@
 <title>BubbleWatch · Legal Disclaimers, Terms of Service &amp; Privacy Policy</title>
 <meta name="description" content="Official legal documentation for BubbleWatch, including investment and financial advice disclaimers, machine learning model limitations, terms of service, and zero-tracking privacy policy.">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
 <style>
 .legal-nav-sticky {
   position: sticky;
@@ -97,16 +98,27 @@
 </style>
 </head>
 <body>
+<a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
 <div class="wrap">
 
-<nav class="nav">
-  <a href="index.html">← Dashboard</a>
-  <a href="plain.html">Plain-English Visual Guide <span class="pill-new">Start Here</span></a>
-  <a href="about.html">What is this?</a>
-  <a href="guide.html">Formula &amp; Technical Guide</a>
-  <a href="method.html">Under the Hood</a>
-  <a class="here" href="legal.html">Legal &amp; Disclaimers</a>
-</nav>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="index.html"><span class="site-logo-mark" aria-hidden="true"></span><span>BUBBLEWATCH</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">Menu</button>
+      <ul id="site-menu" class="site-menu" popover="auto">
+        <li><a href="index.html">Observatory</a></li>
+        <li><a href="visualizer.html">Cycle Visualizer</a></li>
+        <li><a href="plain.html">Plain-English Guide</a></li>
+        <li><a href="guide.html">Formulas &amp; Econometrics</a></li>
+        <li><a href="method.html">Pipeline &amp; Validation</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="legal.html" aria-current="page">Legal</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
 
 <div style="margin-bottom:20px;">
   <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
@@ -207,7 +219,7 @@
       <strong>2.3 Structural Breaks &amp; Model Drift.</strong> Financial markets are non-stationary complex systems. Historical statistical relationships between variables (such as credit spreads and equity momentum) can break down permanently during new macroeconomic regimes, changes in interest rate policy, or structural shifts in the technology hardware supply chain. BubbleWatch models are subject to degradation, model drift, and misspecification.
     </p>
     <p>
-      <strong>2.4 Transparent Scoreboard Disclaimer.</strong> The public prediction scoreboard logged in <code>data/ledger.jsonl</code> is designed as an open-source research exercise in algorithmic accountability. It is not an audited track record of trading profits or an endorsement of any algorithmic trading system.
+      <strong>2.4 Transparent Scoreboard Disclaimer.</strong> The public prediction scoreboard logged in <code>data/predictions.jsonl</code> is designed as an open-source research exercise in algorithmic accountability. It is not an audited track record of trading profits or an endorsement of any algorithmic trading system.
     </p>
   </div>
 </section>
@@ -225,7 +237,8 @@
     <ul>
       <li><strong>Equity &amp; Benchmark Quotes:</strong> Ingested daily from Yahoo! Finance and Stooq public endpoints.</li>
       <li><strong>High-Yield Credit &amp; Volatility Data:</strong> Ingested from the Federal Reserve Bank of St. Louis Economic Data (FRED®) service (ICE BofA US High Yield Index Option-Adjusted Spread and Cboe VIX).</li>
-      <li><strong>Quarterly CapEx &amp; Revenue Growth:</strong> Transcribed from public corporate 10-Q and 10-K regulatory filings with the U.S. Securities and Exchange Commission (SEC) for Alphabet, Amazon, Meta, Microsoft, and NVIDIA.</li>
+      <li><strong>Quarterly CapEx &amp; Revenue Growth:</strong> Automated extraction from official XBRL 10-Q and 10-K filings via the U.S. SEC EDGAR CompanyFacts API for Microsoft, Alphabet, Amazon, Meta, Oracle, and NVIDIA, alongside manual seed anchors.</li>
+      <li><strong>Public Discourse &amp; Research Velocity:</strong> Aggregated daily story counts and attention metrics from Hacker News Algolia, Wikimedia Pageviews REST API, and arXiv preprint counts.</li>
     </ul>
     <p>
       <strong>3.2 "AS IS" and "AS AVAILABLE" Basis.</strong> All data feeds, raw values, processed features, tables, charts, and downloadable artifacts are provided strictly on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis. BubbleWatch makes no warranties, express or implied, regarding the accuracy, completeness, timeliness, reliability, suitability, or correctness of any data point.
@@ -428,6 +441,7 @@ SOFTWARE.</pre>
   </div>
 </section>
 
+</main>
 <!-- Rich Global Footer -->
 <footer>
   <div class="footer-grid">

@@ -3,59 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BubbleWatch · AI-Cycle Monitor &amp; Thermometer</title>
+<title>BubbleWatch · Research-Grade AI Cycle &amp; Fragility Observatory</title>
 <link rel="stylesheet" href="assets/style.css">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+<script src="assets/app.js" defer></script>
 <style>
-/* Dashboard-specific enhancements */
-.header-bar {
+.hero-bar {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 6px;
+  margin-bottom: 10px;
 }
-.welcome-banner {
-  background: linear-gradient(90deg, rgba(94, 106, 210, 0.12) 0%, rgba(56, 189, 248, 0.08) 100%);
-  border: 1px solid rgba(94, 106, 210, 0.25);
-  border-radius: var(--radius);
-  padding: 12px 18px;
-  margin-top: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.welcome-banner p {
-  font-size: 13.5px;
-  color: #c7d2fe;
-}
-.btn-guide {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--primary);
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 12.5px;
-  font-weight: 600;
-  padding: 7px 14px;
-  border-radius: var(--radius-sm);
-  transition: background-color 0.15s ease;
-  white-space: nowrap;
-}
-.btn-guide:hover {
-  background: var(--primary-hover);
-}
-
-/* Gauge breakdown cards */
 .gauge-grid {
   display: grid;
   gap: 12px;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  margin-top: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  margin-top: 14px;
 }
 .gauge-item {
   background: var(--card-inner);
@@ -66,24 +31,12 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 8px;
-  transition: border-color 0.15s ease;
 }
-.gauge-item:hover {
-  border-color: var(--line-strong);
-}
-.gauge-item-name {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--fg);
-}
-.gauge-item-sub {
-  font-size: 11px;
-  color: var(--dim);
-  line-height: 1.35;
-}
+.gauge-item-name { font-size: 12px; font-weight: 600; color: var(--fg); }
+.gauge-item-sub { font-size: 11px; color: var(--dim); line-height: 1.35; }
 .gauge-item-val {
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -91,269 +44,470 @@
 }
 .gauge-mini-bar {
   height: 4px;
-  background: #182030;
+  background: #172030;
   border-radius: 999px;
   overflow: hidden;
   margin-top: 4px;
 }
-.gauge-mini-bar > div {
-  height: 100%;
-  border-radius: 999px;
-  transition: width 0.3s ease;
+.gauge-mini-bar > div { height: 100%; border-radius: 999px; }
+.subpanel {
+  background: var(--card-inner);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 13px 14px;
+}
+.subpanel-kicker {
+  font-size: 10.5px;
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 4px;
 }
 </style>
 </head>
 <body>
+<a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
 <div class="wrap">
 
-<nav class="nav">
-  <a class="here" href="index.html">Dashboard</a>
-  <a href="plain.html">Plain-English Visual Guide <span class="pill-new">Start Here</span></a>
-  <a href="about.html">What is this?</a>
-  <a href="guide.html">Formula &amp; Technical Guide</a>
-  <a href="method.html">Under the Hood</a>
-  <a href="legal.html">Legal &amp; Disclaimers</a>
-</nav>
-
-<div class="header-bar">
-  <div>
-    <h1>BUBBLEWATCH <span class="dim">// AI-Cycle Monitor</span></h1>
-    <p class="dim" style="font-size:12.5px; margin-top:2px;" id="updated">Loading updates…</p>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="index.html">
+      <span class="site-logo-mark" aria-hidden="true"></span>
+      <span>BUBBLEWATCH</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">Menu</button>
+      <ul id="site-menu" class="site-menu" popover="auto">
+        <li><a href="index.html" aria-current="page">Observatory</a></li>
+        <li><a href="visualizer.html">Cycle Visualizer</a></li>
+        <li><a href="plain.html">Plain-English Guide</a></li>
+        <li><a href="guide.html">Formulas &amp; Econometrics</a></li>
+        <li><a href="method.html">Pipeline &amp; Validation</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="legal.html">Legal</a></li>
+      </ul>
+    </nav>
   </div>
-  <div style="font-size:12px; color:var(--dim);" id="asofBadge">
-    Market Close As-Of: <span class="mono" style="color:var(--fg); font-weight:600;" id="asofDate">–</span>
-  </div>
-</div>
+</header>
 
-<div class="welcome-banner">
-  <div>
-    <p><strong>New to BubbleWatch or finance?</strong> Don’t understand z-scores, OAS spreads, or regression models?</p>
-    <p style="font-size:12px; color:var(--dim); margin-top:2px;">Our new visual guide explains every single gauge using simple everyday analogies like cars, cliffs, and basketball.</p>
-  </div>
-  <a href="plain.html" class="btn-guide">Open Plain-English Guide →</a>
-</div>
-
-<div class="disclaimer-banner">
-  <p><strong>⚠️ Regulatory &amp; Research Disclaimer:</strong> BubbleWatch is an automated quantitative research project and does <em>not</em> provide financial, investment, legal, or tax advice. Model outputs and temperature scores are experimental heuristics. Financial markets involve substantial risk of loss.</p>
-  <a href="legal.html#disclaimer">Full Legal Disclaimers &amp; Terms →</a>
-</div>
-
-<!-- Main Temperature Hero Card -->
-<div class="card">
-  <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+<main id="main-content">
+  <div class="hero-bar">
     <div>
-      <h2>Headline Thermometer · Bubble Temperature</h2>
-      <div style="display:flex; align-items:baseline; gap:12px; margin-top:4px;">
-        <span class="big-temp" id="temp">–</span>
-        <span class="dim" style="font-size:22px; font-weight:400;">/100</span>
-        <span class="chip" id="band" style="font-size:13px; padding:3px 12px;">…</span>
-        <span class="dim mono" id="tempDelta" style="font-size:13px;"></span>
-      </div>
+      <h1>AI Cycle &amp; Systemic Fragility Observatory</h1>
+      <p class="dim" style="font-size:12.5px; margin-top:4px;" id="updated">Loading pipeline telemetry…</p>
     </div>
-    <div style="text-align:right;">
-      <div class="dim" style="font-size:11px; text-transform:uppercase;">Coverage</div>
-      <div class="mono" style="font-size:16px; font-weight:600; color:var(--fg);" id="gaugeCoverage">–</div>
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <span class="chip primary mono" id="modelEngineVer">ENGINE v4</span>
+      <span class="dim" style="font-size:12px;">As-Of: <strong class="mono" style="color:var(--fg);" id="asofDate">–</strong></span>
     </div>
   </div>
 
-  <div class="bar"><div id="tempbar" style="width:0%"></div></div>
-  <p class="dim" style="font-size:12.5px; margin-top:10px;" id="tempnote"></p>
-
-  <!-- 6-Gauge Breakdown -->
-  <div style="margin-top:18px; border-top:1px solid var(--line); padding-top:16px;">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <h3 style="font-size:11px; text-transform:uppercase; color:var(--dim); letter-spacing:0.06em;">The 6 Underlying Thermometer Gauges</h3>
-      <a href="plain.html#section-gauges" style="font-size:11.5px; color:var(--primary-hover); text-decoration:none;">How are these calculated? →</a>
-    </div>
-    <div class="gauge-grid" id="gaugeGrid"></div>
-  </div>
-</div>
-
-<!-- 4 Core Signal Cards -->
-<div class="grid">
-  <div class="card">
-    <div class="kv">
-      Cycle Regime
-      <b><span class="chip" id="regime">…</span></b>
-      <span class="dim" id="regimeWhy" style="font-size:12px; display:block; margin-top:8px; line-height:1.4;"></span>
-    </div>
+  <div class="disclaimer-banner">
+    <p><strong>Research Notice:</strong> Automated quantitative research system monitoring equity, credit, SEC EDGAR filings, and systemic fragility. Not financial advice.</p>
+    <a href="legal.html#disclaimer">Regulatory Disclosures &amp; Terms</a>
   </div>
 
-  <div class="card">
-    <div class="kv">
-      P(AI Complex Up, Next 5 Days)
-      <b id="pup">–</b>
-      <span class="dim" id="modelmeta" style="font-size:11.5px; display:block; margin-top:6px; line-height:1.4;"></span>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="kv">
-      HY Credit Spread (OAS)
-      <b id="oas">–</b>
-      <span class="dim" id="oaschg" style="font-size:12px; display:block; margin-top:6px;"></span>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="kv">
-      Fundamentals Reality Check
-      <b id="nvda">–</b>
-      <span class="dim" id="capexline" style="font-size:12px; display:block; margin-top:6px;"></span>
-    </div>
-  </div>
-</div>
-
-<!-- Advanced Quantitative & Singularity Models -->
-<div class="card" style="margin-top:16px;">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-    <div>
-      <h2 style="margin:0;">Quantitative Analytics &amp; Singularity Signals</h2>
-      <p class="dim" style="font-size:12px; margin-top:2px;">Hidden Markov statistical regimes, LPPLS bubble timing, and multi-horizon forecasts</p>
-    </div>
-    <span class="chip" style="font-size:11px; font-family:var(--font-mono);" id="modelEngineVer">ENGINE v2</span>
-  </div>
-
-  <div class="grid" style="margin-top:12px;">
-    <!-- HMM Statistical Regime -->
-    <div style="background:#090d14; border:1px solid var(--line); border-radius:8px; padding:12px;">
-      <div style="font-size:11px; color:var(--dim); text-transform:uppercase; letter-spacing:0.04em;">HMM Statistical Regime</div>
-      <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:4px;">
-        <span class="mono" style="font-size:18px; font-weight:700;" id="hmmStressVal">–</span>
-        <span class="chip" id="hmmBadge" style="font-size:11px;">–</span>
-      </div>
-      <div class="dim" style="font-size:11px; margin-top:6px; line-height:1.35;" id="hmmDetail">Gaussian 2-state HMM on log-returns &amp; rolling 20d volatility</div>
-    </div>
-
-    <!-- LPPLS Crash Hazard -->
-    <div style="background:#090d14; border:1px solid var(--line); border-radius:8px; padding:12px;">
-      <div style="font-size:11px; color:var(--dim); text-transform:uppercase; letter-spacing:0.04em;">LPPLS Bubble Singularity</div>
-      <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:4px;">
-        <span class="mono" style="font-size:18px; font-weight:700;" id="lpplsConfVal">–</span>
-        <span class="chip" id="lpplsBadge" style="font-size:11px;">–</span>
-      </div>
-      <div class="dim" style="font-size:11px; margin-top:6px; line-height:1.35;" id="lpplsDetail">Super-exponential acceleration &amp; log-periodic oscillations (tc hazard)</div>
-    </div>
-
-    <!-- Multi-Horizon Direction & Tail Risk -->
-    <div style="background:#090d14; border:1px solid var(--line); border-radius:8px; padding:12px;">
-      <div style="font-size:11px; color:var(--dim); text-transform:uppercase; letter-spacing:0.04em;">Multi-Horizon Forecasts</div>
-      <div style="display:flex; gap:12px; align-items:baseline; margin-top:4px;">
-        <div>
-          <span class="dim" style="font-size:10px;">5d Up</span>
-          <div class="mono" style="font-size:16px; font-weight:700;" id="pred5d">–</div>
-        </div>
-        <div>
-          <span class="dim" style="font-size:10px;">21d Up</span>
-          <div class="mono" style="font-size:16px; font-weight:700;" id="pred21d">–</div>
-        </div>
-        <div>
-          <span class="dim" style="font-size:10px;">21d Tail (&le;-5%)</span>
-          <div class="mono" style="font-size:16px; font-weight:700; color:var(--cold);" id="predTail21d">–</div>
+  <!-- Headline Structural Bubble Temperature Hero -->
+  <section class="card" aria-labelledby="hero-temp-title">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+      <div>
+        <h2 id="hero-temp-title">Headline Thermometer · Structural Bubble Temperature (v4)</h2>
+        <div style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-top:4px;">
+          <span class="big-temp" id="temp">–</span>
+          <span class="dim" style="font-size:20px;">/100</span>
+          <span class="chip" id="band">…</span>
+          <span class="dim mono" id="tempDelta" style="font-size:12.5px;"></span>
+          <span class="chip" id="tempV3Badge" style="font-size:11px;">Tactical 250d (v3): –</span>
         </div>
       </div>
-      <div class="dim" style="font-size:11px; margin-top:6px; line-height:1.35;">Purged &amp; base-rate calibrated probabilistic classifier</div>
-    </div>
-
-    <!-- Breadth & Dispersion -->
-    <div style="background:#090d14; border:1px solid var(--line); border-radius:8px; padding:12px;">
-      <div style="font-size:11px; color:var(--dim); text-transform:uppercase; letter-spacing:0.04em;">AI Complex Breadth</div>
-      <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:4px;">
-        <span class="mono" style="font-size:18px; font-weight:700;" id="breadthVal">–</span>
-        <span class="dim mono" style="font-size:11px;" id="dispersionVal">–</span>
+      <div style="text-align:right;">
+        <div class="dim" style="font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em;">Pillar Coverage</div>
+        <div class="mono" style="font-size:16px; font-weight:600;" id="gaugeCoverage">–</div>
       </div>
-      <div class="dim" style="font-size:11px; margin-top:6px; line-height:1.35;">% of AI basket rising over 20d &amp; cross-sectional return dispersion</div>
+    </div>
+
+    <div class="bar" role="progressbar" aria-label="Bubble Temperature scale 0 to 100" aria-valuemin="0" aria-valuemax="100" id="tempBarWrap">
+      <div id="tempbar" style="width:0%"></div>
+    </div>
+    <p class="dim" style="font-size:12.5px; margin-top:10px;" id="tempnote"></p>
+
+    <div style="margin-top:16px; border-top:1px solid var(--line); padding-top:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h3 style="font-size:11px; text-transform:uppercase; color:var(--dim); letter-spacing:0.06em;">Six Structural &amp; Cyclical Risk Pillars</h3>
+        <a href="guide.html" style="font-size:12px; color:var(--primary-hover); text-decoration:none;">Econometric definitions →</a>
+      </div>
+      <div class="gauge-grid" id="gaugeGrid"></div>
+    </div>
+  </section>
+
+  <!-- Primary Signal Row -->
+  <div class="grid">
+    <section class="card" style="margin-top:0;">
+      <div class="kv">
+        Cycle Regime
+        <b><span class="chip" id="regime">…</span></b>
+        <span class="dim" id="regimeWhy" style="font-size:12px; display:block; margin-top:8px; line-height:1.4;"></span>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:0;">
+      <div class="kv">
+        21d Tail Risk Hazard (Drawdown &le; -5%)
+        <b id="ptail" style="color:var(--warn);">–</b>
+        <span class="dim" id="tailMeta" style="font-size:11.5px; display:block; margin-top:6px; line-height:1.4;">Walk-forward OOS calibrated classifier</span>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:0;">
+      <div class="kv">
+        Credit Spreads (HY / IG OAS)
+        <b id="oas">–</b>
+        <span class="dim" id="oaschg" style="font-size:12px; display:block; margin-top:6px;"></span>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:0;">
+      <div class="kv">
+        SEC EDGAR CapEx &amp; Cash Flow
+        <b id="nvda">–</b>
+        <span class="dim" id="capexline" style="font-size:12px; display:block; margin-top:6px;"></span>
+      </div>
+    </section>
+  </div>
+
+  <!-- Alerts -->
+  <div id="alerts" aria-live="polite"></div>
+
+  <!-- Accessible Research Workspace Tabs -->
+  <div class="tabs-bar" role="tablist" aria-label="Research Workspace">
+    <button type="button" role="tab" id="tab-overview" aria-selected="true" tabindex="0">Overview &amp; Market Tape</button>
+    <button type="button" role="tab" id="tab-econ" aria-selected="false" tabindex="-1">Econometrics &amp; Fragility</button>
+    <button type="button" role="tab" id="tab-sec" aria-selected="false" tabindex="-1">SEC EDGAR &amp; Narrative</button>
+    <button type="button" role="tab" id="tab-ml" aria-selected="false" tabindex="-1">ML Validation &amp; Backtest</button>
+  </div>
+
+  <!-- TAB 1: Overview & Market Tape -->
+  <div role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+    <div class="tab-panel-inner">
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0;">Quantitative Singularity &amp; Regime Diagnostics</h2>
+            <p class="dim" style="font-size:12px; margin-top:2px;">Causal forward-filtered HMM, DS-LPPLS Damping/Trust, PSY HC1-BSADF, and multi-horizon forecasts</p>
+          </div>
+          <a href="visualizer.html" class="btn-guide" style="padding:5px 11px; font-size:11.5px; min-block-size:30px;">Open Interactive Cycle Visualizer</a>
+        </div>
+
+        <div class="grid" style="margin-top:10px;">
+          <div class="subpanel">
+            <div class="subpanel-kicker">Causal HMM Regime (Forward Filter)</div>
+            <div class="stat-row">
+              <span class="mono" style="font-size:17px; font-weight:700;" id="hmmStressVal">–</span>
+              <span class="chip" id="hmmBadge">–</span>
+            </div>
+            <div class="dim" style="font-size:11px; margin-top:6px;" id="hmmDetail">Strictly causal 2-state Gaussian HMM</div>
+          </div>
+
+          <div class="subpanel">
+            <div class="subpanel-kicker">DS-LPPLS Singularity (Confidence / Trust)</div>
+            <div class="stat-row">
+              <span class="mono" style="font-size:17px; font-weight:700;" id="lpplsConfVal">–</span>
+              <span class="chip" id="lpplsBadge">–</span>
+            </div>
+            <div class="dim" style="font-size:11px; margin-top:6px;" id="lpplsDetail">18 multiscale windows with damping filter</div>
+          </div>
+
+          <div class="subpanel">
+            <div class="subpanel-kicker">PSY HC1-BSADF Explosive Test</div>
+            <div class="stat-row">
+              <span class="mono" style="font-size:17px; font-weight:700;" id="bsadfVal">–</span>
+              <span class="chip" id="bsadfBadge">–</span>
+            </div>
+            <div class="dim" style="font-size:11px; margin-top:6px;" id="bsadfDetail">Wild-bootstrap 95% threshold comparison</div>
+          </div>
+
+          <div class="subpanel">
+            <div class="subpanel-kicker">Walk-Forward Forecast Suite</div>
+            <div style="display:flex; gap:14px; align-items:baseline; margin-top:4px;">
+              <div><span class="dim" style="font-size:10px;">5d Up</span><div class="mono" style="font-size:15px; font-weight:700;" id="pred5d">–</div></div>
+              <div><span class="dim" style="font-size:10px;">21d Up</span><div class="mono" style="font-size:15px; font-weight:700;" id="pred21d">–</div></div>
+              <div><span class="dim" style="font-size:10px;">21d &gt;SPY</span><div class="mono" style="font-size:15px; font-weight:700;" id="predExcess21d">–</div></div>
+              <div><span class="dim" style="font-size:10px;">Tail &le;-5%</span><div class="mono" style="font-size:15px; font-weight:700; color:var(--warn);" id="predTail21d">–</div></div>
+            </div>
+            <div class="dim" style="font-size:11px; margin-top:6px;" id="breadthSummary">Breadth &amp; dispersion</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid-2" style="margin-top:16px;">
+        <section class="card" style="margin-top:0;">
+          <h2>1 · AI Complex vs SPY vs Equal-Weight (2020–2026, Rebased 100)</h2>
+          <div class="chartwrap"><canvas id="c_rebase" aria-label="AI Complex versus SPY and Equal-Weight RSP chart"></canvas></div>
+          <p class="dim" style="font-size:11.5px; margin-top:8px;">Split- and dividend-adjusted total-return index since Jan 2020. Divergence between AI and RSP measures theme crowding.</p>
+        </section>
+
+        <section class="card" style="margin-top:0;">
+          <h2>2 · Structural Temperature (v4) vs Tactical Oscillator (v3)</h2>
+          <div class="chartwrap"><canvas id="c_temp" aria-label="Bubble Temperature history chart"></canvas></div>
+          <p class="dim" style="font-size:11.5px; margin-top:8px;">Hybrid structural+cyclical temperature (solid) prevents multi-year booms from self-normalizing into false "frost" readings.</p>
+        </section>
+
+        <section class="card" style="margin-top:0;">
+          <h2>3 · Corporate Credit Spreads: HY OAS vs IG OAS (%)</h2>
+          <div class="chartwrap"><canvas id="c_oas" aria-label="High Yield and Investment Grade credit spreads chart"></canvas></div>
+          <p class="dim" style="font-size:11.5px; margin-top:8px;">Tight credit spreads reflect risk complacency; sudden widening often leads equity drawdowns.</p>
+        </section>
+
+        <section class="card" style="margin-top:0;">
+          <h2>4 · AI Complex vs Power/Utilities, SMH &amp; Speculative Tech (ARKK)</h2>
+          <div class="chartwrap"><canvas id="c_theme" aria-label="AI Complex versus Power, SMH, and ARKK chart"></canvas></div>
+          <p class="dim" style="font-size:11.5px; margin-top:8px;">Cross-theme leadership: physical grid constraints (CEG/VST/NEE/TLN), semiconductors (SMH), and high-beta speculation (ARKK).</p>
+        </section>
+      </div>
+
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h2 id="ind-cap" style="margin:0;">Key Daily Research Indicators</h2>
+          <span class="dim" style="font-size:11.5px;">Computed strictly on US equity trading sessions</span>
+        </div>
+        <div tabindex="0" role="region" aria-labelledby="ind-cap" class="table-wrapper" style="max-block-size:440px;">
+          <table>
+            <caption class="visually-hidden">Daily market, credit, econometric, fundamental, and discourse indicators</caption>
+            <thead><tr><th scope="col">Indicator</th><th scope="col" class="num">Value</th></tr></thead>
+            <tbody id="indrows"></tbody>
+          </table>
+        </div>
+      </section>
     </div>
   </div>
-</div>
 
-<div id="alerts"></div>
+  <!-- TAB 2: Econometrics & Systemic Risk -->
+  <div role="tabpanel" aria-labelledby="tab-econ" hidden="until-found">
+    <div class="tab-panel-inner">
+      <div class="grid">
+        <section class="card" style="margin-top:0;">
+          <div class="kv">Kritzman Absorption Ratio<b id="econAr">–</b><span class="dim" style="font-size:11.5px;" id="econArShift">Top 20% PC variance share</span></div>
+        </section>
+        <section class="card" style="margin-top:0;">
+          <div class="kv">Pollet-Wilson Avg Corr (20d)<b id="econCorr">–</b><span class="dim" style="font-size:11.5px;">Mean pairwise constituent correlation</span></div>
+        </section>
+        <section class="card" style="margin-top:0;">
+          <div class="kv">Causal Turbulence (20d MA)<b id="econTurb">–</b><span class="dim" style="font-size:11.5px;">Ledoit-Wolf Mahalanobis shock</span></div>
+        </section>
+        <section class="card" style="margin-top:0;">
+          <div class="kv">VIX / VIX3M &amp; SPY VRP<b id="econVrp">–</b><span class="dim" style="font-size:11.5px;">Implied term ratio &amp; variance risk premium</span></div>
+        </section>
+      </div>
 
-<!-- 4 Interactive Charts -->
-<div class="grid-2" style="margin-top:16px;">
-  <div class="card">
-    <h2>1 · AI Complex vs SPY vs Equal-Weight (Rebased 100)</h2>
-    <div class="chartwrap"><canvas id="c_rebase"></canvas></div>
-    <p class="dim" style="font-size:11px; margin-top:8px;">Wide gap between AI (amber) and Equal-Weight (dashed) indicates theme crowding.</p>
+      <div class="grid-2" style="margin-top:16px;">
+        <section class="card" style="margin-top:0;">
+          <h2>Phillips-Shi-Yu (PSY) Causal HC1-BSADF Exuberance Test</h2>
+          <div class="chartwrap"><canvas id="c_bsadf" aria-label="PSY BSADF time series and 95% critical threshold"></canvas></div>
+          <p class="dim" style="font-size:11.5px; margin-top:8px;">Right-tailed unit-root test with White HC1 standard errors; dashed line marks wild-bootstrap 95% explosive critical threshold.</p>
+        </section>
+
+        <section class="card" style="margin-top:0;">
+          <h2>Kritzman Absorption Ratio &amp; Pollet-Wilson Average Correlation</h2>
+          <div class="chartwrap"><canvas id="c_coupling" aria-label="Absorption Ratio and Average Correlation chart"></canvas></div>
+          <p class="dim" style="font-size:11.5px; margin-top:8px;">Rising coupling indicates tighter factor concentration and heightened contagion risk during shocks.</p>
+        </section>
+
+        <section class="card" style="margin-top:0;">
+          <h2>VIX / VIX3M Term Ratio &amp; Causal HMM P(Stress)</h2>
+          <div class="chartwrap"><canvas id="c_vol" aria-label="VIX term structure ratio and causal HMM stress probability"></canvas></div>
+          <p class="dim" style="font-size:11.5px; margin-top:8px;">VIX/VIX3M above 1.0 signals front-end vol backwardation; P(Stress) is strictly forward-filtered (no future smoothing).</p>
+        </section>
+
+        <section class="card" style="margin-top:0;">
+          <h2>Multiscale DS-LPPLS Confidence &amp; Trust Trajectory (Recent 120d)</h2>
+          <div class="chartwrap"><canvas id="c_lppls" aria-label="DS-LPPLS confidence and trust trajectory"></canvas></div>
+          <p class="dim" style="font-size:11.5px; margin-top:8px;">Fraction of 60–230d windows satisfying Sornette super-exponential, oscillation, and damping (D &ge; 0.5) filters.</p>
+        </section>
+      </div>
+    </div>
   </div>
 
-  <div class="card">
-    <h2>2 · Bubble Temperature History (0–100)</h2>
-    <div class="chartwrap"><canvas id="c_temp"></canvas></div>
-    <p class="dim" style="font-size:11px; margin-top:8px;">Watch for divergences: stock prices making new highs while temperature cools off.</p>
+  <!-- TAB 3: SEC EDGAR & Narrative -->
+  <div role="tabpanel" aria-labelledby="tab-sec" hidden="until-found">
+    <div class="tab-panel-inner">
+      <div class="grid-2" style="margin-top:16px;">
+        <section class="card" style="margin-top:0;">
+          <h2>SEC EDGAR Hyperscaler CapEx vs Operating Cash Flow &amp; FCF ($B)</h2>
+          <div class="chartwrap"><canvas id="c_sec_cash" aria-label="Hyperscaler CapEx, OCF, and Free Cash Flow chart"></canvas></div>
+          <p class="dim" style="font-size:11.5px; margin-top:8px;">Aggregated MSFT + GOOGL + AMZN + META discrete 10-Q/10-K filings. Negative FCF indicates CapEx exceeding operating cash generation.</p>
+        </section>
+
+        <section class="card" style="margin-top:0;">
+          <h2>CapEx / Depreciation Strain &amp; NVDA Inventory Days (DIO)</h2>
+          <div class="chartwrap"><canvas id="c_nvda_cycle" aria-label="CapEx to Depreciation ratio and NVDA Inventory Days chart"></canvas></div>
+          <p class="dim" style="font-size:11.5px; margin-top:8px;">Tracks the "depreciation wall" lag (CapEx/D&amp;A multiple) alongside NVIDIA supply-chain Days Inventory Outstanding.</p>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>Public Internet Discourse &amp; Attention Velocity (HN Algolia + Wikimedia)</h2>
+        <div class="chartwrap"><canvas id="c_narrative" aria-label="Hacker News bubble share and Wikipedia pageviews chart"></canvas></div>
+        <p class="dim" style="font-size:11.5px; margin-top:8px;">Tracks attention divergence between "AI bubble / capex / depreciation" discussions on Hacker News and Wikipedia pageviews (excluded from price-only models unless proven OOS).</p>
+      </section>
+
+      <section class="card" id="fundcard">
+        <h2 id="sec-cap">Quarterly SEC EDGAR XBRL Fundamentals Ledger</h2>
+        <div tabindex="0" role="region" aria-labelledby="sec-cap" class="table-wrapper" style="max-block-size:400px;">
+          <table>
+            <caption class="visually-hidden">Quarterly Hyperscaler CapEx, OCF, FCF, Depreciation, and NVDA Fundamentals</caption>
+            <thead>
+              <tr>
+                <th scope="col">Quarter</th>
+                <th scope="col" class="num">CapEx ($B)</th>
+                <th scope="col" class="num">OCF ($B)</th>
+                <th scope="col" class="num">FCF ($B)</th>
+                <th scope="col" class="num">CapEx / OCF</th>
+                <th scope="col" class="num">CapEx / Depr</th>
+                <th scope="col" class="num">NVDA YoY</th>
+                <th scope="col" class="num">NVDA GM</th>
+                <th scope="col" class="num">NVDA DIO</th>
+                <th scope="col">First Filed</th>
+              </tr>
+            </thead>
+            <tbody id="fundrows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   </div>
 
-  <div class="card">
-    <h2>3 · High-Yield Credit Spreads (%)</h2>
-    <div class="chartwrap"><canvas id="c_oas"></canvas></div>
-    <p class="dim" style="font-size:11px; margin-top:8px;">Rising spreads indicate credit market stress, which typically leads equity pullbacks.</p>
-  </div>
+  <!-- TAB 4: ML Validation & Backtest -->
+  <div role="tabpanel" aria-labelledby="tab-ml" hidden="until-found">
+    <div class="tab-panel-inner">
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div>
+            <h2 id="tourn-cap" style="margin:0;">Walk-Forward Out-of-Sample Model Tournament</h2>
+            <p class="dim" style="font-size:12px;">Purged expanding-window retraining every 21 trading days; Newey-West HAC Diebold-Mariano (DM) &amp; Pesaran-Timmermann (PT) tests</p>
+          </div>
+          <span class="chip mono" id="purgedMeta">Purged CV: –</span>
+        </div>
 
-  <div class="card">
-    <h2>4 · AI Complex vs Power &amp; Utilities Theme (Rebased 100)</h2>
-    <div class="chartwrap"><canvas id="c_theme"></canvas></div>
-    <p class="dim" style="font-size:11px; margin-top:8px;">Physical constraint trade: data center electricity demand vs AI equity momentum.</p>
-  </div>
-</div>
+        <div id="tourn-status" class="visually-hidden" role="status"></div>
+        <div tabindex="0" role="region" aria-labelledby="tourn-cap" class="table-wrapper">
+          <table id="tournament-table" data-sortable data-status-id="tourn-status">
+            <caption class="visually-hidden">Out-of-sample probabilistic forecast model comparison</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-type="text"><button type="button" commandfor="tournament-table" command="--sort">Target <span class="sort-ind" aria-hidden="true"></span></button></th>
+                <th scope="col" data-type="text"><button type="button" commandfor="tournament-table" command="--sort">Model <span class="sort-ind" aria-hidden="true"></span></button></th>
+                <th scope="col" class="num" data-type="number"><button type="button" commandfor="tournament-table" command="--sort">OOS N <span class="sort-ind" aria-hidden="true"></span></button></th>
+                <th scope="col" class="num" data-type="number"><button type="button" commandfor="tournament-table" command="--sort">Brier ↓ <span class="sort-ind" aria-hidden="true"></span></button></th>
+                <th scope="col" class="num" data-type="number"><button type="button" commandfor="tournament-table" command="--sort">BSS ↑ <span class="sort-ind" aria-hidden="true"></span></button></th>
+                <th scope="col" class="num" data-type="number"><button type="button" commandfor="tournament-table" command="--sort">AUC ↑ <span class="sort-ind" aria-hidden="true"></span></button></th>
+                <th scope="col" class="num" data-type="number"><button type="button" commandfor="tournament-table" command="--sort">Acc <span class="sort-ind" aria-hidden="true"></span></button></th>
+                <th scope="col" class="num" data-type="number"><button type="button" commandfor="tournament-table" command="--sort">DM p-val <span class="sort-ind" aria-hidden="true"></span></button></th>
+                <th scope="col" class="num" data-type="number"><button type="button" commandfor="tournament-table" command="--sort">PT p-val <span class="sort-ind" aria-hidden="true"></span></button></th>
+              </tr>
+            </thead>
+            <tbody id="tournamentBody"></tbody>
+          </table>
+        </div>
+      </section>
 
-<!-- Indicator Table -->
-<div class="card">
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-    <h2>Key Daily Indicators</h2>
-    <span class="dim" style="font-size:11.5px;">All rolling features computed on traded market sessions</span>
-  </div>
-  <table>
-    <thead><tr><th>Indicator</th><th class="num">Value</th></tr></thead>
-    <tbody id="indrows"></tbody>
-  </table>
-</div>
+      <div class="grid-2" style="margin-top:16px;">
+        <section class="card" style="margin-top:0;">
+          <h2>Murphy (1973) Calibration Curve (5d OOS)</h2>
+          <div class="chartwrap"><canvas id="c_calib" aria-label="Probability calibration reliability diagram"></canvas></div>
+          <p class="dim" style="font-size:11.5px; margin-top:8px;" id="murphyNote">Empirical frequency vs predicted probability bin.</p>
+        </section>
 
-<!-- Fundamentals Anchor Table -->
-<div class="card" id="fundcard">
-  <h2>Quarterly Fundamentals Anchor — Hyperscaler CapEx ($B) &amp; NVDA Revenue YoY (%)</h2>
-  <table>
-    <thead><tr><th>Quarter</th><th class="num">CapEx ($B)</th><th class="num">NVDA YoY (%)</th></tr></thead>
-    <tbody id="fundrows"></tbody>
-  </table>
-  <p class="dim" style="font-size:11.5px; margin-top:10px;">
-    Tracked through latest reported earnings (Google, Microsoft, Amazon, Meta capex + Nvidia YoY revenue).
-  </p>
-</div>
+        <section class="card" style="margin-top:0;">
+          <h2>Standardized Logistic L2 Factor Weights</h2>
+          <div class="chartwrap"><canvas id="c_coefs" aria-label="Top standardized logistic regression feature weights"></canvas></div>
+          <p class="dim" style="font-size:11.5px; margin-top:8px;">Top magnitude standardized weights in the regularized 5d model.</p>
+        </section>
+      </div>
 
-<!-- Public Prediction Scoreboard -->
-<div class="card" id="scorecard">
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-    <h2>Public Prediction Scoreboard (Out-Of-Sample)</h2>
-    <span class="dim" style="font-size:11.5px;">Permanent Constant-0.50 Benchmark</span>
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div>
+            <h2 id="bt-cap" style="margin:0;">Walk-Forward Economic Utility Backtest (10 bps Transaction Costs)</h2>
+            <p class="dim" style="font-size:12px;" id="btSubtitle">Strictly lagged (t-1) causal risk-scaled exposure vs AI Buy &amp; Hold and SPY</p>
+          </div>
+          <span class="chip primary mono" id="btWeightChip">Current Exposure: –</span>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="bt-cap" class="table-wrapper" style="margin-bottom:16px;">
+          <table>
+            <caption class="visually-hidden">Out-of-sample risk-adjusted strategy performance metrics</caption>
+            <thead>
+              <tr>
+                <th scope="col">Strategy</th>
+                <th scope="col" class="num">Total Ret</th>
+                <th scope="col" class="num">CAGR</th>
+                <th scope="col" class="num">Ann Vol</th>
+                <th scope="col" class="num">Sharpe</th>
+                <th scope="col" class="num">Sortino</th>
+                <th scope="col" class="num">Max DD</th>
+                <th scope="col" class="num">Calmar</th>
+                <th scope="col" class="num">PSR</th>
+                <th scope="col" class="num">DSR</th>
+              </tr>
+            </thead>
+            <tbody id="btBody"></tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3 style="font-size:12px; color:var(--dim); margin-bottom:8px;">Cumulative Equity Curve (Rebased 100)</h3>
+            <div class="chartwrap"><canvas id="c_bt_equity" aria-label="Out-of-sample cumulative equity curve"></canvas></div>
+          </div>
+          <div>
+            <h3 style="font-size:12px; color:var(--dim); margin-bottom:8px;">Drawdown Profile (%) &amp; Exposure Weight</h3>
+            <div class="chartwrap"><canvas id="c_bt_dd" aria-label="Out-of-sample drawdown comparison"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="scorecard">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h2 id="score-cap" style="margin:0;">Live Append-Only Prediction Scoreboard (Hashed Ledger)</h2>
+          <span class="dim" style="font-size:11.5px;">Deduplicated daily live forecasts vs permanent baselines</span>
+        </div>
+        <div tabindex="0" role="region" aria-labelledby="score-cap" class="table-wrapper">
+          <table>
+            <caption class="visually-hidden">Live out-of-sample ledger scoreboard</caption>
+            <thead><tr><th scope="col">Target</th><th scope="col">Forecaster</th><th scope="col" class="num">Evaluated (N)</th><th scope="col" class="num">Brier ↓</th><th scope="col" class="num">BSS vs Const</th><th scope="col" class="num">Accuracy</th></tr></thead>
+            <tbody id="scorerows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   </div>
-  <table>
-    <thead><tr><th>Target</th><th>Forecaster</th><th class="num">Evaluated (N)</th><th class="num">Brier Score (↓)</th><th class="num">Accuracy</th></tr></thead>
-    <tbody id="scorerows"></tbody>
-  </table>
-  <p class="dim" style="font-size:11.5px; margin-top:10px;">
-    Every prediction is hashed and logged permanently to our append-only ledger before outcomes occur. If the machine cannot beat a flat 50% coin-toss benchmark, it admits it right here.
-  </p>
-</div>
+</main>
 
 <footer>
   <div class="footer-grid">
     <div class="footer-col">
       <h3>BubbleWatch Research</h3>
       <p style="font-size:12px; color:var(--dim); margin-bottom:10px;">
-        An automated open-source research desk monitoring the AI equity complex, credit spreads, hyperscaler capital expenditures, and market concentration signals.
+        Open-source quantitative research observatory tracking the AI equity complex, corporate credit spreads, SEC EDGAR cash flows, econometric bubble tests, and out-of-sample probabilistic forecasts.
       </p>
       <p style="font-size:11.5px; color:var(--faint);">
         Educational &amp; research project only. Not registered with SEC, FINRA, CFTC, FCA, or SEBI. Not investment or financial advice.
       </p>
     </div>
     <div class="footer-col">
-      <h3>Research Guides</h3>
+      <h3>Research Surfaces</h3>
       <ul>
-        <li><a href="index.html">Dashboard Overview</a></li>
+        <li><a href="index.html">Observatory Dashboard</a></li>
+        <li><a href="visualizer.html">Cycle &amp; Model Visualizer</a></li>
         <li><a href="plain.html">Plain-English Visual Guide</a></li>
-        <li><a href="about.html">What is BubbleWatch?</a></li>
-        <li><a href="guide.html">Formulas &amp; Technical Guide</a></li>
-        <li><a href="method.html">Methodology &amp; Pipeline</a></li>
+        <li><a href="guide.html">Formulas &amp; Econometrics</a></li>
+        <li><a href="method.html">Pipeline &amp; Validation</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -362,19 +516,16 @@
         <li><a href="legal.html#disclaimer">Investment Disclaimer</a></li>
         <li><a href="legal.html#models">Algorithmic Limitations</a></li>
         <li><a href="legal.html#data">Data Sources &amp; Delays</a></li>
-        <li><a href="legal.html#trademarks">Third-Party Trademarks</a></li>
         <li><a href="legal.html#terms">Terms of Service</a></li>
-        <li><a href="legal.html#privacy">Privacy &amp; Cookies</a></li>
+        <li><a href="legal.html#privacy">Zero-Tracking Privacy</a></li>
         <li><a href="legal.html#license">MIT License</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
+    <div>BubbleWatch &copy; 2025–2026 · Open-source AI-cycle research observatory · MIT License</div>
     <div>
-      BubbleWatch © 2025–2026 · Open-source AI-cycle monitor · Released under MIT License
-    </div>
-    <div>
-      <a href="https://github.com/TanishkBansode/bubblewatch" target="_blank" rel="noopener">GitHub Source</a> · 
+      <a href="https://github.com/TanishkBansode/bubblewatch" target="_blank" rel="noopener">GitHub Source</a> ·
       <a href="legal.html">Legal Center</a>
     </div>
   </div>
@@ -385,69 +536,70 @@
 <script>
 const D = __BUBBLEWATCH_PAYLOAD__;
 const S = D.snap || {};
+const chartsRegistry = {};
 
-function fmt(v, d=2){ return (v===null||v===undefined||isNaN(v)) ? "–" : Number(v).toFixed(d); }
-function pct(v){ return (v===null||v===undefined||isNaN(v)) ? "–" : (Number(v)*100).toFixed(1)+"%"; }
-
-// Timestamps & As-Of
-document.getElementById("updated").textContent = "Updated " + (D.generated ? D.generated.replace("T"," ").slice(0,16) : "–") + " UTC · Model " + (D.modelVersion || "v1");
-if(S.asof){
-  document.getElementById("asofDate").textContent = S.asof;
+function fmt(v, d = 2) { return (v === null || v === undefined || isNaN(v)) ? "–" : Number(v).toFixed(d); }
+function pct(v) { return (v === null || v === undefined || isNaN(v)) ? "–" : (Number(v) * 100).toFixed(1) + "%"; }
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
 }
 
-// Temperature Hero
+// Header metadata
+document.getElementById("updated").textContent = "Updated " + (D.generated ? D.generated.replace("T", " ").slice(0, 16) : "–") + " UTC";
+document.getElementById("modelEngineVer").textContent = "ENGINE " + (D.modelVersion || "v4").toUpperCase();
+if (S.asof) document.getElementById("asofDate").textContent = S.asof;
+
+// Hero Temperature
 const temp = S.temperature;
-document.getElementById("temp").textContent = temp==null ? "–" : Math.round(temp);
+document.getElementById("temp").textContent = temp == null ? "–" : Math.round(temp);
+document.getElementById("tempBarWrap").setAttribute("aria-valuenow", temp == null ? 0 : Math.round(temp));
 const band = S.temperature_band || "unknown";
 const bandEl = document.getElementById("band");
 bandEl.textContent = band.toUpperCase();
-if(band==="frost") bandEl.className="chip cold";
-else if(band==="hot"||band==="euphoric") bandEl.className="chip hot";
-else if(band==="warm") bandEl.className="chip ok";
-else bandEl.className="chip";
+if (band === "frost") bandEl.className = "chip cold";
+else if (band === "hot" || band === "euphoric") bandEl.className = "chip hot";
+else if (band === "warm") bandEl.className = "chip ok";
+else bandEl.className = "chip";
 
-document.getElementById("tempbar").style.width = (temp==null?0:Math.min(100, Math.max(temp, 2)))+"%";
-
-if(S.temp_chg_5d != null){
+document.getElementById("tempbar").style.width = (temp == null ? 0 : Math.min(100, Math.max(temp, 2))) + "%";
+if (S.temp_chg_5d != null) {
   const delta = S.temp_chg_5d;
   const sign = delta > 0 ? "+" : "";
   const color = delta > 0 ? "var(--warn)" : "var(--cold)";
   document.getElementById("tempDelta").innerHTML = `<span style="color:${color}; font-weight:600;">${sign}${delta} pts</span> vs 1wk ago`;
 }
-
-document.getElementById("gaugeCoverage").textContent = S.temp_confidence!=null ? Math.round(S.temp_confidence*100)+"%" : "–";
-
+if (S.temperature_v3 != null) {
+  document.getElementById("tempV3Badge").textContent = `Tactical 250d (v3): ${Math.round(S.temperature_v3)}/100`;
+}
+document.getElementById("gaugeCoverage").textContent = S.temp_confidence != null ? Math.round(S.temp_confidence * 100) + "%" : "–";
 document.getElementById("tempnote").textContent =
-  "Weighted composite of six z-scored gauges (momentum stretch, crowding, concentration, credit complacency, proximity-to-highs, risk appetite). "+
-  (temp >= 70 ? "Froth alert: conditions are historically stretched." :
-   temp <= 25 ? "Ice alert: extreme pessimism priced in." :
-   "Currently in a normal, active market zone.");
+  "Weighted composite of six structural and cyclical pillars (multi-year cycle extension, PSY/LPPLS exuberance, crowding, systemic coupling, credit complacency, and CapEx cash-flow strain). " +
+  (temp >= 70 ? "Elevated froth zone." : temp <= 25 ? "Pessimism / compression zone." : "Active mid-cycle zone.");
 
-// Gauges Grid
+// 6 Pillars
 const gGrid = document.getElementById("gaugeGrid");
 (D.gauges || []).forEach(g => {
   const card = document.createElement("div");
   card.className = "gauge-item";
   const z = g.z != null ? g.z : 0;
-  // Normalized 0 to 100 for mini bar: z clamped -2 to +2 -> 0 to 100
   const barPct = Math.round(Math.min(100, Math.max(0, (z + 2) / 4 * 100)));
   let barColor = "var(--cold)";
-  if(z > 1.0) barColor = "var(--danger)";
-  else if(z > 0.3) barColor = "var(--warn)";
-  else if(z > -0.5) barColor = "var(--up)";
+  if (z > 1.0) barColor = "var(--danger)";
+  else if (z > 0.3) barColor = "var(--warn)";
+  else if (z > -0.5) barColor = "var(--up)";
 
   card.innerHTML = `
     <div>
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span class="gauge-item-name">${g.name}</span>
-        <span class="dim mono" style="font-size:10px;">${Math.round(g.weight * 100)}% wt</span>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+        <span class="gauge-item-name">${escapeHtml(g.name)}</span>
+        <span class="dim mono" style="font-size:10px;">${Math.round(g.weight * 100)}%</span>
       </div>
-      <div class="gauge-item-sub">${g.question}</div>
+      <div class="gauge-item-sub">${escapeHtml(g.question)}</div>
     </div>
     <div>
       <div class="gauge-item-val">
-        <span class="mono" style="font-size:15px; color:${barColor}">${z > 0 ? "+" : ""}${fmt(z, 2)}</span>
-        <span class="dim" style="font-size:10px; text-transform:uppercase;">${z > 1.2 ? "Stretched" : z < -1.0 ? "Subdued" : "Moderate"}</span>
+        <span class="mono" style="font-size:15px; color:${barColor}">${z > 0 ? "+" : ""}${fmt(z, 2)}σ</span>
+        <span class="dim" style="font-size:10px; text-transform:uppercase;">${z > 1.0 ? "Stretched" : z < -0.9 ? "Compressed" : "Neutral"}</span>
       </div>
       <div class="gauge-mini-bar"><div style="width:${barPct}%; background:${barColor};"></div></div>
     </div>
@@ -455,111 +607,92 @@ const gGrid = document.getElementById("gaugeGrid");
   gGrid.appendChild(card);
 });
 
-// Regime
+// Primary Signal Cards
 const regimeEl = document.getElementById("regime");
 regimeEl.textContent = (D.regime.label || "unknown").toUpperCase();
-if(["contraction","distribution"].includes(D.regime.label)) regimeEl.className="chip hot";
-else if(["expansion","euphoria"].includes(D.regime.label)) regimeEl.className="chip ok";
-else if(D.regime.label==="capitulation_recovery") regimeEl.className="chip cold";
-document.getElementById("regimeWhy").textContent = D.regime.reason;
+if (["contraction", "distribution"].includes(D.regime.label)) regimeEl.className = "chip hot";
+else if (["expansion", "euphoria"].includes(D.regime.label)) regimeEl.className = "chip ok";
+else if (D.regime.label === "capitulation_recovery") regimeEl.className = "chip cold";
+document.getElementById("regimeWhy").textContent = D.regime.reason || "";
 
-// Direction Model
-if(D.proxy && D.proxy.status==="ok"){
-  document.getElementById("pup").textContent = Math.round(D.proxy.p_ai_up_5d*100)+"%";
-  let m = "Test Brier " + fmt(D.proxy.brier, 4) + " (coin flip baseline 0.2500)";
-  if(D.proxy.accuracy!=null) m += " · Model accuracy " + Math.round(D.proxy.accuracy*100) + "%";
-  document.getElementById("modelmeta").textContent = m + " · As of " + (D.proxy.asof || "latest close");
-} else {
-  document.getElementById("pup").textContent = "Calibrating";
-  document.getElementById("modelmeta").textContent = D.proxy ? D.proxy.status : "";
+const tailH = D.proxy?.horizons?.tail_21d;
+if (D.proxy && D.proxy.p_tail_down_5pct_21d != null) {
+  document.getElementById("ptail").textContent = Math.round(D.proxy.p_tail_down_5pct_21d * 100) + "%";
+  if (tailH) {
+    document.getElementById("tailMeta").textContent =
+      `${tailH.selected_model} · OOS Brier ${fmt(tailH.brier, 4)} (clim ${fmt(tailH.base_rate_brier, 4)}) · AUC ${fmt(tailH.roc_auc, 3)}`;
+  }
 }
 
-// OAS
-document.getElementById("oas").textContent = fmt(S.hy_oas, 2) + "%";
-let oasText = [];
-if(S.hy_oas_chg_5d != null){
-  oasText.push("5d change " + (S.hy_oas_chg_5d >= 0 ? "+" : "") + (S.hy_oas_chg_5d*100).toFixed(0) + "bp");
-}
-if(S.hy_oas_age_days != null){
-  oasText.push(S.hy_oas_age_days === 0 ? "today" : S.hy_oas_age_days + "d ago");
-}
-document.getElementById("oaschg").textContent = oasText.join(" · ");
+document.getElementById("oas").textContent = (S.hy_oas != null ? fmt(S.hy_oas, 2) + "%" : "–") + (S.ig_oas != null ? " / " + fmt(S.ig_oas, 2) + "%" : "");
+const oasParts = [];
+if (S.hy_oas_chg_5d != null) oasParts.push("HY 5d " + (S.hy_oas_chg_5d >= 0 ? "+" : "") + (S.hy_oas_chg_5d * 100).toFixed(0) + "bp");
+if (S.hy_ig_spread != null) oasParts.push("HY-IG " + fmt(S.hy_ig_spread, 2) + "%");
+if (S.nfci != null) oasParts.push("NFCI " + fmt(S.nfci, 2));
+document.getElementById("oaschg").textContent = oasParts.join(" · ");
 
-// Fundamentals
-if(S.nvda_rev_yoy_pct != null){
-  document.getElementById("nvda").textContent = "+" + S.nvda_rev_yoy_pct + "% YoY";
-  let c = [];
-  if(S.capex_usd_b != null) c.push("CapEx $" + S.capex_usd_b + "B");
-  if(S.capex_yoy_pct != null) c.push("CapEx YoY +" + S.capex_yoy_pct + "%");
-  if(S.capex_period != null) c.push("Period " + S.capex_period);
-  document.getElementById("capexline").textContent = c.join(" · ");
-} else {
-  document.getElementById("nvda").textContent = "Pending seed";
-  document.getElementById("capexline").textContent = "data/manual/hyperscaler_capex.csv";
+if (S.capex_usd_b != null) {
+  document.getElementById("nvda").textContent = "$" + fmt(S.capex_usd_b, 1) + "B CapEx";
+  const cParts = [];
+  if (S.hyperscaler_fcf_usd_b != null) cParts.push("FCF $" + fmt(S.hyperscaler_fcf_usd_b, 1) + "B");
+  if (S.capex_to_ocf != null) cParts.push("CapEx/OCF " + Math.round(S.capex_to_ocf * 100) + "%");
+  if (S.nvda_rev_yoy_pct != null) cParts.push("NVDA +" + S.nvda_rev_yoy_pct + "% YoY");
+  if (S.capex_period) cParts.push(S.capex_period);
+  document.getElementById("capexline").textContent = cParts.join(" · ");
 }
 
-// Quantitative Analytics & Singularity Signals Population
-if(S.p_stress != null){
+// Quantitative Cards
+if (S.p_stress != null) {
   const pStr = Math.round(S.p_stress * 100);
   document.getElementById("hmmStressVal").textContent = pStr + "% Stress";
   const hBadge = document.getElementById("hmmBadge");
-  if(pStr >= 75){
-    hBadge.textContent = "TURBULENT";
-    hBadge.className = "chip hot";
-  } else if(pStr <= 25){
-    hBadge.textContent = "EXPANSION";
-    hBadge.className = "chip ok";
-  } else {
-    hBadge.textContent = "NEUTRAL";
-    hBadge.className = "chip";
-  }
-  const pers = S.hmm_persistence != null ? " · Persistence " + Math.round(S.hmm_persistence * 100) + "%" : "";
-  document.getElementById("hmmDetail").textContent = "P(Turbulence) = " + pStr + "%" + pers + " · 2-state Gaussian HMM";
-} else {
-  document.getElementById("hmmStressVal").textContent = "Calibrating";
+  hBadge.textContent = pStr >= 75 ? "TURBULENT" : pStr <= 25 ? "EXPANSION" : "TRANSITION";
+  hBadge.className = pStr >= 75 ? "chip hot" : pStr <= 25 ? "chip ok" : "chip";
+  const dur = S.hmm_expected_duration_days != null ? ` · Exp dur ${S.hmm_expected_duration_days}d` : "";
+  document.getElementById("hmmDetail").textContent = `Persistence ${S.hmm_persistence != null ? Math.round(S.hmm_persistence * 100) + "%" : "–"}${dur} · Forward-only filter`;
 }
-
-if(S.lppls_confidence != null){
+if (S.lppls_confidence != null) {
   const conf = Math.round(S.lppls_confidence * 100);
-  document.getElementById("lpplsConfVal").textContent = conf + "% Singularity";
+  const tr = S.lppls_trust != null ? Math.round(S.lppls_trust * 100) : 0;
+  document.getElementById("lpplsConfVal").textContent = `${conf}% / ${tr}%`;
   const lBadge = document.getElementById("lpplsBadge");
-  const haz = (S.lppls_hazard_level || "NONE").toUpperCase();
+  const haz = (S.lppls_hazard_level || "none").toUpperCase();
   lBadge.textContent = haz;
-  if(haz === "CRITICAL" || haz === "ELEVATED") lBadge.className = "chip hot";
-  else if(haz === "LOW") lBadge.className = "chip warn";
-  else lBadge.className = "chip cold";
-
-  const tcText = S.lppls_median_tc_days != null ? " · Singularity ~" + S.lppls_median_tc_days + "d" : "";
-  document.getElementById("lpplsDetail").textContent = "LPPLS confidence " + conf + "%" + tcText;
-} else {
-  document.getElementById("lpplsConfVal").textContent = "0% Low";
+  lBadge.className = (haz === "CRITICAL" || haz === "ELEVATED") ? "chip hot" : haz === "LOW" ? "chip warn" : "chip cold";
+  const tcText = S.lppls_median_tc_days != null ? `Critical tc ~${S.lppls_median_tc_days}d` : "No active bubble singularity";
+  document.getElementById("lpplsDetail").textContent = `${tcText} · Anti-bubble ${Math.round((S.lppls_antibubble_conf || 0) * 100)}%`;
 }
-
-// Multi-horizon predictions
-if(D.preds && Array.isArray(D.preds)){
-  const p5 = D.preds.find(p => p.target === "AI_complex_dir_5d");
-  const p21 = D.preds.find(p => p.target === "AI_complex_dir_21d");
-  const ptail = D.preds.find(p => p.target === "AI_complex_tail_21d");
-
-  if(p5 && p5.p_model != null) document.getElementById("pred5d").textContent = Math.round(p5.p_model * 100) + "%";
-  if(p21 && p21.p_model != null) document.getElementById("pred21d").textContent = Math.round(p21.p_model * 100) + "%";
-  if(ptail && ptail.p_model != null) document.getElementById("predTail21d").textContent = Math.round(ptail.p_model * 100) + "%";
+if (S.bsadf_stat != null) {
+  document.getElementById("bsadfVal").textContent = fmt(S.bsadf_stat, 2) + (S.bsadf_crit_95 != null ? ` / ${fmt(S.bsadf_crit_95, 2)}` : "");
+  const bBadge = document.getElementById("bsadfBadge");
+  bBadge.textContent = S.bsadf_exuberant ? "EXUBERANT" : "NON-EXPLOSIVE";
+  bBadge.className = S.bsadf_exuberant ? "chip hot" : "chip ok";
+  document.getElementById("bsadfDetail").textContent = `GSADF peak ${fmt(S.gsadf_stat, 2)} · White HC1 wild bootstrap`;
 }
+if (D.preds && Array.isArray(D.preds)) {
+  const getP = t => D.preds.find(p => p.target === t)?.p_model;
+  if (getP("AI_complex_dir_5d") != null) document.getElementById("pred5d").textContent = Math.round(getP("AI_complex_dir_5d") * 100) + "%";
+  if (getP("AI_complex_dir_21d") != null) document.getElementById("pred21d").textContent = Math.round(getP("AI_complex_dir_21d") * 100) + "%";
+  if (getP("AI_complex_excess_21d") != null) document.getElementById("predExcess21d").textContent = Math.round(getP("AI_complex_excess_21d") * 100) + "%";
+  if (getP("AI_complex_tail_21d") != null) document.getElementById("predTail21d").textContent = Math.round(getP("AI_complex_tail_21d") * 100) + "%";
+}
+document.getElementById("breadthSummary").textContent =
+  `20d Breadth ${S.ai_breadth_20d != null ? Math.round(S.ai_breadth_20d * 100) + "%" : "–"} · Disp ${S.ai_dispersion_20d != null ? fmt(S.ai_dispersion_20d * 100, 1) + "%" : "–"}`;
 
-// Breadth & Dispersion
-if(S.ai_breadth_20d != null){
-  document.getElementById("breadthVal").textContent = Math.round(S.ai_breadth_20d * 100) + "% Advancing";
-}
-if(S.ai_dispersion_20d != null){
-  document.getElementById("dispersionVal").textContent = "Disp: " + fmt(S.ai_dispersion_20d * 100, 1) + "%";
-}
+// Econometrics KPI strip
+document.getElementById("econAr").textContent = S.absorption_ratio != null ? pct(S.absorption_ratio) : "–";
+if (S.ar_shift != null) document.getElementById("econArShift").textContent = `AR Shift: ${S.ar_shift >= 0 ? "+" : ""}${fmt(S.ar_shift, 2)}σ`;
+document.getElementById("econCorr").textContent = S.avg_corr_20d != null ? fmt(S.avg_corr_20d, 3) : "–";
+document.getElementById("econTurb").textContent = S.turbulence_20d != null ? fmt(S.turbulence_20d, 2) : "–";
+document.getElementById("econVrp").textContent =
+  (S.vix_term_ratio != null ? fmt(S.vix_term_ratio, 2) + "x" : "–") + " / " + (S.vrp_spy != null ? fmt(S.vrp_spy * 100, 2) : "–");
 
 // Alerts
 const alertBox = document.getElementById("alerts");
 (D.alerts || []).forEach(a => {
   const d = document.createElement("div");
   d.className = "alert";
-  d.innerHTML = "<span>⚠️</span><span>" + a + "</span>";
+  d.innerHTML = `<span class="alert-tag">ALERT</span><span>${escapeHtml(a)}</span>`;
   alertBox.appendChild(d);
 });
 
@@ -568,22 +701,83 @@ const tb = document.getElementById("indrows");
 (D.indicators || []).forEach(r => {
   const tr = document.createElement("tr");
   const isNum = typeof r.value === "number";
-  const v = isNum ? r.value.toLocaleString(undefined, {maximumFractionDigits: 2}) : r.value;
-  tr.innerHTML = "<td>" + r.label + "</td><td class='num'>" + v + "</td>";
+  const v = isNum ? r.value.toLocaleString(undefined, { maximumFractionDigits: 3 }) + (r.unit || "") : escapeHtml(r.value);
+  tr.innerHTML = `<td>${escapeHtml(r.label)}</td><td class="num">${v}</td>`;
   tb.appendChild(tr);
 });
 
-// Fundamentals Table
+// SEC EDGAR Table
 const fb = document.getElementById("fundrows");
 const F = D.fundamentals || {};
 (F.periods || []).forEach((p, i) => {
   const tr = document.createElement("tr");
-  tr.innerHTML = "<td>" + p + "</td><td class='num'>" + fmt(F.capex[i], 1) + "</td><td class='num'>+" + fmt(F.nvda_yoy[i], 0) + "%</td>";
+  const fcfVal = F.fcf ? F.fcf[i] : null;
+  const fcfColor = fcfVal != null && fcfVal < 0 ? "color:var(--danger); font-weight:600;" : "";
+  tr.innerHTML = `
+    <td class="mono">${escapeHtml(p)}</td>
+    <td class="num">${fmt(F.capex?.[i], 1)}</td>
+    <td class="num">${fmt(F.ocf?.[i], 1)}</td>
+    <td class="num" style="${fcfColor}">${fmt(fcfVal, 1)}</td>
+    <td class="num">${F.capex_to_ocf?.[i] != null ? fmt(F.capex_to_ocf[i], 1) + "%" : "–"}</td>
+    <td class="num">${F.capex_to_depr?.[i] != null ? fmt(F.capex_to_depr[i], 2) + "x" : "–"}</td>
+    <td class="num">${F.nvda_yoy?.[i] != null ? "+" + fmt(F.nvda_yoy[i], 1) + "%" : "–"}</td>
+    <td class="num">${F.nvda_gm?.[i] != null ? fmt(F.nvda_gm[i], 1) + "%" : "–"}</td>
+    <td class="num">${fmt(F.nvda_dio?.[i], 1)}</td>
+    <td class="mono dim">${escapeHtml(F.asof_filed?.[i] || "–")}</td>
+  `;
   fb.prepend(tr);
 });
-if(!(F.periods || []).length) document.getElementById("fundcard").style.display="none";
+if (!(F.periods || []).length) document.getElementById("fundcard").style.display = "none";
 
-// Scoreboard
+// Tournament Table
+const tBody = document.getElementById("tournamentBody");
+if (D.proxy?.purged_cv_brier != null) {
+  document.getElementById("purgedMeta").textContent = `5-Fold Purged CV Brier (5d): ${fmt(D.proxy.purged_cv_brier, 4)}`;
+}
+(D.proxy?.tournament || []).forEach(r => {
+  const tr = document.createElement("tr");
+  const isBase = r.model.includes("Climatology") || r.model.includes("Constant");
+  const bssColor = !isBase && r.bss_vs_clim > 0 ? "color:var(--up); font-weight:600;" : "";
+  tr.innerHTML = `
+    <td class="mono">${escapeHtml(r.target)}</td>
+    <td style="${isBase ? "color:var(--dim);" : "font-weight:600;"}">${escapeHtml(r.model)}</td>
+    <td class="num" data-value="${r.n_oos}">${r.n_oos}</td>
+    <td class="num" data-value="${r.brier}">${fmt(r.brier, 4)}</td>
+    <td class="num" data-value="${r.bss_vs_clim}" style="${bssColor}">${r.bss_vs_clim >= 0 ? "+" : ""}${(r.bss_vs_clim * 100).toFixed(2)}%</td>
+    <td class="num" data-value="${r.roc_auc ?? ""}">${r.roc_auc != null ? fmt(r.roc_auc, 3) : "–"}</td>
+    <td class="num" data-value="${r.accuracy}">${pct(r.accuracy)}</td>
+    <td class="num" data-value="${r.dm_p ?? ""}">${r.dm_p != null ? fmt(r.dm_p, 4) : "–"}</td>
+    <td class="num" data-value="${r.pt_p ?? ""}">${r.pt_p != null ? fmt(r.pt_p, 4) : "–"}</td>
+  `;
+  tBody.appendChild(tr);
+});
+
+// Backtest Table
+const BT = D.backtest || {};
+if (BT.status === "ok") {
+  document.getElementById("btSubtitle").textContent = `Walk-forward OOS ${BT.start_date} to ${BT.end_date} (${BT.n_days} sessions, ${BT.cost_bps} bps tc)`;
+  document.getElementById("btWeightChip").textContent = `Current Exposure: ${Math.round((BT.latest_weight || 1) * 100)}%`;
+  const btBody = document.getElementById("btBody");
+  Object.entries(BT.metrics || {}).forEach(([name, m]) => {
+    const tr = document.createElement("tr");
+    const isStrat = name.includes("BubbleWatch");
+    tr.innerHTML = `
+      <td style="${isStrat ? "font-weight:700; color:var(--primary-hover);" : ""}">${escapeHtml(name)}</td>
+      <td class="num">${fmt(m.total_return_pct, 1)}%</td>
+      <td class="num">${fmt(m.cagr_pct, 1)}%</td>
+      <td class="num">${fmt(m.ann_vol_pct, 1)}%</td>
+      <td class="num" style="${isStrat ? "font-weight:700;" : ""}">${fmt(m.sharpe, 3)}</td>
+      <td class="num">${fmt(m.sortino, 3)}</td>
+      <td class="num">${fmt(m.max_drawdown_pct, 1)}%</td>
+      <td class="num">${fmt(m.calmar, 3)}</td>
+      <td class="num">${m.psr != null ? fmt(m.psr, 3) : "–"}</td>
+      <td class="num">${m.dsr != null ? fmt(m.dsr, 3) : "–"}</td>
+    `;
+    btBody.appendChild(tr);
+  });
+}
+
+// Live Append-Only Ledger Scoreboard
 const sb = document.getElementById("scorerows");
 let scored = false;
 (D.scoreboard || []).forEach(r => {
@@ -591,87 +785,214 @@ let scored = false;
   const tr = document.createElement("tr");
   const isBaseline = r.model.includes("constant") || r.model.includes("0.5");
   tr.innerHTML = `
-    <td>${r.target}</td>
-    <td style="${isBaseline ? 'color:var(--dim);' : 'font-weight:600; color:var(--fg);'}">${r.model}</td>
-    <td class='num'>${r.n}</td>
-    <td class='num' style="${!isBaseline && r.brier < 0.25 ? 'color:var(--up); font-weight:600;' : ''}">${fmt(r.brier, 4)}</td>
-    <td class='num'>${pct(r.accuracy)}</td>
+    <td class="mono">${escapeHtml(r.target)}</td>
+    <td style="${isBaseline ? "color:var(--dim);" : "font-weight:600;"}">${escapeHtml(r.model)}</td>
+    <td class="num">${r.n}</td>
+    <td class="num">${fmt(r.brier, 4)}</td>
+    <td class="num">${r.bss != null ? (r.bss >= 0 ? "+" : "") + (r.bss * 100).toFixed(1) + "%" : "–"}</td>
+    <td class="num">${pct(r.accuracy)}</td>
   `;
   sb.appendChild(tr);
 });
-if(!scored){
-  sb.innerHTML = '<tr><td colspan="5" class="dim" style="text-align:center; padding:18px;">No predictions old enough to score yet — first scores appear once 5-day horizons elapse</td></tr>';
+if (!scored) {
+  sb.innerHTML = '<tr><td colspan="6" class="dim" style="text-align:center; padding:16px;">No live predictions old enough to score yet</td></tr>';
 }
 
-// Chart.js Theme setup
-Chart.defaults.color = "#8895ad";
-Chart.defaults.borderColor = "#1e2433";
-Chart.defaults.font.family = "'Geist Mono', ui-monospace, Menlo, monospace";
-Chart.defaults.font.size = 11;
+// Charts Rendering once Chart.js is deferred-loaded
+window.addEventListener("DOMContentLoaded", () => {
+  if (typeof Chart === "undefined") return;
+  Chart.defaults.color = "#94a3b8";
+  Chart.defaults.borderColor = "#1e2738";
+  Chart.defaults.font.family = "'Geist Mono', ui-monospace, Menlo, monospace";
+  Chart.defaults.font.size = 11;
 
-function lineChart(id, labels, datasets, yOpts={}){
-  const el = document.getElementById(id);
-  if(!el) return;
-  new Chart(el, {
-    type: "line",
-    data: { labels, datasets },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: false,
-      interaction: { mode: "index", intersect: false },
-      plugins: {
-        legend: {
-          position: "top",
-          labels: { boxWidth: 10, boxHeight: 2, usePointStyle: false, padding: 12 }
+  function mkChart(id, type, data, extraOpts = {}) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    chartsRegistry[id] = new Chart(el, {
+      type,
+      data,
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { position: "top", labels: { boxWidth: 10, boxHeight: 2, padding: 10 } },
+          tooltip: { backgroundColor: "#0f131c", borderColor: "#303d56", borderWidth: 1, padding: 9 }
         },
-        tooltip: {
-          backgroundColor: "#10131a",
-          borderColor: "#2c354b",
-          borderWidth: 1,
-          padding: 10,
-          titleFont: { size: 11, weight: 'bold' },
-          bodyFont: { size: 11 }
-        }
-      },
-      scales: {
-        x: { grid: { color: "#141824" }, ticks: { maxTicksLimit: 7 } },
-        y: { grid: { color: "#181f2f" }, ...yOpts }
+        scales: extraOpts.scales || {
+          x: { grid: { color: "#141a28" }, ticks: { maxTicksLimit: 7 } },
+          y: { grid: { color: "#182032" } }
+        },
+        ...extraOpts
       }
+    });
+  }
+
+  const R = D.charts?.rebase || {};
+  if (R.dates) {
+    mkChart("c_rebase", "line", {
+      labels: R.dates,
+      datasets: [
+        { label: "AI Complex", data: R.ai, borderColor: "#f59e0b", pointRadius: 0, borderWidth: 1.8 },
+        { label: "SPY (Cap-Weighted)", data: R.spx, borderColor: "#60a5fa", pointRadius: 0, borderWidth: 1.2 },
+        { label: "RSP (Equal-Weight)", data: R.eqw, borderColor: "#94a3b8", pointRadius: 0, borderWidth: 1.2, borderDash: [4, 3] }
+      ]
+    });
+  }
+
+  const T = D.charts?.temp || {};
+  if (T.dates) {
+    const ds = [{ label: "Structural Temp (v4)", data: T.values, borderColor: "#ef4444", backgroundColor: "rgba(239,68,68,0.08)", fill: true, pointRadius: 0, borderWidth: 1.8 }];
+    if (T.v3_values?.length) ds.push({ label: "Tactical 250d (v3)", data: T.v3_values, borderColor: "#818cf8", pointRadius: 0, borderWidth: 1.1, borderDash: [3, 3] });
+    mkChart("c_temp", "line", { labels: T.dates, datasets: ds }, {
+      scales: { x: { grid: { color: "#141a28" }, ticks: { maxTicksLimit: 7 } }, y: { min: 0, max: 100, grid: { color: "#182032" } } }
+    });
+  }
+
+  const O = D.charts?.oas || {};
+  if (O.dates?.length) {
+    const ds = [{ label: "HY OAS (%)", data: O.hy, borderColor: "#38bdf8", pointRadius: 0, borderWidth: 1.7 }];
+    if (O.ig?.length) ds.push({ label: "IG OAS (%)", data: O.ig, borderColor: "#10b981", pointRadius: 0, borderWidth: 1.3 });
+    mkChart("c_oas", "line", { labels: O.dates, datasets: ds });
+  }
+
+  const TH = D.charts?.theme || {};
+  if (TH.dates) {
+    const ds = [{ label: "AI Complex", data: TH.ai, borderColor: "#f59e0b", pointRadius: 0, borderWidth: 1.8 }];
+    if (TH.power) ds.push({ label: "Power/Utilities", data: TH.power, borderColor: "#10b981", pointRadius: 0, borderWidth: 1.4 });
+    if (TH.smh) ds.push({ label: "SMH Semis", data: TH.smh, borderColor: "#818cf8", pointRadius: 0, borderWidth: 1.2 });
+    if (TH.arkk) ds.push({ label: "ARKK Speculative", data: TH.arkk, borderColor: "#f472b6", pointRadius: 0, borderWidth: 1.1, borderDash: [3, 3] });
+    mkChart("c_theme", "line", { labels: TH.dates, datasets: ds });
+  }
+
+  // Tab 2 Econometric charts
+  const E = D.charts?.econ || {};
+  if (E.dates?.length) {
+    const c95 = E.crit_95 != null ? E.dates.map(() => E.crit_95) : [];
+    const bsDs = [{ label: "PSY HC1-BSADF", data: E.bsadf, borderColor: "#f59e0b", pointRadius: 0, borderWidth: 1.6 }];
+    if (c95.length) bsDs.push({ label: "95% Bootstrap Crit", data: c95, borderColor: "#ef4444", pointRadius: 0, borderWidth: 1.2, borderDash: [5, 4] });
+    mkChart("c_bsadf", "line", { labels: E.dates, datasets: bsDs });
+
+    mkChart("c_coupling", "line", {
+      labels: E.dates,
+      datasets: [
+        { label: "Absorption Ratio", data: E.ar, borderColor: "#818cf8", pointRadius: 0, borderWidth: 1.7 },
+        { label: "Avg Pairwise Corr (20d)", data: E.avg_corr, borderColor: "#38bdf8", pointRadius: 0, borderWidth: 1.3 }
+      ]
+    });
+
+    mkChart("c_vol", "line", {
+      labels: E.dates,
+      datasets: [
+        { label: "VIX / VIX3M Ratio", data: E.vix_ratio, borderColor: "#f59e0b", pointRadius: 0, borderWidth: 1.5 },
+        { label: "Causal HMM P(Stress)", data: E.p_stress, borderColor: "#ef4444", pointRadius: 0, borderWidth: 1.3 }
+      ]
+    });
+  }
+
+  const L = D.charts?.lppls || {};
+  if (L.dates?.length) {
+    mkChart("c_lppls", "line", {
+      labels: L.dates,
+      datasets: [
+        { label: "DS-LPPLS Confidence", data: L.confidence, borderColor: "#ef4444", pointRadius: 2, borderWidth: 1.8 },
+        { label: "DS-LPPLS Trust", data: L.trust, borderColor: "#38bdf8", pointRadius: 2, borderWidth: 1.5 }
+      ]
+    }, { scales: { x: { grid: { color: "#141a28" } }, y: { min: 0, max: 1, grid: { color: "#182032" } } } });
+  }
+
+  // Tab 3 SEC EDGAR & Narrative
+  if (F.periods?.length) {
+    const secDs = [{ label: "Hyperscaler CapEx ($B)", data: F.capex, borderColor: "#f59e0b", backgroundColor: "rgba(245,158,11,0.5)", type: "bar" }];
+    if (F.ocf) secDs.push({ label: "Operating Cash Flow ($B)", data: F.ocf, borderColor: "#10b981", pointRadius: 2, borderWidth: 1.8, type: "line" });
+    if (F.fcf) secDs.push({ label: "Free Cash Flow ($B)", data: F.fcf, borderColor: "#ef4444", pointRadius: 2, borderWidth: 1.8, type: "line" });
+    mkChart("c_sec_cash", "bar", { labels: F.periods, datasets: secDs });
+
+    if (F.capex_to_depr || F.nvda_dio) {
+      mkChart("c_nvda_cycle", "line", {
+        labels: F.periods,
+        datasets: [
+          { label: "CapEx / Depr (x)", data: F.capex_to_depr || [], borderColor: "#f59e0b", yAxisID: "y", pointRadius: 2, borderWidth: 1.8 },
+          { label: "NVDA DIO (Days)", data: F.nvda_dio || [], borderColor: "#38bdf8", yAxisID: "y1", pointRadius: 2, borderWidth: 1.6 }
+        ]
+      }, {
+        scales: {
+          x: { grid: { color: "#141a28" } },
+          y: { position: "left", grid: { color: "#182032" }, title: { display: true, text: "CapEx/Depr (x)" } },
+          y1: { position: "right", grid: { drawOnChartArea: false }, title: { display: true, text: "DIO (Days)" } }
+        }
+      });
     }
+  }
+
+  const N = D.charts?.narrative || {};
+  if (N.dates?.length) {
+    mkChart("c_narrative", "line", {
+      labels: N.dates,
+      datasets: [
+        { label: "HN Bubble Share (%)", data: N.hn_share, borderColor: "#f59e0b", yAxisID: "y", pointRadius: 0, borderWidth: 1.6 },
+        { label: "Wiki 'AI Bubble' Views", data: N.wiki_bubble, borderColor: "#818cf8", yAxisID: "y1", pointRadius: 0, borderWidth: 1.4 }
+      ]
+    }, {
+      scales: {
+        x: { grid: { color: "#141a28" }, ticks: { maxTicksLimit: 7 } },
+        y: { position: "left", grid: { color: "#182032" } },
+        y1: { position: "right", grid: { drawOnChartArea: false } }
+      }
+    });
+  }
+
+  // Tab 4 Calibration, Coefficients & Backtest
+  const bins = D.proxy?.calibration_bins || [];
+  if (bins.length) {
+    mkChart("c_calib", "line", {
+      labels: bins.map(b => b.mean_pred.toFixed(2)),
+      datasets: [
+        { label: "Empirical Up Rate", data: bins.map(b => b.emp_freq), borderColor: "#10b981", pointRadius: 4, borderWidth: 2 },
+        { label: "Perfect Calibration", data: bins.map(b => b.mean_pred), borderColor: "#64748b", borderDash: [4, 4], pointRadius: 0, borderWidth: 1.2 }
+      ]
+    }, { scales: { x: { grid: { color: "#141a28" } }, y: { min: 0, max: 1, grid: { color: "#182032" } } } });
+    document.getElementById("murphyNote").textContent =
+      `Reliability (cal error): ${fmt(D.proxy.brier_reliability, 4)} · Resolution: ${fmt(D.proxy.brier_resolution, 4)} · Uncertainty: ${fmt(D.proxy.brier_uncertainty, 4)}`;
+  }
+
+  const coefs = D.proxy?.coefficients || [];
+  if (coefs.length) {
+    mkChart("c_coefs", "bar", {
+      labels: coefs.map(c => c.feature),
+      datasets: [{
+        label: "Std Coef",
+        data: coefs.map(c => c.coef),
+        backgroundColor: coefs.map(c => c.coef >= 0 ? "rgba(16,185,129,0.65)" : "rgba(239,68,68,0.65)")
+      }]
+    }, { indexAxis: "y", scales: { x: { grid: { color: "#141a28" } }, y: { grid: { display: false } } } });
+  }
+
+  if (BT.status === "ok" && BT.series?.dates?.length) {
+    mkChart("c_bt_equity", "line", {
+      labels: BT.series.dates,
+      datasets: [
+        { label: "BubbleWatch Risk-Scaled", data: BT.series.strategy, borderColor: "#818cf8", pointRadius: 0, borderWidth: 2 },
+        { label: "AI Complex Buy & Hold", data: BT.series.ai_bh, borderColor: "#f59e0b", pointRadius: 0, borderWidth: 1.4 },
+        { label: "SPY Benchmark", data: BT.series.spy, borderColor: "#94a3b8", pointRadius: 0, borderWidth: 1.2, borderDash: [4, 3] }
+      ]
+    });
+
+    mkChart("c_bt_dd", "line", {
+      labels: BT.series.dates,
+      datasets: [
+        { label: "Risk-Scaled DD (%)", data: BT.series.dd_strategy, borderColor: "#818cf8", pointRadius: 0, borderWidth: 1.8 },
+        { label: "AI Buy & Hold DD (%)", data: BT.series.dd_ai, borderColor: "#ef4444", pointRadius: 0, borderWidth: 1.3 }
+      ]
+    });
+  }
+
+  window.addEventListener("bw:tabchange", () => {
+    Object.values(chartsRegistry).forEach(ch => ch.resize());
   });
-}
-
-const R = D.charts.rebase || {};
-if(R.dates) {
-  lineChart("c_rebase", R.dates, [
-    { label: "AI complex", data: R.ai, borderColor: "#f59e0b", pointRadius: 0, borderWidth: 1.8, tension: 0.1 },
-    { label: "SPY (Cap-Weighted)", data: R.spx, borderColor: "#60a5fa", pointRadius: 0, borderWidth: 1.2, tension: 0.1 },
-    { label: "Equal-Weight (RSP)", data: R.eqw, borderColor: "#8895ad", pointRadius: 0, borderWidth: 1.2, borderDash: [4, 3], tension: 0.1 }
-  ]);
-}
-
-const T = D.charts.temp || {};
-if(T.dates) {
-  lineChart("c_temp", T.dates, [
-    { label: "Bubble Temperature", data: T.values, borderColor: "#f87171", backgroundColor: "rgba(248, 113, 113, 0.08)", fill: true, pointRadius: 0, borderWidth: 1.8, tension: 0.15 }
-  ], { suggestedMin: 0, suggestedMax: 100 });
-}
-
-const O = D.charts.oas || {};
-if(O.dates) {
-  lineChart("c_oas", O.dates, [
-    { label: "High-Yield OAS (%)", data: O.values, borderColor: "#38bdf8", pointRadius: 0, borderWidth: 1.6, tension: 0.15 }
-  ]);
-}
-
-const TH = D.charts.theme || {};
-if(TH.dates) {
-  lineChart("c_theme", TH.dates, [
-    { label: "AI Complex", data: TH.ai, borderColor: "#f59e0b", pointRadius: 0, borderWidth: 1.8, tension: 0.1 },
-    { label: "Power & Utilities", data: TH.power, borderColor: "#34d399", pointRadius: 0, borderWidth: 1.4, tension: 0.1 }
-  ]);
-}
+});
 </script>
 </body>
 </html>

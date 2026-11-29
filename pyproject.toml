@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bubblewatch"
+version = "4.0.0"
+description = "Research-grade AI equity cycle, systemic fragility, econometric bubble detection, and probabilistic risk observatory."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Tanishk Bansode" }]
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "scikit-learn>=1.5",
+    "hmmlearn>=0.3.2",
+    "lppls>=0.6.20",
+    "duckdb>=1.0",
+    "pyarrow>=16.0",
+    "requests>=2.31",
+    "yfinance>=0.2.40",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "tabulate>=0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+bubblewatch = "bubblewatch.pipeline:main"
+
+[tool.setuptools.packages.find]
+include = ["bubblewatch*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"

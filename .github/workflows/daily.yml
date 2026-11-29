@@ -30,6 +30,9 @@ jobs:
       - name: install deps
         run: pip install -r requirements.txt
 
+      - name: run verification tests
+        run: python -m unittest discover -s tests -v
+
       - name: run pipeline
         run: python -m bubblewatch.pipeline run
 
@@ -68,4 +71,3 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-

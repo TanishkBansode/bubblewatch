@@ -4,4 +4,7 @@ __pycache__/
 .DS_Store
 .agents/
 skills-lock.json
-visualizer.html
+/visualizer.html
+*.duckdb*
+.pytest_cache/
+.ruff_cache/

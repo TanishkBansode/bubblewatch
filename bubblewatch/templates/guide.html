@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BubbleWatch · Technical &amp; Formula Guide</title>
+<title>BubbleWatch · Formulas &amp; Econometric Methodology</title>
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
 <style>
 .note { border-left: 3px solid var(--warn); background: #1a160c; padding: 12px 16px; margin: 14px 0; border-radius: 0 var(--radius) var(--radius) 0; font-size: 13.5px; }
 code { background: var(--card-inner); border: 1px solid var(--line); padding: 2px 6px; border-radius: var(--radius-sm); font-size: 12px; color: #93c5fd; font-family: var(--font-mono); }
@@ -13,187 +14,78 @@ li { margin: 6px 0; }
 </style>
 </head>
 <body>
+<a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
 <div class="wrap">
 
-<nav class="nav">
-  <a href="index.html">← Dashboard</a>
-  <a href="plain.html">Plain-English Visual Guide <span class="pill-new">Start Here</span></a>
-  <a href="about.html">What is this?</a>
-  <a class="here" href="guide.html">Formula &amp; Technical Guide</a>
-  <a href="method.html">Under the Hood</a>
-  <a href="legal.html">Legal &amp; Disclaimers</a>
-</nav>
-
-<div style="margin-bottom:24px;">
-  <h1>READING THE NUMBERS · TECHNICAL GUIDE</h1>
-  <p class="dim" style="font-size:15px; margin-top:4px;">Mathematical definitions, gauge weights, regime rules, and model evaluation metrics.</p>
-</div>
-
-<div class="card">
-  <h2>1 · Bubble Temperature (The Headline Gauge)</h2>
-  <p style="margin-bottom:12px;">A single composite score mapped from 0 (freezing pessimism) to 100 (peak euphoria). It computes a weighted average of six rolling z-scores — measuring how unusual <i>today's</i> reading is versus the last ~250 trading sessions:</p>
-  <table>
-    <thead><tr><th>Gauge</th><th class="num">Weight</th><th>Feature Source</th><th>Measurement Objective</th></tr></thead>
-    <tbody>
-      <tr>
-        <td><code>z_mom_stretch</code></td>
-        <td class="num">20%</td>
-        <td><code>ai_mom_60d</code> (+z)</td>
-        <td>60-session compounded return of the 22-name AI basket versus its 1-year distribution.</td>
-      </tr>
-      <tr>
-        <td><code>z_credit_tightness</code></td>
-        <td class="num">20%</td>
-        <td><code>hy_oas</code> (−z)</td>
-        <td>US high-yield option-adjusted spread versus history. Abnormally tight spreads = minimal risk compensation = late-cycle complacency.</td>
-      </tr>
-      <tr>
-        <td><code>z_dd_proximity</code></td>
-        <td class="num">20%</td>
-        <td><code>ai_drawdown_250d</code> (+z)</td>
-        <td>Closeness to the 250-trading-day peak. Sitting at all-time highs (0% drawdown) represents maximum extension and minimum technical buffer.</td>
-      </tr>
-      <tr>
-        <td><code>z_rs_eqw</code></td>
-        <td class="num">15%</td>
-        <td><code>rs_ai_rsp_60d</code> (+z)</td>
-        <td>AI complex relative strength versus the equal-weight S&amp;P 500 (RSP) — money crowding into one theme.</td>
-      </tr>
-      <tr>
-        <td><code>z_concentration</code></td>
-        <td class="num">15%</td>
-        <td><code>rs_spy_rsp_60d</code> (+z)</td>
-        <td>Cap-weighted (SPY) versus equal-weight (RSP) 60-day spread — mega-cap concentration building.</td>
-      </tr>
-      <tr>
-        <td><code>z_btc_risk</code></td>
-        <td class="num">10%</td>
-        <td><code>btc_mom_30d</code> (+z)</td>
-        <td>Bitcoin 30-day return as a macro risk-appetite and speculative liquidity proxy.</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <p style="margin-top:14px;">Each individual z-score is clipped to <code>[−2.0, +2.0]</code> so no single component can force the thermometer. The weighted average z-score is mapped linearly to [0, 100]:</p>
-  <p style="margin: 8px 0;"><code style="font-size:13px; font-weight:600;">T = clip(50.0 + 25.0 × (Σ wᵢ · zᵢ) / (Σ wᵢ present), 0, 100)</code></p>
-  <p class="dim" style="font-size:12.5px;">When data sources are missing or calibrating (e.g. credit holidays), weights renormalize automatically and <code>temp_confidence</code> displays the active gauge coverage percentage.</p>
-
-  <table style="margin-top:16px;">
-    <thead><tr><th>Band</th><th class="num">Range</th><th>Interpretation</th></tr></thead>
-    <tbody>
-      <tr><td><span class="chip cold">frost</span></td><td class="num mono">&lt; 25</td><td>Extreme pessimism; valuation compression; historically where high-margin long entries emerge.</td></tr>
-      <tr><td><span class="chip" style="color:var(--dim)">cool</span></td><td class="num mono">25 – 45</td><td>Skepticism and caution priced in; orderly pullbacks.</td></tr>
-      <tr><td><span class="chip ok">warm</span></td><td class="num mono">45 – 60</td><td>Normal, balanced market tape.</td></tr>
-      <tr><td><span class="chip warn">hot</span></td><td class="num mono">60 – 75</td><td>Elevated froth; theme crowding; heightened sensitivity to earnings misses.</td></tr>
-      <tr><td><span class="chip hot">euphoric</span></td><td class="num mono">≥ 75</td><td>Parabolic melt-up territory; credit and price complacency at historical extremes.</td></tr>
-    </tbody>
-  </table>
-
-  <div class="note">
-    <strong>Key Rule:</strong> Hot ≠ immediate crash. Bubbles can stay hot for quarters as passive inflows perpetuate momentum. The temperature indicates where the trade sits on the historical arc, not the exact turning day.
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="index.html"><span class="site-logo-mark" aria-hidden="true"></span><span>BUBBLEWATCH</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">Menu</button>
+      <ul id="site-menu" class="site-menu" popover="auto">
+        <li><a href="index.html">Observatory</a></li>
+        <li><a href="visualizer.html">Cycle Visualizer</a></li>
+        <li><a href="plain.html">Plain-English Guide</a></li>
+        <li><a href="guide.html" aria-current="page">Formulas &amp; Econometrics</a></li>
+        <li><a href="method.html">Pipeline &amp; Validation</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="legal.html">Legal</a></li>
+      </ul>
+    </nav>
   </div>
-</div>
+</header>
 
-<div class="card">
-  <h2>2 · Cycle Regime Classification</h2>
-  <table>
-    <thead><tr><th>Regime</th><th>Rule Logic</th><th>Economic Meaning</th></tr></thead>
-    <tbody>
-      <tr>
-        <td><span class="chip ok">expansion</span></td>
-        <td>60d trend &gt; 0, no froth extremes</td>
-        <td>Healthy uptrend intact across the complex.</td>
-      </tr>
-      <tr>
-        <td><span class="chip hot">euphoria</span></td>
-        <td>Temperature ≥ 70 with intact 60d trend</td>
-        <td>Late-stage acceleration with high fragility.</td>
-      </tr>
-      <tr>
-        <td><span class="chip warn">distribution</span></td>
-        <td>20d momentum &lt; 0 while above deep-drawdown zone (&gt; −25%)</td>
-        <td>Short-term momentum rolling over while retail is still active; earliest actionable warning.</td>
-      </tr>
-      <tr>
-        <td><span class="chip hot">contraction</span></td>
-        <td>AI complex drawdown &lt; −25%</td>
-        <td>Formal market breakdown underway.</td>
-      </tr>
-      <tr>
-        <td><span class="chip cold">capitulation_recovery</span></td>
-        <td>Drawdown &lt; −30% with 20d momentum turning positive</td>
-        <td>Durable bottoming setup following panic selling.</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<div class="card">
-  <h2>3 · Direction Forecasting &amp; Brier Scoring</h2>
-  <p style="margin-bottom:12px;"><code>P(AI complex up next 5d)</code> is estimated by an L2-regularized logistic regression trained on chronological splits (80% train / 20% test) on standard momentum, relative strength, credit change, and volatility features.</p>
-  <ul>
-    <li><b>Brier Score:</b> Mean squared error of probabilistic predictions: <code>(1/N) Σ (pᵢ − yᵢ)²</code>. Predicting a constant 0.50 yields an expected Brier score of 0.25 on balanced outcomes. Lower is better.</li>
-    <li><b>Majority Baseline Accuracy:</b> Accuracy achieved by always predicting the most frequent historical class. If the model does not reliably beat majority baseline accuracy out-of-sample, that limitation is highlighted openly.</li>
-  </ul>
-</div>
-
-<div class="card">
-  <h2>4 · Fundamentals Anchor Rules</h2>
-  <p style="margin-bottom:10px;">The physical cash-flow floor is tracked via combined quarterly CapEx of Alphabet, Amazon, Meta, and Microsoft alongside Nvidia YoY revenue growth:</p>
-  <ul>
-    <li><b>Deceleration Alert:</b> If Nvidia quarterly YoY revenue decelerates by ≥ 15 percentage points QoQ, an automated risk alert triggers.</li>
-    <li><b>Divergence Tell:</b> If hyperscaler CapEx is rising rapidly while market temperature drops sharply, the public equity market is discounting a demand slowdown before earnings reports reflect it.</li>
-  </ul>
-  <div class="note" style="margin-top:16px;">
-    <strong>Quantitative &amp; Mathematical Notice:</strong> Formulas, z-scores, and probability estimates are heuristic mathematical abstractions. They do not constitute financial advice, trading signals, or an infallible forecast. See our comprehensive <a href="legal.html#models" style="color:var(--primary-hover); text-decoration:underline;">Algorithmic &amp; Model Disclaimers</a>.
+<main id="main-content">
+  <div style="margin-bottom:20px;">
+    <h1>Formulas &amp; Econometric Guide (Engine v4)</h1>
+    <p class="dim" style="font-size:14.5px; margin-top:4px;">Mathematical specifications for the Structural Bubble Temperature, PSY BSADF, DS-LPPLS, Kritzman Systemic Coupling, Causal HMM, and Proper Scoring.</p>
   </div>
-</div>
+
+  <section class="card">
+    <h2>1 · Six-Pillar Structural Bubble Temperature (0–100)</h2>
+    <p style="margin-bottom:12px;">Unlike short 250-day rolling z-scores that normalize away multi-year booms, BubbleWatch v4 blends long-horizon (500–750 trading days) rolling z-scores with long-run empirical structural anchors (inspired by Greenwood, Shleifer, &amp; You, 2019):</p>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th scope="col">Pillar</th><th scope="col" class="num">Weight</th><th scope="col">Composite / Feature</th><th scope="col">Economic Foundation</th></tr></thead>
+        <tbody>
+          <tr><td><code>z_cycle_stretch</code></td><td class="num">20%</td><td><code>ai_cum_500d</code>, <code>ai_mom_250d</code>, <code>ai_drawdown_500d</code></td><td>Greenwood-Shleifer-You multi-year cumulative price run-up and cycle drawdown buffer.</td></tr>
+          <tr><td><code>z_exuberance</code></td><td class="num">15%</td><td><code>bsadf_stat</code> (+z)</td><td>Phillips-Shi-Yu (2015) causal White-HC1 explosive unit-root test statistic.</td></tr>
+          <tr><td><code>z_crowding</code></td><td class="num">20%</td><td><code>rs_ai_rsp_60d</code>, <code>rs_spy_rsp_60d</code>, <code>smh_qqq_rs_60d</code>, <code>ai_dvol_share</code></td><td>Breadth narrowing, mega-cap concentration, and AI dollar-volume crowding.</td></tr>
+          <tr><td><code>z_fragility</code></td><td class="num">15%</td><td><code>absorption_ratio</code>, <code>avg_corr_20d</code>, <code>vix_term_ratio</code></td><td>Kritzman Absorption Ratio, Pollet-Wilson correlation, and VIX/VIX3M contango complacency.</td></tr>
+          <tr><td><code>z_credit_tightness</code></td><td class="num">20%</td><td><code>hy_oas</code> (-z vs structural mean 4.45%)</td><td>ICE BofA High-Yield OAS judged against historical structural credit cycles.</td></tr>
+          <tr><td><code>z_capex_risk</code></td><td class="num">10%</td><td><code>capex_to_ocf</code>, <code>btc_mom_60d</code>, <code>arkk_spy_rs_60d</code></td><td>Point-in-time SEC EDGAR Hyperscaler CapEx / OCF strain plus speculative risk appetite.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:12px;">Each pillar is clipped to <code>[-2.0, +2.0]</code> and mapped linearly: <code>T = clip(50 + 25 * sum(w_i * z_i) / sum(w_i), 0, 100)</code>. Both Structural v4 and Tactical 250d v3 series are published side-by-side.</p>
+  </section>
+
+  <section class="card">
+    <h2>2 · Econometric Bubble &amp; Systemic Fragility Suite</h2>
+    <ul>
+      <li><strong>Phillips-Shi-Yu (2015) Causal HC1-BSADF:</strong> Evaluates recursive sub-samples ending at date <em>t</em> on log basket prices with AR(1) lag and White (1980) heteroskedasticity-robust HC1 standard errors, mitigating stochastic-volatility false positives. Significance thresholds (90%/95%/99%) are computed via Rademacher wild bootstrap.</li>
+      <li><strong>Filimonov-Sornette (2013) DS-LPPLS:</strong> Fits concentrated 3-parameter nonlinear LPPLS over 18 multiscale windows (60–230d), enforcing super-exponential exponent <code>0.1 &lt;= m &lt;= 0.9</code>, frequency <code>4 &lt;= omega &lt;= 15</code>, oscillations <code>O &gt;= 2.0</code>, and the critical damping constraint <code>D = m|b| / (omega|c|) &gt;= 0.5</code>. DS-LPPLS Trust weights passing fits by residual ADF stationarity.</li>
+      <li><strong>Kritzman et al. (2011) Absorption Ratio &amp; AR Shift:</strong> Eigenvalue share of the top 20% principal components over trailing 250-day standardized returns. <code>AR Shift</code> standardizes 15d vs 250d coupling acceleration.</li>
+      <li><strong>Kritzman &amp; Li (2010) Causal Turbulence:</strong> Mahalanobis return shock estimated strictly over <code>[t-252 : t-1]</code> using Ledoit-Wolf shrinkage covariance.</li>
+      <li><strong>Pollet &amp; Wilson (2010) Average Correlation &amp; Yang-Zhang Volatility:</strong> Range-based OHLC overnight+intraday volatility and Variance Risk Premium <code>(VIX/100)^2 - YZ_SPY^2</code> (Bollerslev, Tauchen, &amp; Zhou, 2009).</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>3 · Strictly Causal HMM &amp; Walk-Forward Evaluation</h2>
+    <ul>
+      <li><strong>Forward-Filtered HMM:</strong> Computes posterior stress probability <code>P(S_t = stress | x_{1:t})</code> in log-space without backward smoothing, inside an expanding-window refit schedule so test samples never leak future parameters or volatility regimes.</li>
+      <li><strong>Purged &amp; Embargoed Evaluation:</strong> Cross-validation uses Lopez de Prado <code>PurgedKFold</code> with label end-times <code>t1</code> and uniqueness sample weights <code>1/H</code>. Out-of-sample skill is evaluated via Murphy (1973) Brier decomposition, Brier Skill Score (<code>BSS = 1 - BS / BS_clim</code>), Newey-West HAC Diebold-Mariano (1995) tests, Pesaran-Timmermann (1992) directional tests, and Bailey-Lopez de Prado Probabilistic/Deflated Sharpe Ratios (PSR/DSR).</li>
+    </ul>
+  </section>
+</main>
 
 <footer>
-  <div class="footer-grid">
-    <div class="footer-col">
-      <h3>BubbleWatch Research</h3>
-      <p style="font-size:12px; color:var(--dim); margin-bottom:10px;">
-        An automated open-source research desk monitoring the AI equity complex, credit spreads, hyperscaler capital expenditures, and market concentration signals.
-      </p>
-      <p style="font-size:11.5px; color:var(--faint);">
-        Educational &amp; research project only. Not registered with SEC, FINRA, CFTC, FCA, or SEBI. Not investment advice.
-      </p>
-    </div>
-    <div class="footer-col">
-      <h3>Research Guides</h3>
-      <ul>
-        <li><a href="index.html">Dashboard Overview</a></li>
-        <li><a href="plain.html">Plain-English Visual Guide</a></li>
-        <li><a href="about.html">What is BubbleWatch?</a></li>
-        <li><a href="guide.html">Formulas &amp; Technical Guide</a></li>
-        <li><a href="method.html">Methodology &amp; Pipeline</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h3>Legal &amp; Policy</h3>
-      <ul>
-        <li><a href="legal.html#disclaimer">Investment Disclaimer</a></li>
-        <li><a href="legal.html#models">Algorithmic Limitations</a></li>
-        <li><a href="legal.html#data">Data Sources &amp; Delays</a></li>
-        <li><a href="legal.html#trademarks">Third-Party Trademarks</a></li>
-        <li><a href="legal.html#terms">Terms of Service</a></li>
-        <li><a href="legal.html#privacy">Privacy &amp; Cookies</a></li>
-        <li><a href="legal.html#license">MIT License</a></li>
-      </ul>
-    </div>
-  </div>
   <div class="footer-bottom">
-    <div>
-      BubbleWatch © 2025–2026 · Open-source AI-cycle monitor · Released under MIT License
-    </div>
-    <div>
-      <a href="https://github.com/TanishkBansode/bubblewatch" target="_blank" rel="noopener">GitHub Source</a> · 
-      <a href="legal.html">Legal Center</a>
-    </div>
+    <div>BubbleWatch &copy; 2025–2026 · MIT License</div>
+    <div><a href="index.html">Observatory</a> · <a href="legal.html">Legal Center</a></div>
   </div>
 </footer>
-
 </div>
 </body>
 </html>

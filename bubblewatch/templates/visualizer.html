@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BubbleWatch · Interactive Cycle &amp; Frontier Model Visualizer</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+<style>
+.controls-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.field-label {
+  font-size: 11px;
+  color: var(--dim);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.text-input {
+  background: var(--card-inner);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--fg);
+  padding: 7px 11px;
+  min-block-size: 36px;
+  font-size: 13px;
+  min-width: 240px;
+}
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.btn-ctl {
+  background: var(--card-inner);
+  border: 1px solid var(--line-strong);
+  color: var(--dim);
+  border-radius: var(--radius-sm);
+  padding: 6px 11px;
+  min-block-size: 34px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn-ctl:hover { color: var(--fg); border-color: var(--primary-hover); }
+.btn-ctl[aria-pressed="true"] {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary-hover);
+}
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  cursor: crosshair;
+  user-select: none;
+}
+.chart-container.dragging { cursor: grabbing; }
+.tooltip-card {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(15, 19, 28, 0.96);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  max-width: 290px;
+  z-index: 20;
+  font-size: 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+}
+.tooltip-card[hidden] { display: none; }
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+<div class="wrap">
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="index.html">
+      <span class="site-logo-mark" aria-hidden="true"></span>
+      <span>BUBBLEWATCH</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">Menu</button>
+      <ul id="site-menu" class="site-menu" popover="auto">
+        <li><a href="index.html">Observatory</a></li>
+        <li><a href="visualizer.html" aria-current="page">Cycle Visualizer</a></li>
+        <li><a href="plain.html">Plain-English Guide</a></li>
+        <li><a href="guide.html">Formulas &amp; Econometrics</a></li>
+        <li><a href="method.html">Pipeline &amp; Validation</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="legal.html">Legal</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+    <div>
+      <h1>Vector Cycle &amp; Frontier Model Visualizer</h1>
+      <p class="dim" style="font-size:13px; margin-top:4px;">Live synced structural Bubble Temperature (2020–2026+) mapped against major frontier AI model releases.</p>
+    </div>
+    <span class="chip primary mono" id="visGenBadge">SYNCED LIVE</span>
+  </div>
+
+  <!-- Controls Card -->
+  <section class="card" style="margin-top:0;">
+    <div class="controls-grid">
+      <div class="field-group">
+        <label for="searchInput" class="field-label">Jump to frontier model</label>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <input id="searchInput" type="search" class="text-input" placeholder="Argon, Opus 5.5, DeepSeek, GPT-4...">
+          <span id="searchCount" class="dim mono" style="font-size:11.5px;" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">Window Presets</span>
+        <div class="pill-group" role="group" aria-label="Time window presets">
+          <button type="button" class="btn-ctl btn-preset" data-preset="all" aria-pressed="true">Full</button>
+          <button type="button" class="btn-ctl btn-preset" data-preset="2023">2023</button>
+          <button type="button" class="btn-ctl btn-preset" data-preset="2024">2024</button>
+          <button type="button" class="btn-ctl btn-preset" data-preset="2025">2025</button>
+          <button type="button" class="btn-ctl btn-preset" data-preset="2026">2026</button>
+          <button type="button" class="btn-ctl btn-preset" data-preset="recent">Fall '26</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">Zoom</span>
+        <div class="pill-group">
+          <button type="button" class="btn-ctl" id="zoomInBtn" aria-label="Zoom in">+</button>
+          <button type="button" class="btn-ctl" id="zoomOutBtn" aria-label="Zoom out">-</button>
+          <button type="button" class="btn-ctl" id="resetZoomBtn">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line);">
+      <div class="pill-group" role="group" aria-label="Filter by AI Lab" id="labFilters">
+        <span class="dim" style="font-size:12px; font-weight:600;">Lab:</span>
+        <button type="button" class="btn-ctl btn-lab" data-lab="all" aria-pressed="true">All</button>
+        <button type="button" class="btn-ctl btn-lab" data-lab="OpenAI" aria-pressed="false">OpenAI</button>
+        <button type="button" class="btn-ctl btn-lab" data-lab="Google" aria-pressed="false">Google</button>
+        <button type="button" class="btn-ctl btn-lab" data-lab="Anthropic" aria-pressed="false">Anthropic</button>
+        <button type="button" class="btn-ctl btn-lab" data-lab="Meta" aria-pressed="false">Meta</button>
+        <button type="button" class="btn-ctl btn-lab" data-lab="DeepSeek" aria-pressed="false">DeepSeek</button>
+      </div>
+
+      <div class="pill-group" style="font-size:12px; color:var(--dim);">
+        <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+          <input type="checkbox" id="toggleBands" checked> Zone bands
+        </label>
+        <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+          <input type="checkbox" id="toggleLabels" checked> Model labels
+        </label>
+        <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+          <input type="checkbox" id="toggleV3"> Overlay v3 (250d)
+        </label>
+        <span class="mono" id="zoomLevelIndicator" style="font-size:11px;">Zoom: 1.0x</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vector SVG Chart -->
+  <section class="card">
+    <div id="chartContainer" class="chart-container">
+      <svg id="chartSvg" role="img" aria-label="Interactive Bubble Temperature time series with frontier AI model release markers" style="width:100%; height:100%; display:block;">
+        <defs>
+          <linearGradient id="curveGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ef4444" stop-opacity="0.32"/>
+            <stop offset="65%" stop-color="#ef4444" stop-opacity="0.06"/>
+            <stop offset="100%" stop-color="#ef4444" stop-opacity="0.0"/>
+          </linearGradient>
+        </defs>
+        <g id="gridGroup"></g>
+        <g id="bandsGroup"></g>
+        <g id="areaGroup"></g>
+        <g id="curveGroup"></g>
+        <g id="axesGroup"></g>
+        <g id="modelsGroup"></g>
+        <g id="cursorGroup"></g>
+      </svg>
+
+      <div id="tooltip" class="tooltip-card" hidden>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; border-bottom:1px solid var(--line); padding-bottom:6px; margin-bottom:8px;">
+          <strong id="ttName"></strong>
+          <span id="ttLab" class="chip"></span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <div style="display:flex; justify-content:space-between;"><span class="dim">Release:</span><span id="ttReleaseDate" class="mono"></span></div>
+          <div style="display:flex; justify-content:space-between;"><span class="dim">Trading Day:</span><span id="ttMarketDate" class="mono"></span></div>
+          <div style="display:flex; justify-content:space-between;"><span class="dim">Temperature:</span><span id="ttTemp" class="mono" style="font-weight:700;"></span></div>
+          <div style="display:flex; justify-content:space-between;"><span class="dim">Band:</span><span id="ttBand" style="font-weight:600; text-transform:uppercase;"></span></div>
+          <p id="ttNotes" class="dim" style="font-size:11px; border-top:1px solid var(--line); padding-top:6px; margin-top:4px;"></p>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:10px; font-size:12px;" class="mono dim">
+      <div id="hoverInfo">Hover or scroll/drag to inspect daily Bubble Temperature</div>
+      <div id="activeRangeInfo">–</div>
+    </div>
+  </section>
+
+  <!-- Launch Registry Table -->
+  <section class="card">
+    <h2 id="reg-cap">Frontier AI Model Release Registry</h2>
+    <div tabindex="0" role="region" aria-labelledby="reg-cap" class="table-wrapper" style="max-block-size:380px;">
+      <table>
+        <caption class="visually-hidden">Chronological table of frontier AI models and Bubble Temperature at release</caption>
+        <thead>
+          <tr>
+            <th scope="col">Model</th>
+            <th scope="col">Lab</th>
+            <th scope="col">Public Launch</th>
+            <th scope="col">Market Date</th>
+            <th scope="col" class="num">Bubble Temp</th>
+            <th scope="col">Band</th>
+            <th scope="col">Significance</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-bottom">
+    <div>BubbleWatch &copy; 2025–2026 · Interactive Cycle Visualizer · MIT License</div>
+    <div><a href="index.html">Return to Observatory</a> · <a href="legal.html">Legal Center</a></div>
+  </div>
+</footer>
+
+</div>
+
+<script>
+const DATA = __BUBBLEWATCH_VISUALIZER_PAYLOAD__;
+document.getElementById("visGenBadge").textContent =
+  `SYNCED ${(DATA.modelVersion || "v4").toUpperCase()} · ${DATA.series.dates[DATA.series.dates.length - 1] || ""}`;
+
+const state = {
+  domainMin: 0,
+  domainMax: Math.max(1, DATA.series.dates.length - 1),
+  baseMin: 0,
+  baseMax: Math.max(1, DATA.series.dates.length - 1),
+  activeLab: "all",
+  isDragging: false,
+  dragStartX: 0,
+  dragDomainMin: 0,
+  dragDomainMax: 0,
+  highlightIndex: -1
+};
+
+const container = document.getElementById("chartContainer");
+const tooltip = document.getElementById("tooltip");
+const hoverInfo = document.getElementById("hoverInfo");
+const zoomIndicator = document.getElementById("zoomLevelIndicator");
+const searchInput = document.getElementById("searchInput");
+
+const timestamps = DATA.series.dates.map(d => new Date(d).getTime());
+const modelIndices = (DATA.models || []).map(m => {
+  const targetTime = new Date(m.market_date).getTime();
+  let bestIdx = 0, minDiff = Infinity;
+  timestamps.forEach((t, i) => {
+    const diff = Math.abs(t - targetTime);
+    if (diff < minDiff) { minDiff = diff; bestIdx = i; }
+  });
+  return { ...m, seriesIdx: bestIdx };
+});
+
+const PADDING = { top: 30, right: 48, bottom: 42, left: 48 };
+function getDims() {
+  const rect = container.getBoundingClientRect();
+  const width = rect.width || 1100;
+  const height = rect.height || 540;
+  return {
+    width, height,
+    plotWidth: Math.max(100, width - PADDING.left - PADDING.right),
+    plotHeight: Math.max(100, height - PADDING.top - PADDING.bottom)
+  };
+}
+function xFromIndex(idx, dims) {
+  return PADDING.left + ((idx - state.domainMin) / Math.max(1e-6, state.domainMax - state.domainMin)) * dims.plotWidth;
+}
+function indexFromX(x, dims) {
+  return state.domainMin + ((x - PADDING.left) / dims.plotWidth) * (state.domainMax - state.domainMin);
+}
+function yFromTemp(temp, dims) {
+  const norm = Math.max(0, Math.min(100, temp)) / 100;
+  return PADDING.top + (1 - norm) * dims.plotHeight;
+}
+
+function drawChart() {
+  const dims = getDims();
+  const showBands = document.getElementById("toggleBands").checked;
+  const showLabels = document.getElementById("toggleLabels").checked;
+  const showV3 = document.getElementById("toggleV3").checked;
+  const totalLen = Math.max(1, DATA.series.dates.length - 1);
+  const curSpan = state.domainMax - state.domainMin;
+
+  zoomIndicator.textContent = `Zoom: ${(totalLen / Math.max(1, curSpan)).toFixed(1)}x (${Math.round(curSpan)}d)`;
+  const startD = DATA.series.dates[Math.max(0, Math.floor(state.domainMin))] || "";
+  const endD = DATA.series.dates[Math.min(totalLen, Math.ceil(state.domainMax))] || "";
+  document.getElementById("activeRangeInfo").textContent = `${startD} to ${endD}`;
+
+  const bandsG = document.getElementById("bandsGroup");
+  bandsG.innerHTML = "";
+  if (showBands) {
+    [
+      { min: 75, max: 100, fill: "#3b1219", color: "#fca5a5", name: "EUPHORIC (>=75)" },
+      { min: 60, max: 75, fill: "#2e1910", color: "#fdba74", name: "HOT (60-75)" },
+      { min: 45, max: 60, fill: "#242110", color: "#fde047", name: "WARM (45-60)" },
+      { min: 25, max: 45, fill: "#0e1f29", color: "#7dd3fc", name: "COOL (25-45)" },
+      { min: 0, max: 25, fill: "#131832", color: "#a5b4fc", name: "FROST (<25)" }
+    ].forEach(z => {
+      const yTop = yFromTemp(z.max, dims);
+      const h = yFromTemp(z.min, dims) - yTop;
+      bandsG.innerHTML += `<rect x="${PADDING.left}" y="${yTop}" width="${dims.plotWidth}" height="${h}" fill="${z.fill}" opacity="0.38" />
+        <text x="${PADDING.left + 8}" y="${yTop + 15}" fill="${z.color}" font-size="10" font-weight="700" opacity="0.7">${z.name}</text>`;
+    });
+  }
+
+  const gridG = document.getElementById("gridGroup");
+  gridG.innerHTML = "";
+  [25, 45, 60, 75].forEach(t => {
+    const y = yFromTemp(t, dims);
+    gridG.innerHTML += `<line x1="${PADDING.left}" y1="${y}" x2="${PADDING.left + dims.plotWidth}" y2="${y}" stroke="#1e2738" stroke-dasharray="4,4" />`;
+  });
+  const step = Math.max(1, Math.round(curSpan / 9));
+  for (let i = 0; i <= totalLen; i += step) {
+    if (i >= state.domainMin - step && i <= state.domainMax + step) {
+      const x = xFromIndex(i, dims);
+      if (x >= PADDING.left && x <= PADDING.left + dims.plotWidth) {
+        gridG.innerHTML += `<line x1="${x}" y1="${PADDING.top}" x2="${x}" y2="${PADDING.top + dims.plotHeight}" stroke="#141a28" />
+          <text x="${x}" y="${PADDING.top + dims.plotHeight + 18}" fill="#94a3b8" font-size="10" text-anchor="middle" font-family="monospace">${DATA.series.dates[i]}</text>`;
+      }
+    }
+  }
+
+  const axesG = document.getElementById("axesGroup");
+  axesG.innerHTML = `<line x1="${PADDING.left}" y1="${PADDING.top}" x2="${PADDING.left}" y2="${PADDING.top + dims.plotHeight}" stroke="#303d56" />
+    <line x1="${PADDING.left}" y1="${PADDING.top + dims.plotHeight}" x2="${PADDING.left + dims.plotWidth}" y2="${PADDING.top + dims.plotHeight}" stroke="#303d56" />`;
+  [0, 25, 45, 60, 75, 100].forEach(val => {
+    const y = yFromTemp(val, dims);
+    axesG.innerHTML += `<text x="${PADDING.left - 8}" y="${y + 4}" fill="#94a3b8" font-size="10" text-anchor="end" font-family="monospace">${val}</text>`;
+  });
+
+  const startIdx = Math.max(0, Math.floor(state.domainMin));
+  const endIdx = Math.min(totalLen, Math.ceil(state.domainMax));
+  let pathD = "", areaD = "", v3D = "", firstX = null, lastX = null;
+  for (let i = startIdx; i <= endIdx; i++) {
+    const x = xFromIndex(i, dims);
+    const y = yFromTemp(DATA.series.temps[i], dims);
+    if (pathD === "") {
+      pathD = `M ${x.toFixed(1)} ${y.toFixed(1)}`;
+      areaD = `M ${x.toFixed(1)} ${yFromTemp(0, dims).toFixed(1)} L ${x.toFixed(1)} ${y.toFixed(1)}`;
+      firstX = x;
+    } else {
+      pathD += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+      areaD += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+    }
+    if (showV3 && DATA.series.temps_v3?.[i] != null) {
+      const y3 = yFromTemp(DATA.series.temps_v3[i], dims);
+      v3D += (v3D === "" ? `M ${x.toFixed(1)} ${y3.toFixed(1)}` : ` L ${x.toFixed(1)} ${y3.toFixed(1)}`);
+    }
+    lastX = x;
+  }
+  if (firstX !== null && lastX !== null) areaD += ` L ${lastX.toFixed(1)} ${yFromTemp(0, dims).toFixed(1)} Z`;
+
+  document.getElementById("areaGroup").innerHTML = `<path d="${areaD}" fill="url(#curveGradient)" />`;
+  document.getElementById("curveGroup").innerHTML =
+    `<path d="${pathD}" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linejoin="round" />` +
+    (showV3 && v3D ? `<path d="${v3D}" fill="none" stroke="#818cf8" stroke-width="1.3" stroke-dasharray="4,3" />` : "");
+
+  const modelsG = document.getElementById("modelsGroup");
+  modelsG.innerHTML = "";
+  const filtered = modelIndices
+    .filter(m => (state.activeLab === "all" || m.lab === state.activeLab) && m.seriesIdx >= state.domainMin - 2 && m.seriesIdx <= state.domainMax + 2)
+    .sort((a, b) => a.seriesIdx - b.seriesIdx);
+
+  filtered.forEach((m, i) => {
+    const x = xFromIndex(m.seriesIdx, dims);
+    const y = yFromTemp(m.temp, dims);
+    const hi = state.highlightIndex === m.seriesIdx;
+    const isUpper = m.temp > 50 ? i % 2 === 0 : i % 2 !== 0;
+    const labelY = isUpper ? Math.max(PADDING.top + 20, y - 42 - (i % 3) * 20) : Math.min(PADDING.top + dims.plotHeight - 20, y + 42 + (i % 3) * 20);
+    if (showLabels || hi) {
+      modelsG.innerHTML += `<line x1="${x}" y1="${y}" x2="${x}" y2="${labelY}" stroke="${m.color}" stroke-dasharray="2,2" opacity="0.7" />
+        <g transform="translate(${x},${labelY})" style="cursor:pointer;" data-idx="${m.seriesIdx}">
+          <rect x="-58" y="-12" width="116" height="24" rx="5" fill="#0f131c" stroke="${m.color}" stroke-width="${hi ? 2.2 : 1.1}" />
+          <text x="0" y="3" fill="#f1f5f9" font-size="10" font-weight="600" text-anchor="middle">${m.name}</text>
+        </g>`;
+    }
+    modelsG.innerHTML += `<circle cx="${x}" cy="${y}" r="${hi ? 7.5 : 5}" fill="${m.color}" stroke="#ffffff" stroke-width="1.5" style="cursor:pointer;" data-idx="${m.seriesIdx}" />`;
+  });
+}
+
+function showTooltipFor(idx) {
+  const m = modelIndices.find(item => item.seriesIdx === idx);
+  if (!m) return;
+  document.getElementById("ttName").textContent = m.name;
+  const labEl = document.getElementById("ttLab");
+  labEl.textContent = m.lab;
+  labEl.style.borderColor = m.color;
+  labEl.style.color = m.color;
+  document.getElementById("ttReleaseDate").textContent = m.date;
+  document.getElementById("ttMarketDate").textContent = m.market_date;
+  document.getElementById("ttTemp").textContent = `${m.temp} / 100`;
+  document.getElementById("ttBand").textContent = m.band;
+  document.getElementById("ttNotes").textContent = m.notes;
+
+  const dims = getDims();
+  const x = xFromIndex(idx, dims);
+  const y = yFromTemp(m.temp, dims);
+  tooltip.hidden = false;
+  let left = x + 14;
+  if (left + 290 > dims.width) left = x - 304;
+  tooltip.style.left = `${Math.max(8, left)}px`;
+  tooltip.style.top = `${Math.max(8, y - 48)}px`;
+}
+
+function focusModel(seriesIdx) {
+  state.highlightIndex = seriesIdx;
+  state.domainMin = Math.max(0, seriesIdx - 22);
+  state.domainMax = Math.min(state.baseMax, seriesIdx + 22);
+  drawChart();
+  showTooltipFor(seriesIdx);
+}
+
+function zoomBy(factor, centerIdx = null) {
+  const curSpan = state.domainMax - state.domainMin;
+  const newSpan = Math.max(10, Math.min(state.baseMax, curSpan / factor));
+  if (centerIdx === null) centerIdx = (state.domainMin + state.domainMax) / 2;
+  const ratio = (centerIdx - state.domainMin) / Math.max(1e-6, curSpan);
+  state.domainMin = Math.max(0, centerIdx - ratio * newSpan);
+  state.domainMax = Math.min(state.baseMax, state.domainMin + newSpan);
+  if (state.domainMax >= state.baseMax) state.domainMin = Math.max(0, state.baseMax - newSpan);
+  drawChart();
+}
+
+function setPreset(preset) {
+  document.querySelectorAll(".btn-preset").forEach(b => b.setAttribute("aria-pressed", b.dataset.preset === preset ? "true" : "false"));
+  const totalLen = Math.max(1, DATA.series.dates.length - 1);
+  if (preset === "all") { state.domainMin = 0; state.domainMax = totalLen; }
+  else if (preset === "recent") {
+    const i1 = DATA.series.dates.findIndex(d => d >= "2026-08-15");
+    state.domainMin = i1 >= 0 ? i1 : Math.max(0, totalLen - 75);
+    state.domainMax = totalLen;
+  } else {
+    const i1 = DATA.series.dates.findIndex(d => d.startsWith(preset));
+    const i2 = DATA.series.dates.findLastIndex(d => d.startsWith(preset));
+    state.domainMin = i1 >= 0 ? i1 : 0;
+    state.domainMax = i2 >= 0 ? i2 : totalLen;
+  }
+  drawChart();
+}
+
+document.querySelectorAll(".btn-preset").forEach(b => b.addEventListener("click", () => setPreset(b.dataset.preset)));
+document.querySelectorAll(".btn-lab").forEach(b => b.addEventListener("click", () => {
+  state.activeLab = b.dataset.lab;
+  document.querySelectorAll(".btn-lab").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  drawChart();
+}));
+document.getElementById("zoomInBtn").addEventListener("click", () => zoomBy(1.35));
+document.getElementById("zoomOutBtn").addEventListener("click", () => zoomBy(0.74));
+document.getElementById("resetZoomBtn").addEventListener("click", () => { state.highlightIndex = -1; tooltip.hidden = true; setPreset("all"); });
+["toggleBands", "toggleLabels", "toggleV3"].forEach(id => document.getElementById(id).addEventListener("change", drawChart));
+
+document.getElementById("modelsGroup").addEventListener("click", e => {
+  const node = e.target.closest("[data-idx]");
+  if (node) focusModel(Number(node.dataset.idx));
+});
+document.getElementById("modelsGroup").addEventListener("mouseover", e => {
+  const node = e.target.closest("[data-idx]");
+  if (node) showTooltipFor(Number(node.dataset.idx));
+});
+document.getElementById("modelsGroup").addEventListener("mouseout", e => {
+  if (e.target.closest("[data-idx]")) tooltip.hidden = true;
+});
+
+container.addEventListener("wheel", e => {
+  e.preventDefault();
+  const dims = getDims();
+  const rect = container.getBoundingClientRect();
+  zoomBy(e.deltaY < 0 ? 1.25 : 0.8, indexFromX(e.clientX - rect.left, dims));
+}, { passive: false });
+
+container.addEventListener("mousedown", e => {
+  if (e.target.closest("[data-idx]")) return;
+  state.isDragging = true;
+  state.dragStartX = e.clientX;
+  state.dragDomainMin = state.domainMin;
+  state.dragDomainMax = state.domainMax;
+  container.classList.add("dragging");
+});
+window.addEventListener("mousemove", e => {
+  if (state.isDragging) {
+    const dims = getDims();
+    const curSpan = state.dragDomainMax - state.dragDomainMin;
+    const shift = ((e.clientX - state.dragStartX) / dims.plotWidth) * curSpan;
+    let nMin = state.dragDomainMin - shift, nMax = state.dragDomainMax - shift;
+    if (nMin < 0) { nMax -= nMin; nMin = 0; }
+    if (nMax > state.baseMax) { nMin -= (nMax - state.baseMax); nMax = state.baseMax; }
+    state.domainMin = Math.max(0, nMin);
+    state.domainMax = Math.min(state.baseMax, nMax);
+    drawChart();
+    return;
+  }
+  const rect = container.getBoundingClientRect();
+  const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+  const dims = getDims();
+  if (mx >= PADDING.left && mx <= PADDING.left + dims.plotWidth && my >= PADDING.top && my <= PADDING.top + dims.plotHeight) {
+    const idx = Math.round(indexFromX(mx, dims));
+    if (idx >= 0 && idx < DATA.series.dates.length) {
+      const tempVal = DATA.series.temps[idx];
+      document.getElementById("cursorGroup").innerHTML =
+        `<line x1="${mx}" y1="${PADDING.top}" x2="${mx}" y2="${PADDING.top + dims.plotHeight}" stroke="#64748b" stroke-dasharray="3,3" />
+         <circle cx="${mx}" cy="${yFromTemp(tempVal, dims)}" r="4.5" fill="#ef4444" stroke="#fff" stroke-width="1.5" />`;
+      hoverInfo.textContent = `${DATA.series.dates[idx]} · Structural Temperature: ${tempVal.toFixed(1)} / 100`;
+    }
+  } else {
+    document.getElementById("cursorGroup").innerHTML = "";
+  }
+});
+window.addEventListener("mouseup", () => { state.isDragging = false; container.classList.remove("dragging"); });
+
+searchInput.addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  if (!q) { document.getElementById("searchCount").textContent = ""; state.highlightIndex = -1; tooltip.hidden = true; drawChart(); return; }
+  const match = modelIndices.find(m => m.name.toLowerCase().includes(q) || m.lab.toLowerCase().includes(q));
+  if (match) { document.getElementById("searchCount").textContent = match.name; focusModel(match.seriesIdx); }
+  else { document.getElementById("searchCount").textContent = "0 matches"; }
+});
+
+const tbody = document.getElementById("tableBody");
+modelIndices.forEach(m => {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `
+    <td><button type="button" class="btn-ctl" style="padding:3px 8px; min-block-size:26px;" data-focus-idx="${m.seriesIdx}">${m.name}</button></td>
+    <td><span class="chip" style="border-color:${m.color}; color:${m.color};">${m.lab}</span></td>
+    <td class="mono">${m.date}</td>
+    <td class="mono dim">${m.market_date}</td>
+    <td class="num">${m.temp.toFixed(1)}</td>
+    <td>${m.band}</td>
+    <td class="dim">${m.notes}</td>
+  `;
+  tbody.appendChild(tr);
+});
+tbody.addEventListener("click", e => {
+  const btn = e.target.closest("[data-focus-idx]");
+  if (btn) focusModel(Number(btn.dataset.focusIdx));
+});
+
+window.addEventListener("resize", drawChart);
+setPreset("all");
+</script>
+</body>
+</html>

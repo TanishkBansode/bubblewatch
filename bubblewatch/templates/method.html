@@ -3,136 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BubbleWatch · Under the Hood</title>
+<title>BubbleWatch · Pipeline &amp; Validation Architecture</title>
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
 <style>
-.note { border-left: 3px solid var(--primary); background: #121524; padding: 12px 16px; margin: 14px 0; border-radius: 0 var(--radius) var(--radius) 0; font-size: 13.5px; }
-.warn { border-left-color: var(--danger); background: #1c1417; }
-pre { background: var(--card-inner); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5; color: #93c5fd; margin: 14px 0; }
+pre { background: var(--card-inner); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 12px; line-height: 1.5; color: #93c5fd; margin: 12px 0; }
 code { background: var(--card-inner); border: 1px solid var(--line); padding: 2px 5px; border-radius: var(--radius-sm); font-size: 12px; color: #93c5fd; font-family: var(--font-mono); }
 ul { margin: 10px 0 10px 20px; line-height: 1.7; }
 li { margin: 6px 0; }
 </style>
 </head>
 <body>
+<a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
 <div class="wrap">
 
-<nav class="nav">
-  <a href="index.html">← Dashboard</a>
-  <a href="plain.html">Plain-English Visual Guide <span class="pill-new">Start Here</span></a>
-  <a href="about.html">What is this?</a>
-  <a href="guide.html">Formula &amp; Technical Guide</a>
-  <a class="here" href="method.html">Under the Hood</a>
-  <a href="legal.html">Legal &amp; Disclaimers</a>
-</nav>
-
-<div style="margin-bottom:24px;">
-  <h1>UNDER THE HOOD · METHODOLOGY &amp; PIPELINE</h1>
-  <p class="dim" style="font-size:15px; margin-top:4px;">Data ingestion pipelines, feature calculation rules, ML validation, and honest limitations.</p>
-</div>
-
-<div class="card">
-  <h2>Daily Execution Pipeline (GitHub Actions)</h2>
-  <pre>Ingest ──────► Parquet Lake (Git) ──► Feature Engineering ──► ML Model &amp; Verdict
-  │                                           │                      │
-Equities (30 tickers × 2y)            Trading-Day Calendar      Logistic P(AI up 5d)
-FRED (Incremental OAS &amp; VIX)          6 Z-Scored Gauges         Permanent Ledger Append
-Manual CapEx Seed (Quarterly)         Bubble Temperature        Out-of-Sample Scoreboard
-                                      Regime Classification     Static Site &amp; Digest Gen</pre>
-  <p style="margin-top:10px;">The Git repository functions as the database. Every daily automated run appends and deduplicates Parquet rows, ensuring full historical repeatability and zero external database dependencies.</p>
-</div>
-
-<div class="card">
-  <h2>Data Sources</h2>
-  <table>
-    <thead><tr><th>Source</th><th>Cadence</th><th>Details &amp; Fallbacks</th></tr></thead>
-    <tbody>
-      <tr>
-        <td>Yahoo Finance → Stooq</td>
-        <td>Daily</td>
-        <td>22-name AI complex (NVDA, AVGO, AMD, TSM, MSFT, GOOGL, META, AMZN, AAPL, ORCL, CRM, NOW, PLTR, SMCI, ANET, MRVL, VRT, ETN, PWR, DLR, EQIX, MU), 4 power/utility leaders (CEG, VST, NEE, TLN), benchmarks (SPY, RSP, QQQ, ^SOX, ^VIX, ^TNX, BTC-USD). Backfill: 750 sessions.</td>
-      </tr>
-      <tr>
-        <td>FRED Public Graph Endpoint</td>
-        <td>Daily</td>
-        <td>US High-Yield OAS (<code>BAMLH0A0HYM2</code>) and VIX close (<code>VIXCLS</code>). Pulled incrementally using fast HTTP retrieval to prevent socket stalls. Yahoo ^VIX serves as immediate daily fallback.</td>
-      </tr>
-      <tr>
-        <td>Manual CapEx CSV</td>
-        <td>Quarterly</td>
-        <td>Combined Big Tech CapEx ($B) and Nvidia YoY revenue growth in <code>data/manual/hyperscaler_capex.csv</code>. Fresh through 2026Q2 with staleness age surfaced on dashboard.</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<div class="card">
-  <h2>Key Design Principles</h2>
-  <ul>
-    <li><b>Trading-Day Calendar Filter:</b> Crypto (BTC) trades 24/7/365, while equities trade ~252 sessions a year. BubbleWatch filters market dates to active equity sessions so 20d, 60d, and 250d lookback windows represent genuine trading sessions rather than empty weekend pads.</li>
-    <li><b>Compounded Equal-Weight Returns:</b> Baskets are built by compounding daily mean percentage returns rather than averaging raw share prices, ensuring constituent IPOs or listings (e.g. TLN) do not distort the index.</li>
-    <li><b>Strict Chronological Split:</b> Supervised machine learning models train on the first 80% of historical sessions and validate on the final 20% out-of-sample test set. No data shuffling or forward leakage.</li>
-    <li><b>Cryptographic Ledger:</b> Daily forecasts are hashed by feature content and committed to an append-only JSONL ledger before outcomes occur. Once the 5-day horizon elapses, actual basket moves join back for evaluation.</li>
-  </ul>
-</div>
-
-<div class="card">
-  <h2>Honest Limitations</h2>
-  <div class="note warn">
-    <ul style="margin:4px 0 4px 18px;">
-      <li><b>Single Generative AI Cycle In-Sample:</b> The current generative AI buildout has only one major boom cycle in recent market data. Rolling statistics inevitably overlap this period. Treat temperature as an ordinal scale (rising/falling, cool/hot) rather than an absolute law.</li>
-      <li><b>Five-Day Direction Noise:</b> Short-term 5-day equity market direction is largely dominated by micro news events. Out-of-sample Brier scores will hover near 0.24–0.26. The value lies in honest probability calibration, not claims of psychic forecasting.</li>
-      <li><b>Fundamentals Update Latency:</b> CapEx and revenue figures update once every 90 days following quarterly 10-Q earnings releases.</li>
-      <li><b>Regulatory &amp; Legal Status:</b> BubbleWatch is an educational open-source software project. It does not provide financial or trading advice. Review the complete <a href="legal.html" style="color:var(--warn); text-decoration:underline;">Legal Disclaimers, Data Disclosures &amp; Terms of Service</a>.</li>
-    </ul>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="index.html"><span class="site-logo-mark" aria-hidden="true"></span><span>BUBBLEWATCH</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">Menu</button>
+      <ul id="site-menu" class="site-menu" popover="auto">
+        <li><a href="index.html">Observatory</a></li>
+        <li><a href="visualizer.html">Cycle Visualizer</a></li>
+        <li><a href="plain.html">Plain-English Guide</a></li>
+        <li><a href="guide.html">Formulas &amp; Econometrics</a></li>
+        <li><a href="method.html" aria-current="page">Pipeline &amp; Validation</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="legal.html">Legal</a></li>
+      </ul>
+    </nav>
   </div>
-</div>
+</header>
+
+<main id="main-content">
+  <div style="margin-bottom:20px;">
+    <h1>Pipeline &amp; Validation Architecture</h1>
+    <p class="dim" style="font-size:14.5px; margin-top:4px;">Zero-key public data ingestion, atomic Parquet + DuckDB storage, anti-leakage safeguards, and honest empirical limitations.</p>
+  </div>
+
+  <section class="card">
+    <h2>Daily Execution Pipeline</h2>
+    <pre>Ingest (Keyless) ─────► Atomic Parquet Lake + DuckDB ──► Causal Quant &amp; ML Engine ──► Output
+  ├─ Equities OHLCV+Adj   (2020-2026+, 42 tickers)         ├─ HC1-BSADF / DS-LPPLS     ├─ Observatory (index.html)
+  ├─ FRED Macro/Credit    (HY/IG OAS, NFCI, TIPS, SOFR)    ├─ Kritzman AR / Turbulence ├─ Cycle Visualizer
+  ├─ SEC EDGAR XBRL       (10-Q/10-K, asof_filed join)     ├─ Causal Forward HMM       ├─ Daily Digest (digest.md)
+  └─ HN / Wiki / arXiv    (Discourse &amp; R&amp;D velocity)       └─ Walk-Forward + Backtest  └─ Hashed Ledger (predictions.jsonl)</pre>
+  </section>
+
+  <section class="card">
+    <h2>Data Sources &amp; Cadence</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th scope="col">Source</th><th scope="col">Cadence</th><th scope="col">Coverage &amp; Integrity Guarantees</th></tr></thead>
+        <tbody>
+          <tr><td>Yahoo Finance / Stooq</td><td>Daily</td><td>Split- and dividend-adjusted OHLCV from 2020-01-01 across 22 AI equities, 4 power/utility equities, and 16 macro/vol/credit/theme benchmarks (including <code>^VIX</code>, <code>^VIX3M</code>, <code>^VVIX</code>, <code>HYG</code>, <code>LQD</code>, <code>SMH</code>, <code>ARKK</code>).</td></tr>
+          <tr><td>FRED Public CSV</td><td>Daily / Weekly</td><td><code>BAMLH0A0HYM2</code> (HY OAS), <code>BAMLC0A0CM</code> (IG OAS), <code>DFII10</code>, <code>T10YIE</code>, <code>T10Y2Y</code>, <code>NFCI</code>, <code>SOFR</code>, <code>VIXCLS</code>.</td></tr>
+          <tr><td>SEC EDGAR XBRL API</td><td>Quarterly (Event)</td><td>Official 10-Q/10-K facts for MSFT, GOOGL, AMZN, META, ORCL, NVDA. Cumulative YTD cash flows are de-accumulated into discrete quarters and joined strictly on <code>first_filed &lt;= date</code>.</td></tr>
+          <tr><td>HN Algolia / Wikimedia / arXiv</td><td>Daily</td><td>Tracks public AI bubble narrative share and R&amp;D velocity separately from financial price models to prevent spurious sentiment overfitting.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Anti-Leakage &amp; Engineering Standards</h2>
+    <ul>
+      <li><strong>No Full-Sample Preprocessing:</strong> Missing value medians and scalers (<code>SimpleImputer</code> + <code>RobustScaler</code>) live strictly inside scikit-learn fold pipelines.</li>
+      <li><strong>No Forward-Backward HMM Smoothing:</strong> Regime stress probabilities use causal forward recursion <code>P(S_t | x_{1:t})</code> inside an expanding-window parameter refit loop.</li>
+      <li><strong>No Same-Day Look-Ahead in Fundamentals or Backtests:</strong> SEC filings join by first public <code>filed</code> date, and risk-overlay portfolio weights apply a 1-day execution lag with 10 bps transaction costs.</li>
+      <li><strong>Atomic Persistence:</strong> Parquet tables, JSONL ledger entries, and HTML artifacts write via temp-file <code>os.replace</code> to prevent partial corruption.</li>
+    </ul>
+  </section>
+</main>
 
 <footer>
-  <div class="footer-grid">
-    <div class="footer-col">
-      <h3>BubbleWatch Research</h3>
-      <p style="font-size:12px; color:var(--dim); margin-bottom:10px;">
-        An automated open-source research desk monitoring the AI equity complex, credit spreads, hyperscaler capital expenditures, and market concentration signals.
-      </p>
-      <p style="font-size:11.5px; color:var(--faint);">
-        Educational &amp; research project only. Not registered with SEC, FINRA, CFTC, FCA, or SEBI. Not investment advice.
-      </p>
-    </div>
-    <div class="footer-col">
-      <h3>Research Guides</h3>
-      <ul>
-        <li><a href="index.html">Dashboard Overview</a></li>
-        <li><a href="plain.html">Plain-English Visual Guide</a></li>
-        <li><a href="about.html">What is BubbleWatch?</a></li>
-        <li><a href="guide.html">Formulas &amp; Technical Guide</a></li>
-        <li><a href="method.html">Methodology &amp; Pipeline</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h3>Legal &amp; Policy</h3>
-      <ul>
-        <li><a href="legal.html#disclaimer">Investment Disclaimer</a></li>
-        <li><a href="legal.html#models">Algorithmic Limitations</a></li>
-        <li><a href="legal.html#data">Data Sources &amp; Delays</a></li>
-        <li><a href="legal.html#trademarks">Third-Party Trademarks</a></li>
-        <li><a href="legal.html#terms">Terms of Service</a></li>
-        <li><a href="legal.html#privacy">Privacy &amp; Cookies</a></li>
-        <li><a href="legal.html#license">MIT License</a></li>
-      </ul>
-    </div>
-  </div>
   <div class="footer-bottom">
-    <div>
-      BubbleWatch © 2025–2026 · Open-source AI-cycle monitor · Released under MIT License
-    </div>
-    <div>
-      <a href="https://github.com/TanishkBansode/bubblewatch" target="_blank" rel="noopener">GitHub Source</a> · 
-      <a href="legal.html">Legal Center</a>
-    </div>
+    <div>BubbleWatch &copy; 2025–2026 · MIT License</div>
+    <div><a href="index.html">Observatory</a> · <a href="legal.html">Legal Center</a></div>
   </div>
 </footer>
-
 </div>
 </body>
 </html>

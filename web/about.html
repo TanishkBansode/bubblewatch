@@ -3,119 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BubbleWatch · What is this?</title>
+<title>BubbleWatch · About the Research Observatory</title>
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
 <style>
-.note { border-left: 3px solid var(--primary); background: #121524; padding: 12px 16px; margin: 16px 0; border-radius: 0 var(--radius) var(--radius) 0; }
-.warn { border-left-color: var(--danger); background: #1c1417; }
-pre { background: var(--card-inner); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; overflow-x: auto; font-family: var(--font-mono); font-size: 13px; line-height: 1.5; color: #93c5fd; margin: 16px 0; }
-ul { margin: 12px 0 12px 20px; line-height: 1.7; }
+.note { border-left: 3px solid var(--primary); background: #111524; padding: 12px 16px; margin: 14px 0; border-radius: 0 var(--radius) var(--radius) 0; }
+.warn { border-left-color: var(--danger); background: #1b1114; }
+ul { margin: 10px 0 10px 20px; line-height: 1.7; }
 li { margin: 6px 0; }
 </style>
 </head>
 <body>
+<a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
 <div class="wrap">
 
-<nav class="nav">
-  <a href="index.html">← Dashboard</a>
-  <a href="plain.html">Plain-English Visual Guide <span class="pill-new">Start Here</span></a>
-  <a class="here" href="about.html">What is this?</a>
-  <a href="guide.html">Formula &amp; Technical Guide</a>
-  <a href="method.html">Under the Hood</a>
-  <a href="legal.html">Legal &amp; Disclaimers</a>
-</nav>
-
-<div style="margin-bottom:24px;">
-  <h1>WHAT IS BUBBLEWATCH?</h1>
-  <p class="dim" style="font-size:15px; margin-top:4px;">A daily automated research desk for one central question: <b>How close is the AI complex to breaking — and when does it get cheap again?</b></p>
-</div>
-
-<div class="card">
-  <h2>The Short Version</h2>
-  <p style="margin-bottom:12px;">A handful of mega-cap companies are pouring hundreds of billions of dollars a year into data centers, GPUs, and power generation, betting that artificial intelligence revenue arrives fast enough to pay for it. That single trade now dominates equity indices, credit markets, utility buildouts, and even memory semiconductor prices (see our companion project, GlutClock). When one theme gets this big, its <i>cooling curve</i> matters to everyone.</p>
-  <p style="margin-bottom:12px;">BubbleWatch is an open-source system that wakes up daily, ingests public market and credit signals — price momentum in the 22-name AI complex, crowding vs the equal-weight market, index concentration, high-yield credit complacency, proximity to 1-year highs, and crypto speculative appetite — compresses them into a single <b>Bubble Temperature (0–100)</b>, classifies the market regime, publishes an out-of-sample 5-day direction forecast, and scores itself publicly against a permanent constant-0.50 baseline.</p>
-  <p>It is a thermometer, not an oracle. The point is transparent calibration and early warning, not trade tips.</p>
-</div>
-
-<div class="card">
-  <h2>Why Bubbles Follow a Readable Arc</h2>
-  <pre>Displacement ──► Boom ──► EUPHORIA ──► Profit-Taking ──► PANIC ──► Capitulation Trough
- (new tech)     (FOMO)   (temperature     (smart money    (broad-based   (best long-term
-                           maxes out)     quietly exits)   liquidation)    entry zone)</pre>
-  <ul>
-    <li><b>Melt-ups end in stages:</b> Breadth deteriorates while the headline index still rises (equal-weight lags), then credit spreads stop flattering risk, and then prices finally break. The gauges track those stages in sequence.</li>
-    <li><b>Concentration cuts both ways:</b> Top-heavy indices mean passive index money mechanically amplifies whatever the mega-caps do — up, and especially down.</li>
-    <li><b>Credit is the adult in the room:</b> Equity investors can rationalize infinite narratives; high-yield bond investors demand cash yield. Spreads at record tights signify dangerous complacency.</li>
-    <li><b>The fundamental reality check:</b> Hyperscaler CapEx and Nvidia revenue growth. If CapEx growth decelerates while temperature remains hot, that divergence typically precedes breaks.</li>
-  </ul>
-</div>
-
-<div class="card">
-  <h2>What BubbleWatch is NOT</h2>
-  <div class="note warn">
-    <ul style="margin:4px 0 4px 18px;">
-      <li><b>Not investment advice.</b> It times nothing perfectly and will be wrong often — publicly recorded on its prediction scoreboard. Review our full <a href="legal.html#disclaimer" style="color:var(--warn); text-decoration:underline;">Investment &amp; Regulatory Disclaimers</a>.</li>
-      <li><b>Not an urgent crash alarm.</b> Bubbles can stay hot far longer than skeptics expect. Temperatures of 70+ can persist across multiple quarters.</li>
-      <li><b>Not social media sentiment.</b> BubbleWatch relies solely on prices, credit spreads, and official earnings reports — revealed economic preference, not social chatter.</li>
-    </ul>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="index.html"><span class="site-logo-mark" aria-hidden="true"></span><span>BUBBLEWATCH</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">Menu</button>
+      <ul id="site-menu" class="site-menu" popover="auto">
+        <li><a href="index.html">Observatory</a></li>
+        <li><a href="visualizer.html">Cycle Visualizer</a></li>
+        <li><a href="plain.html">Plain-English Guide</a></li>
+        <li><a href="guide.html">Formulas &amp; Econometrics</a></li>
+        <li><a href="method.html">Pipeline &amp; Validation</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="legal.html">Legal</a></li>
+      </ul>
+    </nav>
   </div>
-</div>
+</header>
 
-<div class="card">
-  <h2>Further Reading &amp; Policies</h2>
-  <ul>
-    <li><a href="plain.html" style="font-weight:600; color:var(--primary-hover);">Plain-English Visual Guide</a> — Friendly, visual breakdown with everyday analogies and an interactive temperature simulator.</li>
-    <li><a href="guide.html" style="color:var(--primary-hover);">Formula &amp; Technical Guide</a> — Exact formulas, z-score methodology, and indicator rules of thumb.</li>
-    <li><a href="method.html" style="color:var(--primary-hover);">Under the Hood</a> — Data sources, pipeline engineering, validation tests, and honest limitations.</li>
-    <li><a href="legal.html" style="color:var(--primary-hover);">Legal Disclaimers, Terms &amp; Privacy</a> — Comprehensive regulatory statements, ML limitations, terms of service, and zero-tracking policy.</li>
-  </ul>
-</div>
+<main id="main-content">
+  <div style="margin-bottom:20px;">
+    <h1>What Is BubbleWatch?</h1>
+    <p class="dim" style="font-size:14.5px; margin-top:4px;">An open-source quantitative research desk evaluating capital cycle strain, explosive price behavior, and systemic coupling across the AI equity complex.</p>
+  </div>
+
+  <section class="card">
+    <h2>Research Thesis</h2>
+    <p style="margin-bottom:12px;">Mega-cap technology firms are deploying over $200B per quarter in AI data-center capital expenditure, pushing combined hyperscaler Free Cash Flow into compression while credit spreads, mega-cap concentration, and semiconductor supply chains carry unprecedented macro weight.</p>
+    <p>BubbleWatch monitors this ecosystem daily across six dimensions: multi-year price cycle extension, statistical explosiveness (PSY BSADF and Sornette DS-LPPLS), crowding and dollar-volume concentration, cross-stock systemic coupling (Kritzman Absorption Ratio and Pollet-Wilson correlation), corporate credit pricing, and audited SEC EDGAR cash-flow strain — alongside transparent public discourse telemetry from Hacker News, Wikimedia, and arXiv.</p>
+  </section>
+
+  <section class="card">
+    <h2>Scientific Honesty &amp; Scope</h2>
+    <div class="note warn">
+      <ul>
+        <li><strong>Not investment advice:</strong> BubbleWatch is an educational research platform. It makes no recommendations to buy, sell, or hedge securities.</li>
+        <li><strong>Embrace null results:</strong> Short-horizon (5-day) equity direction is dominated by unpredictable noise. Our Walk-Forward Tournament reports Diebold-Mariano HAC p-values openly: when a linear or tree model fails to beat causal climatology out-of-sample, the dashboard displays that fact explicitly rather than hiding behind backtested overfitting.</li>
+        <li><strong>Where structure helps:</strong> Systemic fragility, credit tightening, and 21-day tail-risk calibration show practical value in risk-scaled drawdown control, rigorously verified with transaction costs and Deflated Sharpe Ratios.</li>
+      </ul>
+    </div>
+  </section>
+</main>
 
 <footer>
-  <div class="footer-grid">
-    <div class="footer-col">
-      <h3>BubbleWatch Research</h3>
-      <p style="font-size:12px; color:var(--dim); margin-bottom:10px;">
-        An automated open-source research desk monitoring the AI equity complex, credit spreads, hyperscaler capital expenditures, and market concentration signals.
-      </p>
-      <p style="font-size:11.5px; color:var(--faint);">
-        Educational &amp; research project only. Not registered with SEC, FINRA, CFTC, FCA, or SEBI. Not investment advice.
-      </p>
-    </div>
-    <div class="footer-col">
-      <h3>Research Guides</h3>
-      <ul>
-        <li><a href="index.html">Dashboard Overview</a></li>
-        <li><a href="plain.html">Plain-English Visual Guide</a></li>
-        <li><a href="about.html">What is BubbleWatch?</a></li>
-        <li><a href="guide.html">Formulas &amp; Technical Guide</a></li>
-        <li><a href="method.html">Methodology &amp; Pipeline</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h3>Legal &amp; Policy</h3>
-      <ul>
-        <li><a href="legal.html#disclaimer">Investment Disclaimer</a></li>
-        <li><a href="legal.html#models">Algorithmic Limitations</a></li>
-        <li><a href="legal.html#data">Data Sources &amp; Delays</a></li>
-        <li><a href="legal.html#trademarks">Third-Party Trademarks</a></li>
-        <li><a href="legal.html#terms">Terms of Service</a></li>
-        <li><a href="legal.html#privacy">Privacy &amp; Cookies</a></li>
-        <li><a href="legal.html#license">MIT License</a></li>
-      </ul>
-    </div>
-  </div>
   <div class="footer-bottom">
-    <div>
-      BubbleWatch © 2025–2026 · Open-source AI-cycle monitor · Released under MIT License
-    </div>
-    <div>
-      <a href="https://github.com/TanishkBansode/bubblewatch" target="_blank" rel="noopener">GitHub Source</a> · 
-      <a href="legal.html">Legal Center</a>
-    </div>
+    <div>BubbleWatch &copy; 2025–2026 · MIT License</div>
+    <div><a href="index.html">Observatory</a> · <a href="legal.html">Legal Center</a></div>
   </div>
 </footer>
-
 </div>
 </body>
 </html>
