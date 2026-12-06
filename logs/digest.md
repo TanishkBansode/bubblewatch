@@ -1,9 +1,9 @@
-# BubbleWatch Daily Research Digest — 2026-12-05 08:53 UTC
+# BubbleWatch Daily Research Digest — 2026-12-06 08:39 UTC
 
 ## Verdict
 - **Structural Bubble Temperature (v4):** **28/100** (cool) | Tactical 250d v3: **3/100** — pillar coverage 100%
 - **Regime:** `distribution` — statistical HMM volatility turbulence (100%) with softening momentum
-- **Walk-Forward Model (Ensemble_Blend)** P(AI up 5d): **58%** | P(AI up 21d): **68%** | P(21d tail <= -5%): **19%** (5d OOS Brier 0.2434 vs clim 0.2428, DM p=0.6564, asof 2026-12-04)
+- **Walk-Forward Model (Ensemble_Blend)** P(AI up 5d): **58%** | P(AI up 21d): **68%** | P(21d tail <= -5%): **19%** (5d OOS Brier 0.2434 vs clim 0.2428, DM p=0.6563, asof 2026-12-04)
 
 ## Key indicators
 | Indicator | Value |
@@ -70,7 +70,7 @@
 | NVDA days inventory outstanding (DIO) | 119.70 |
 | NVDA YoY deceleration QoQ (pts) | 20.60 |
 | Fundamentals anchor quarter | 2026Q3 |
-| Days since fundamentals quarter-end | 66 |
+| Days since fundamentals quarter-end | 67 |
 | HN AI-bubble story count (7d) | 2.00 |
 | HN bubble share of AI stories (7d) | 0.005 |
 | Wikipedia 'AI bubble' views (7d) | 13.00 |
@@ -86,22 +86,22 @@
 ## Walk-Forward Out-of-Sample Model Tournament
 | target                | model                |   n_oos |   brier |   bss_vs_clim |   log_loss |   roc_auc |   accuracy |   dm_stat |     dm_p |   pt_stat |     pt_p |
 |:----------------------|:---------------------|--------:|--------:|--------------:|-----------:|----------:|-----------:|----------:|---------:|----------:|---------:|
-| AI_complex_dir_5d     | Logistic_L2          |    1425 |  0.2439 |       -0.0048 |     0.6811 |     0.505 |      0.578 |     0.556 |   0.5781 |    -0.317 |   0.6244 |
+| AI_complex_dir_5d     | Logistic_L2          |    1425 |  0.2439 |       -0.0048 |     0.6811 |     0.505 |      0.578 |     0.556 |   0.578  |    -0.317 |   0.6244 |
 | AI_complex_dir_5d     | Logistic_L1_Sparse   |    1425 |  0.2436 |       -0.0036 |     0.6805 |     0.491 |      0.586 |     0.425 |   0.6708 |     1.028 |   0.1521 |
 | AI_complex_dir_5d     | RandomForest_Shallow |    1425 |  0.2437 |       -0.0037 |     0.6807 |     0.481 |      0.586 |     0.793 |   0.4278 |    -1.607 |   0.9459 |
-| AI_complex_dir_5d     | Ensemble_Blend       |    1425 |  0.2434 |       -0.0027 |     0.6801 |     0.489 |      0.592 |     0.445 |   0.6564 |     1.201 |   0.1149 |
+| AI_complex_dir_5d     | Ensemble_Blend       |    1425 |  0.2434 |       -0.0027 |     0.6801 |     0.489 |      0.592 |     0.445 |   0.6563 |     1.201 |   0.1149 |
 | AI_complex_dir_5d     | Causal_Climatology   |    1425 |  0.2428 |        0      |     0.6787 |     0.5   |      0.593 |   nan     | nan      |   nan     | nan      |
 | AI_complex_dir_5d     | Constant_0.50        |    1425 |  0.25   |       -0.0298 |     0.6931 |     0.5   |      0.593 |   nan     | nan      |   nan     | nan      |
-| AI_complex_dir_21d    | Logistic_L2          |    1409 |  0.2411 |       -0.0009 |     0.6859 |     0.475 |      0.646 |     0.033 |   0.9739 |     2.252 |   0.0122 |
+| AI_complex_dir_21d    | Logistic_L2          |    1409 |  0.2411 |       -0.0009 |     0.6859 |     0.475 |      0.646 |     0.033 |   0.9738 |     2.252 |   0.0122 |
 | AI_complex_dir_21d    | Logistic_L1_Sparse   |    1409 |  0.2441 |       -0.0131 |     0.6895 |     0.467 |      0.627 |     0.376 |   0.707  |     1.136 |   0.1281 |
 | AI_complex_dir_21d    | RandomForest_Shallow |    1409 |  0.2423 |       -0.0057 |     0.6871 |     0.432 |      0.647 |     0.287 |   0.774  |    -0.068 |   0.5271 |
-| AI_complex_dir_21d    | Ensemble_Blend       |    1409 |  0.2408 |        0.0002 |     0.684  |     0.446 |      0.654 |    -0.01  |   0.9923 |     3.749 |   0.0001 |
+| AI_complex_dir_21d    | Ensemble_Blend       |    1409 |  0.2408 |        0.0002 |     0.684  |     0.446 |      0.654 |    -0.01  |   0.9924 |     3.749 |   0.0001 |
 | AI_complex_dir_21d    | Causal_Climatology   |    1409 |  0.2409 |        0      |     0.6827 |     0.5   |      0.648 |   nan     | nan      |   nan     | nan      |
 | AI_complex_dir_21d    | Constant_0.50        |    1409 |  0.25   |       -0.0378 |     0.6931 |     0.5   |      0.648 |   nan     | nan      |   nan     | nan      |
 | AI_complex_tail_21d   | Logistic_L2          |    1409 |  0.1415 |        0.0584 |     0.4818 |     0.559 |      0.828 |    -1.316 |   0.1882 |     4.296 |   0      |
 | AI_complex_tail_21d   | Logistic_L1_Sparse   |    1409 |  0.1428 |        0.0494 |     0.4752 |     0.552 |      0.822 |    -0.783 |   0.4335 |     2.847 |   0.0022 |
 | AI_complex_tail_21d   | RandomForest_Shallow |    1409 |  0.1466 |        0.0242 |     0.494  |     0.496 |      0.828 |    -0.799 |   0.4244 |     0     |   1      |
-| AI_complex_tail_21d   | Ensemble_Blend       |    1409 |  0.1433 |        0.0462 |     0.4849 |     0.53  |      0.828 |    -1.253 |   0.2103 |     0     |   1      |
+| AI_complex_tail_21d   | Ensemble_Blend       |    1409 |  0.1433 |        0.0462 |     0.4849 |     0.53  |      0.828 |    -1.253 |   0.2102 |     0     |   1      |
 | AI_complex_tail_21d   | Causal_Climatology   |    1409 |  0.1503 |        0      |     0.5064 |     0.5   |      0.828 |   nan     | nan      |   nan     | nan      |
 | AI_complex_tail_21d   | Constant_0.15        |    1409 |  0.1432 |        0.0469 |     0.4617 |     0.5   |      0.828 |   nan     | nan      |   nan     | nan      |
 | AI_complex_excess_21d | Logistic_L2          |    1409 |  0.2481 |        0.0045 |     0.6977 |     0.467 |      0.622 |    -0.19  |   0.849  |     2.542 |   0.0055 |
@@ -114,7 +114,7 @@
 ## Economic Utility Backtest (2021-03-29 to 2026-12-04, 10 bps tc)
 | Strategy               |   total_return_pct |   cagr_pct |   ann_vol_pct |   sharpe |   sortino |   max_drawdown_pct |   calmar |   ann_turnover |    psr |    dsr |
 |:-----------------------|-------------------:|-----------:|--------------:|---------:|----------:|-------------------:|---------:|---------------:|-------:|-------:|
-| BubbleWatch_RiskScaled |             389.34 |      32.29 |         25.46 |    1.227 |     1.739 |             -32.35 |    0.998 |           1.53 | 0.9981 | 0.9679 |
+| BubbleWatch_RiskScaled |             389.32 |      32.29 |         25.46 |    1.227 |     1.739 |             -32.35 |    0.998 |           1.53 | 0.9981 | 0.9679 |
 | AI_Complex_BuyHold     |             409.27 |      33.22 |         30.07 |    1.105 |     1.568 |             -39.24 |    0.847 |           0    | 0.9956 | 0.9956 |
 | SPY_Benchmark          |              97.86 |      12.78 |         16.9  |    0.796 |     1.093 |             -24.5  |    0.522 |           0    | 0.9714 | 0.9714 |
 
@@ -125,11 +125,11 @@
 ## Source status (this run)
 | Source | Status | Rows | Detail |
 |---|---|---|---|
-| equities | ok | 427 | total=72344 start=2026-11-20 new_days=1 src=yfinance |
-| fred | ok | 1630 | total=10639 latest={'breakeven_10y': '2026-12-04', 'hy_oas': '2026-12-03', 'ig_oas': '2026 |
+| equities | ok | 386 | total=72345 start=2026-11-21 new_days=1 src=yfinance |
+| fred | ok | 1625 | total=10639 latest={'breakeven_10y': '2026-12-04', 'hy_oas': '2026-12-03', 'ig_oas': '2026 |
 | sec_edgar | ok | 27 | total=27 latest=2026Q3 errs=0 |
 | capex | ok | 27 | total=27 latest_period=2026Q3 src=sec_edgar+manual |
-| narrative | ok | 70 | total=1435 latest=2026-12-05 arxiv=433203 |
+| narrative | ok | 71 | total=1436 latest=2026-12-06 arxiv=433203 |
 
 ## Live Append-Only Prediction Scoreboard (vs permanent baselines)
 | target              | model      |   n |   brier |     bss |   accuracy |
