@@ -1,4 +1,4 @@
-# BubbleWatch Daily Research Digest — 2026-12-06 08:39 UTC
+# BubbleWatch Daily Research Digest — 2026-12-07 09:34 UTC
 
 ## Verdict
 - **Structural Bubble Temperature (v4):** **28/100** (cool) | Tactical 250d v3: **3/100** — pillar coverage 100%
@@ -70,7 +70,7 @@
 | NVDA days inventory outstanding (DIO) | 119.70 |
 | NVDA YoY deceleration QoQ (pts) | 20.60 |
 | Fundamentals anchor quarter | 2026Q3 |
-| Days since fundamentals quarter-end | 67 |
+| Days since fundamentals quarter-end | 68 |
 | HN AI-bubble story count (7d) | 2.00 |
 | HN bubble share of AI stories (7d) | 0.005 |
 | Wikipedia 'AI bubble' views (7d) | 13.00 |
@@ -125,11 +125,11 @@
 ## Source status (this run)
 | Source | Status | Rows | Detail |
 |---|---|---|---|
-| equities | ok | 386 | total=72345 start=2026-11-21 new_days=1 src=yfinance |
+| equities | ok | 387 | total=72347 start=2026-11-22 new_days=1 src=yfinance |
 | fred | ok | 1625 | total=10639 latest={'breakeven_10y': '2026-12-04', 'hy_oas': '2026-12-03', 'ig_oas': '2026 |
 | sec_edgar | ok | 27 | total=27 latest=2026Q3 errs=0 |
 | capex | ok | 27 | total=27 latest_period=2026Q3 src=sec_edgar+manual |
-| narrative | ok | 71 | total=1436 latest=2026-12-06 arxiv=433203 |
+| narrative | ok | 71 | total=1437 latest=2026-12-07 arxiv=433581 |
 
 ## Live Append-Only Prediction Scoreboard (vs permanent baselines)
 | target              | model      |   n |   brier |     bss |   accuracy |
