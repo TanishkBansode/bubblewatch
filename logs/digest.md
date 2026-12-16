@@ -1,4 +1,4 @@
-# BubbleWatch Daily Research Digest — 2026-12-15 20:07 UTC
+# BubbleWatch Daily Research Digest — 2026-12-16 12:12 UTC
 
 ## Verdict
 - **Structural Bubble Temperature (v4):** **23/100** (frost) | Tactical 250d v3: **0/100** — pillar coverage 100%
@@ -9,9 +9,9 @@
 | Indicator | Value |
 |---|---|
 | Market data as-of | 2026-12-15 |
-| Structural bubble temperature (0-100) | 23.20 |
+| Structural bubble temperature (0-100) | 23.10 |
 | Tactical 250d oscillator v3 (0-100) | 0.000 |
-| Temperature change vs 1wk ago (pts) | -3.80 |
+| Temperature change vs 1wk ago (pts) | -3.90 |
 | Pillar coverage | 1.00 |
 | AI complex momentum 20d | -0.062 |
 | AI complex momentum 60d | -0.210 |
@@ -29,7 +29,7 @@
 | Semiconductors (SMH) vs QQQ 60d spread | -0.164 |
 | Speculative tech (ARKK) vs SPY 60d spread | -0.131 |
 | Power/utilities theme momentum 60d | 0.038 |
-| BTC momentum 30d (risk appetite) | -0.407 |
+| BTC momentum 30d (risk appetite) | -0.423 |
 | US HY credit spread OAS (%) | 3.85 |
 | US IG credit spread OAS (%) | 1.01 |
 | HY - IG credit compression (%) | 2.84 |
@@ -43,9 +43,9 @@
 | AI Yang-Zhang realized vol 20d (ann.) | 0.719 |
 | SPY Variance Risk Premium (IV^2 - RV^2) | -0.021 |
 | US 10Y yield (%) | 4.84 |
-| US 10Y TIPS real yield (%) | 2.79 |
-| US 10Y inflation breakeven (%) | 2.08 |
-| US 10Y-2Y yield curve spread (%) | 0.140 |
+| US 10Y TIPS real yield (%) | 2.78 |
+| US 10Y inflation breakeven (%) | 2.07 |
+| US 10Y-2Y yield curve spread (%) | 0.170 |
 | Chicago Fed NFCI financial conditions | -0.422 |
 | SOFR overnight funding rate (%) | 4.14 |
 | Kritzman Absorption Ratio (top-20% PCs) | 0.687 |
@@ -70,10 +70,10 @@
 | NVDA days inventory outstanding (DIO) | 124.30 |
 | NVDA YoY deceleration QoQ (pts) | -2.60 |
 | Fundamentals anchor quarter | 2026Q3 |
-| Days since fundamentals quarter-end | 76 |
+| Days since fundamentals quarter-end | 77 |
 | HN AI-bubble story count (7d) | 1.00 |
 | HN bubble share of AI stories (7d) | 0.003 |
-| Wikipedia 'AI bubble' views (7d) | 4.00 |
+| Wikipedia 'AI bubble' views (7d) | 6.00 |
 
 ## Today's predictions (logged to ledger)
 | Target | Horizon | Model P | Constant baseline | Note |
@@ -81,7 +81,7 @@
 | AI_complex_dir_5d | 5d | 0.563 | 0.50 | walk-forward calibrated Ensemble_Blend; purged CV |
 | AI_complex_dir_21d | 21d | 0.634 | 0.50 | 21-trading-day walk-forward calibrated direction forecast (~1 month) |
 | AI_complex_tail_21d | 21d | 0.217 | 0.15 | 21-trading-day tail risk hazard: P(return <= -5%) |
-| AI_complex_excess_21d | 21d | 0.690 | 0.50 | 21-trading-day relative alpha: P(AI complex beats SPY) |
+| AI_complex_excess_21d | 21d | 0.689 | 0.50 | 21-trading-day relative alpha: P(AI complex beats SPY) |
 
 ## Walk-Forward Out-of-Sample Model Tournament
 | target                | model                |   n_oos |   brier |   bss_vs_clim |   log_loss |   roc_auc |   accuracy |   dm_stat |     dm_p |   pt_stat |     pt_p |
@@ -126,11 +126,11 @@
 ## Source status (this run)
 | Source | Status | Rows | Detail |
 |---|---|---|---|
-| equities | ok | 508 | total=72641 start=2026-11-30 new_days=1 src=yfinance |
-| fred | ok | 1629 | total=10686 latest={'breakeven_10y': '2026-12-14', 'hy_oas': '2026-12-14', 'ig_oas': '2026 |
+| equities | ok | 427 | total=72643 start=2026-12-01 new_days=1 src=yfinance |
+| fred | ok | 1628 | total=10689 latest={'breakeven_10y': '2026-12-15', 'hy_oas': '2026-12-14', 'ig_oas': '2026 |
 | sec_edgar | ok | 27 | total=27 latest=2026Q3 errs=0 |
 | capex | ok | 27 | total=27 latest_period=2026Q3 src=sec_edgar+manual |
-| narrative | ok | 71 | total=1445 latest=2026-12-15 arxiv=437180 |
+| narrative | ok | 72 | total=1446 latest=2026-12-16 arxiv=None |
 
 ## Live Append-Only Prediction Scoreboard (vs permanent baselines)
 | target              | model      |   n |   brier |     bss |   accuracy |
