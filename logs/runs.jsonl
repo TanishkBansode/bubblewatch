@@ -539,3 +539,16 @@
 {"ts": "2026-12-20T06:09:39+00:00", "source": "sec_edgar", "status": "ok", "rows": 27, "detail": "total=27 latest=2026Q3 errs=0"}
 {"ts": "2026-12-20T06:09:39+00:00", "source": "capex", "status": "ok", "rows": 27, "detail": "total=27 latest_period=2026Q3 src=sec_edgar+manual"}
 {"ts": "2026-12-20T06:09:48+00:00", "source": "narrative", "status": "ok", "rows": 71, "detail": "total=1450 latest=2026-12-20 arxiv=438597"}
+{"ts": "2026-12-21T06:59:13+00:00", "source": "equities", "status": "ok", "rows": 415, "detail": "total=72770 start=2026-12-06 new_days=1 src=yfinance"}
+{"ts": "2026-12-21T07:00:45+00:00", "source": "fred", "status": "error", "rows": 0, "detail": "BAMLH0A0HYM2: The read operation timed out"}
+{"ts": "2026-12-21T07:02:16+00:00", "source": "fred", "status": "error", "rows": 0, "detail": "BAMLC0A0CM: The read operation timed out"}
+{"ts": "2026-12-21T07:03:46+00:00", "source": "fred", "status": "error", "rows": 0, "detail": "VIXCLS: The read operation timed out"}
+{"ts": "2026-12-21T07:05:19+00:00", "source": "fred", "status": "error", "rows": 0, "detail": "DFII10: The read operation timed out"}
+{"ts": "2026-12-21T07:06:50+00:00", "source": "fred", "status": "error", "rows": 0, "detail": "T10YIE: The read operation timed out"}
+{"ts": "2026-12-21T07:08:25+00:00", "source": "fred", "status": "error", "rows": 0, "detail": "T10Y2Y: The read operation timed out"}
+{"ts": "2026-12-21T07:09:58+00:00", "source": "fred", "status": "error", "rows": 0, "detail": "NFCI: The read operation timed out"}
+{"ts": "2026-12-21T07:11:31+00:00", "source": "fred", "status": "error", "rows": 0, "detail": "SOFR: The read operation timed out"}
+{"ts": "2026-12-21T07:11:31+00:00", "source": "fred", "status": "ok_stale", "rows": 0, "detail": "no fresh pulls succeeded"}
+{"ts": "2026-12-21T07:11:36+00:00", "source": "sec_edgar", "status": "ok", "rows": 27, "detail": "total=27 latest=2026Q3 errs=0"}
+{"ts": "2026-12-21T07:11:36+00:00", "source": "capex", "status": "ok", "rows": 27, "detail": "total=27 latest_period=2026Q3 src=sec_edgar+manual"}
+{"ts": "2026-12-21T07:11:43+00:00", "source": "narrative", "status": "ok", "rows": 70, "detail": "total=1451 latest=2026-12-21 arxiv=439060"}
