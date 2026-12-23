@@ -1,7 +1,7 @@
-# BubbleWatch Daily Research Digest — 2026-12-22 07:24 UTC
+# BubbleWatch Daily Research Digest — 2026-12-23 06:58 UTC
 
 ## Verdict
-- **Structural Bubble Temperature (v4):** **26/100** (cool) | Tactical 250d v3: **10/100** — pillar coverage 100%
+- **Structural Bubble Temperature (v4):** **27/100** (cool) | Tactical 250d v3: **11/100** — pillar coverage 100%
 - **Regime:** `distribution` — statistical HMM volatility turbulence (100%) with softening momentum
 - **Walk-Forward Model (Ensemble_Blend)** P(AI up 5d): **55%** | P(AI up 21d): **66%** | P(21d tail <= -5%): **22%** (5d OOS Brier 0.2438 vs clim 0.2433, DM p=0.7013, asof 2026-12-21)
 
@@ -9,9 +9,9 @@
 | Indicator | Value |
 |---|---|
 | Market data as-of | 2026-12-21 |
-| Structural bubble temperature (0-100) | 25.80 |
-| Tactical 250d oscillator v3 (0-100) | 10.40 |
-| Temperature change vs 1wk ago (pts) | 1.40 |
+| Structural bubble temperature (0-100) | 26.60 |
+| Tactical 250d oscillator v3 (0-100) | 10.70 |
+| Temperature change vs 1wk ago (pts) | 2.20 |
 | Pillar coverage | 1.00 |
 | AI complex momentum 20d | 0.160 |
 | AI complex momentum 60d | -0.129 |
@@ -22,7 +22,7 @@
 | AI complex breadth (% positive 20d) | 0.818 |
 | AI complex 20d return dispersion | 0.161 |
 | Cross-sectional 20d return skewness | 0.027 |
-| AI share of tracked dollar volume (20d) | 0.716 |
+| AI share of tracked dollar volume (20d) | 0.717 |
 | AI complex vs SPY 60d excess | -0.064 |
 | AI complex vs equal-weight S&P 60d | -0.131 |
 | Cap-vs-equal-weight spread 60d (concentration) | -0.068 |
@@ -30,12 +30,12 @@
 | Speculative tech (ARKK) vs SPY 60d spread | -0.083 |
 | Power/utilities theme momentum 60d | 0.164 |
 | BTC momentum 30d (risk appetite) | -0.406 |
-| US HY credit spread OAS (%) | 3.65 |
-| US IG credit spread OAS (%) | 0.970 |
-| HY - IG credit compression (%) | 2.68 |
-| HY spread change 5d (pts) | -0.200 |
+| US HY credit spread OAS (%) | 3.57 |
+| US IG credit spread OAS (%) | 0.960 |
+| HY - IG credit compression (%) | 2.61 |
+| HY spread change 5d (pts) | -0.280 |
 | HYG vs LQD 20d credit appetite | 0.005 |
-| Credit spread data as-of | 2026-12-18 |
+| Credit spread data as-of | 2026-12-21 |
 | VIX close | 17.00 |
 | VIX3M (3-month implied vol) | 19.89 |
 | VIX / VIX3M term ratio | 0.855 |
@@ -43,11 +43,11 @@
 | AI Yang-Zhang realized vol 20d (ann.) | 0.696 |
 | SPY Variance Risk Premium (IV^2 - RV^2) | -0.045 |
 | US 10Y yield (%) | 5.01 |
-| US 10Y TIPS real yield (%) | 2.84 |
+| US 10Y TIPS real yield (%) | 2.87 |
 | US 10Y inflation breakeven (%) | 2.15 |
 | US 10Y-2Y yield curve spread (%) | 0.160 |
 | Chicago Fed NFCI financial conditions | -0.433 |
-| SOFR overnight funding rate (%) | 4.18 |
+| SOFR overnight funding rate (%) | 4.17 |
 | Kritzman Absorption Ratio (top-20% PCs) | 0.692 |
 | Kritzman standardized AR Shift (sigma) | 0.718 |
 | Causal Mahalanobis Turbulence (20d MA) | 1.22 |
@@ -70,7 +70,7 @@
 | NVDA days inventory outstanding (DIO) | 124.30 |
 | NVDA YoY deceleration QoQ (pts) | -2.60 |
 | Fundamentals anchor quarter | 2026Q3 |
-| Days since fundamentals quarter-end | 83 |
+| Days since fundamentals quarter-end | 84 |
 | HN AI-bubble story count (7d) | 2.00 |
 | HN bubble share of AI stories (7d) | 0.005 |
 | Wikipedia 'AI bubble' views (7d) | 3.00 |
@@ -125,11 +125,11 @@
 ## Source status (this run)
 | Source | Status | Rows | Detail |
 |---|---|---|---|
-| equities | ok | 456 | total=72811 start=2026-12-07 new_days=1 src=yfinance |
-| fred | ok | 1635 | total=10718 latest={'breakeven_10y': '2026-12-21', 'hy_oas': '2026-12-18', 'ig_oas': '2026 |
+| equities | ok | 415 | total=72813 start=2026-12-08 new_days=1 src=yfinance |
+| fred | ok | 1630 | total=10725 latest={'breakeven_10y': '2026-12-22', 'hy_oas': '2026-12-21', 'ig_oas': '2026 |
 | sec_edgar | ok | 27 | total=27 latest=2026Q3 errs=0 |
 | capex | ok | 27 | total=27 latest_period=2026Q3 src=sec_edgar+manual |
-| narrative | ok | 71 | total=1452 latest=2026-12-22 arxiv=439868 |
+| narrative | ok | 72 | total=1453 latest=2026-12-23 arxiv=440484 |
 
 ## Live Append-Only Prediction Scoreboard (vs permanent baselines)
 | target              | model      |   n |   brier |     bss |   accuracy |
