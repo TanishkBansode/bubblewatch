@@ -567,3 +567,8 @@
 {"ts": "2026-12-24T07:08:59+00:00", "source": "sec_edgar", "status": "ok", "rows": 27, "detail": "total=27 latest=2026Q3 errs=0"}
 {"ts": "2026-12-24T07:08:59+00:00", "source": "capex", "status": "ok", "rows": 27, "detail": "total=27 latest_period=2026Q3 src=sec_edgar+manual"}
 {"ts": "2026-12-24T07:09:22+00:00", "source": "narrative", "status": "ok", "rows": 73, "detail": "total=1454 latest=2026-12-24 arxiv=440902"}
+{"ts": "2026-12-25T07:29:42+00:00", "source": "equities", "status": "ok", "rows": 456, "detail": "total=72937 start=2026-12-10 new_days=1 src=yfinance"}
+{"ts": "2026-12-25T07:30:06+00:00", "source": "fred", "status": "ok", "rows": 1633, "detail": "total=10739 latest={'breakeven_10y': '2026-12-24', 'hy_oas': '2026-12-23', 'ig_oas': '2026-12-23', 'nfci': '2026-12-18', 'real_yield_10y': '2026-12-22', 'sofr': '2026-12-23', 'vix_cls': '2026-12-23', 'yield_curve_10y2y': '2026-12-24'}"}
+{"ts": "2026-12-25T07:30:10+00:00", "source": "sec_edgar", "status": "ok", "rows": 27, "detail": "total=27 latest=2026Q3 errs=0"}
+{"ts": "2026-12-25T07:30:10+00:00", "source": "capex", "status": "ok", "rows": 27, "detail": "total=27 latest_period=2026Q3 src=sec_edgar+manual"}
+{"ts": "2026-12-25T07:30:59+00:00", "source": "narrative", "status": "ok", "rows": 73, "detail": "total=1455 latest=2026-12-25 arxiv=441269"}
